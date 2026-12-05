@@ -324,68 +324,46 @@ Cache files are treated as permanent storage. Use `--no-skip-cache` in CLI comma
 
 ## Development
 
+Contributor and AI-agent orientation lives in [AGENTS.md](AGENTS.md): module map, data sources, domain rules, and the invariants that keep site URLs stable.
+
 ### Prerequisites
 
-- Node.js 24+ (see `.nvmrc`)
-- npm 11+
+- Node.js 26 for development (`.nvmrc`). The published package supports Node 22.12 through 26 (`engines.node`).
+- Read access to GitHub Packages for `@scottnath/devx` (shared release, test-runner and dependency-update tooling). `.npmrc` maps the `@scottnath` and `@votedforus` scopes to `https://npm.pkg.github.com`.
 
 ### Setup
 
 ```bash
-# From monorepo root
-npm install
-
-# Use correct Node version
 nvm use
+npm ci
 ```
 
-### Building
+### Checks
 
 ```bash
-# Build the package
-npm run build --workspace=packages/votes
-
-# Or from monorepo root
-npm run votes:build
+npm run verify     # build, types bundle, Zod schema, both typechecks, all tests — run before every commit
+npm test           # all *.test.ts under src/ and scripts/, with coverage
+npm run test:cli   # one suite (also test:api-congress, test:congress, test:legislators, test:utils)
+npm run deps:check # list available dependency updates, change nothing
 ```
 
-### Testing
-
-Tests use Node.js native test runner with mock utilities.
-
-```bash
-# Run all tests with coverage
-npm run test:coverage --workspace=packages/votes
-
-# Run specific test suites
-npm run test:cli --workspace=packages/votes
-npm run test:api-congress --workspace=packages/votes
-npm run test:congress --workspace=packages/votes
-npm run test:legislators --workspace=packages/votes
-npm run test:utils --workspace=packages/votes
-
-# Type checking
-npm run test:types --workspace=packages/votes
-```
-
-### Mock Utilities (monorepo development only)
-
-Imports from `@votedforus/votes/src/...` (e.g. `src/utils/mocks/`, `src/test-setup`) are for **monorepo development only** and are not included in the published npm package (source is excluded from the tarball). When developing within this repo, tests use npm packages `fetch-mock` and `mock-fs` for HTTP and filesystem mocking.
+Tests use Node's built-in runner (via `@scottnath/devx/test-runner`), `fetch-mock` for HTTP, and `src/test-utils/temp-fs.ts` for filesystem fixtures in a real temporary directory. No test touches the network.
 
 ### Type Generation
 
 ```bash
-# Generate TypeScript declaration file
-npm run build:typesfile --workspace=packages/votes
-
-# Generate Zod schemas from types
-npm run build:schema --workspace=packages/votes
+npm run build:typesfile   # dist/types.bundle.d.ts
+npm run build:schema      # dist/types.zod.ts (copied into the site as src/types.zod.ts)
 ```
+
+### Dependencies and releases
+
+Dependencies are upgraded daily by `.github/workflows/deps-update.yml` (shared from `@scottnath/devx`), which opens one `deps/update` pull request after `npm run verify` passes. Releases are cut by semantic-release from Gitmoji commit subjects on `main`; merge without squashing.
 
 ## Architecture
 
 ```
-packages/votes/
+./
 ├── index.ts                 # Main exports
 ├── src/
 │   ├── api-congress-gov/    # Low-level Congress.gov API
