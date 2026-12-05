@@ -1,4 +1,21 @@
+import * as fs from "fs";
 import * as path from "path";
+
+/**
+ * Whether a cache file may be served without re-downloading.
+ *
+ * @param cachePath Absolute path of the cache file (must exist)
+ * @param maxAgeMs Maximum age by modification time; `undefined` means the cache never expires
+ * @returns True when the file is young enough (or there is no age limit)
+ */
+export function isCacheFileFresh(cachePath: string, maxAgeMs?: number): boolean {
+  if (maxAgeMs === undefined) return true;
+  try {
+    return Date.now() - fs.statSync(cachePath).mtimeMs < maxAgeMs;
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Centralized cache configuration for the votes package
