@@ -27,13 +27,13 @@ function loadEnvFile(): void {
   
   for (const envPath of envPaths) {
     if (fs.existsSync(envPath)) {
-      config({ path: envPath });
+      config({ path: envPath, quiet: true });
       return;
     }
   }
   
   // Try default (current directory)
-  config();
+  config({ quiet: true });
 }
 
 loadEnvFile();

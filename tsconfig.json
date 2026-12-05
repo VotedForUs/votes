@@ -1,8 +1,8 @@
 {
   "compilerOptions": {
-    "target": "ES2020",
+    "target": "ES2023",
     "module": "NodeNext",
-    "lib": ["ES2020"],
+    "lib": ["ES2023"],
     "outDir": "./dist",
     "rootDir": ".",
     "strict": true,
@@ -23,6 +23,8 @@
   "exclude": [
     "node_modules",
     "dist",
-    "**/*.test.ts"
+    "**/*.test.ts",
+    "src/**/mocks/**",
+    "src/test-utils/**"
   ]
 }
