@@ -10,13 +10,14 @@
 
 ## Cache semantics (shared by all three)
 
-- Entries are permanent: there is no TTL. `skipCache` → neither read nor write; `forceRefresh` (API only) → skip read, still write.
+- Entries are permanent by default. YAML/XML downloads accept `maxAgeMs`: an older cached file is re-downloaded, and if that download fails the stale copy is returned with a warning. `skipCache` → neither read nor write; `forceRefresh` (API only) → skip read, still write.
 - Congress.gov responses live at `.cache/congress/<endpoint path>[_<sorted params>].json`. See `getCacheFilePath`; params with `undefined` values are part of the key.
 - YAML and XML files live where the caller says (legislator sources use `CacheConfig.getLegislatorsCacheDir()` → `.cache/legislators/`).
 - `CacheConfig.getRootCacheDir()` resolves to `process.cwd()/.cache`. Its workspace-root search uses `require()` inside ESM and never succeeds; do not rely on it.
 
 ## Parsing
 
+- `XmlUtils.parse(xml)` exposes the same parser for fixtures, so tests parse real-format XML exactly as production does.
 - XML parser options: `ignoreAttributes: false`, `attributeNamePrefix: "@_"`, `textNodeName: "#text"`, `parseAttributeValue: true`, `trimValues: true`. So `<senator lis_member_id="S428">` parses to `{ "@_lis_member_id": "S428", … }` and an element with attributes and text to `{ "#text": "...", "@_code": "..." }`. Numeric-looking text becomes a number.
 - A single child element parses to an object, several to an array. Normalise with `Array.isArray` before iterating.
 - js-yaml 5 ships its own types; `yaml.load` returns `unknown`.
