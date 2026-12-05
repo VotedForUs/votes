@@ -3,6 +3,7 @@ name: Release
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -10,7 +11,9 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    # setup-node writes .npmrc using ${NODE_AUTH_TOKEN}; it must be set for every step that runs npm (including semantic-release → npm publish).
+    # setup-node writes .npmrc using ${NODE_AUTH_TOKEN}; it must be set for every step that
+    # runs npm, including semantic-release → npm publish. PERSONAL_TOKEN can read
+    # @scottnath/devx and publish @votedforus/votes.
     env:
       NODE_AUTH_TOKEN: ${{ secrets.PERSONAL_TOKEN }}
     permissions:
@@ -34,23 +37,8 @@ jobs:
 
       - run: npm ci
 
-      - name: Build TypeScript
-        run: npm run build
-
-      - name: Build types declaration file
-        run: npm run build:typesfile
-
-      - name: Build Zod schema
-        run: npm run build:schema
-
-      - name: Typecheck source
-        run: npm run test:types
-
-      - name: Typecheck tests
-        run: npm run test:types:test
-
-      - name: Run tests with coverage
-        run: npm run test:coverage
+      - name: Verify package
+        run: npm run verify
 
       - name: Release
         env:
