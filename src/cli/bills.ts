@@ -4,7 +4,7 @@
 
 import * as fs from "fs";
 import * as path from "path";
-import { CongressApi, computeBillDateFields, shouldKeepAction } from "../congress/congress-api.js";
+import { CongressApi, actionHasRecordedVote, computeBillDateFields, shouldKeepAction } from "../congress/congress-api.js";
 import type { BillWithActions, BillActionWithVotes } from "../congress/congress-api.types.js";
 import type { BillSmall, WriteVotedBillsResult, WriteVotedBillsOptions, BuildFromCacheOptions, BuildFromCacheResult, FetchOneBillOptions, FetchOneBillResult } from "./bills.types.js";
 import { BILL_TYPES, type BillType } from "../api-congress-gov/abstract-api.types.js";
@@ -224,37 +224,6 @@ export async function writeVotedBills(
 }
 
 /**
- * Check if an action has recorded votes (including Senate UC and House UC) — mirrors CongressApi.hasRecordedVotes.
- * Used by build-from-cache to detect cached actions whose votes will be synthesized later.
- */
-function actionHasRecordedVote(action: {
-  sourceSystem?: { name?: string };
-  type?: string;
-  text?: string;
-  recordedVotes?: unknown[];
-}): boolean {
-  if (!shouldKeepAction(action)) return false;
-  if (Array.isArray(action.recordedVotes) && action.recordedVotes.length > 0) return true;
-  if (!action.text) return false;
-  const t = action.text.toLowerCase();
-  const isFloor = (action.type ?? "").toLowerCase() === "floor";
-  const sourceName = (action.sourceSystem?.name ?? "").toLowerCase();
-
-  const hasSenateUC =
-    t.includes("without amendment by unanimous consent") &&
-    (t.includes("passed senate") || (t.includes("passed") && action.sourceSystem?.name === "Senate"));
-  if (hasSenateUC) return true;
-
-  const hasHouseUC =
-    isFloor &&
-    sourceName.startsWith("house") &&
-    t.includes("without objection") &&
-    /\bon passage\b/.test(t) &&
-    (t.includes("passed") || t.includes("agreed"));
-  return hasHouseUC;
-}
-
-/**
  * Return all actions cache paths for a bill dir: actions.json (if present) then actions_*.json sorted.
  * Caller should use the first file whose actions (after shouldKeepAction) include a recorded vote.
  */
@@ -311,7 +280,7 @@ async function buildBillTypeFromCache(
       continue;
     }
 
-    // Use the first actions file that contains at least one recorded vote (or Senate UC)
+    // Use the first actions file that contains at least one recorded vote (roll call, UC or voice)
     let actionsPath: string | null = null;
     let actions: BillActionWithVotes[] = [];
     for (const p of actionPaths) {

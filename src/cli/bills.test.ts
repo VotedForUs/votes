@@ -530,6 +530,55 @@ describe("CLI Bills Module", () => {
       assert.ok(fs.existsSync(outputFile), "Output file should exist");
     });
 
+    test("keeps a bill whose only vote is a voice vote, and does not delete its existing file", async () => {
+      const billTypeCacheDir = path.join(tempCacheDir, 'bill', '119', 'sjres');
+      const billDir = path.join(billTypeCacheDir, '140');
+      fs.mkdirSync(billDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(billTypeCacheDir, '140.json'),
+        JSON.stringify({
+          bill: {
+            congress: 119,
+            number: "140",
+            type: "SJRES",
+            title: "Voice vote only",
+            originChamber: "Senate",
+            actions: { count: 1 },
+          },
+        }),
+      );
+      // Real Senate floor action text for a voice vote; no roll call, no unanimous consent
+      fs.writeFileSync(
+        path.join(billDir, 'actions.json'),
+        JSON.stringify({
+          actions: [{
+            actionDate: "2026-07-30",
+            text: "Passed Senate without amendment by Voice Vote.",
+            type: "Floor",
+            sourceSystem: { name: "Senate" },
+          }],
+        }),
+      );
+      // A file from an earlier voted-bills-sync run must survive the rebuild
+      const outputFile = path.join(tempOutputDir, 'bills', '119', 'sjres', '140.json');
+      fs.mkdirSync(path.dirname(outputFile), { recursive: true });
+      fs.writeFileSync(outputFile, "{}");
+
+      const result = await buildFromCache({
+        term: 119,
+        billType: "sjres",
+        outputDir: tempOutputDir,
+        cacheDir: tempCacheDir,
+        small: true,
+        CongressApiClass: MockCongressApi as any,
+      });
+
+      assert.strictEqual(result.success, true);
+      assert.strictEqual(result.count, 1);
+      assert.ok(fs.existsSync(outputFile), "voice-vote-only bill file should still exist");
+      assert.notStrictEqual(fs.readFileSync(outputFile, "utf8"), "{}", "file should be rewritten from cache");
+    });
+
     test("should skip bills without recorded votes", async () => {
       // Create mock cache structure
       const billTypeCacheDir = path.join(tempCacheDir, 'bill', '119', 'hr');
