@@ -1,6 +1,6 @@
 import { test, describe, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import mock from 'mock-fs';
+import { createTempFs } from "../test-utils/temp-fs.js";
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -23,9 +23,12 @@ import {
 
 import type { ChangelogEntry, RawChange } from './changelog.types.js';
 
+const sandbox = createTempFs();
+const R = sandbox.root;
+
 const SITE_BASE = 'https://votedfor.us';
-const CWD = '/repo';
-const MD_DATA = '/md-data';
+const CWD = `${R}/repo`;
+const MD_DATA = `${R}/md-data`;
 
 function mdOpts(): { dataDir: string; siteBaseUrl: string; fsModule: typeof fs } {
   return { dataDir: MD_DATA, siteBaseUrl: SITE_BASE, fsModule: fs };
@@ -423,22 +426,22 @@ describe('buildMarkdown', () => {
 
   beforeEach(() => {
     originalCwd = process.cwd();
-    mock({});
+    sandbox.mount({});
   });
 
   afterEach(() => {
-    mock.restore();
+    sandbox.restore();
     process.chdir(originalCwd);
   });
 
   test('returns no-changes message for empty entry', () => {
-    mock({ [MD_DATA]: {} });
+    sandbox.mount({ [MD_DATA]: {} });
     const md = buildMarkdown(emptyEntry(), mdOpts());
     assert.ok(md.includes('_No content changes detected._'));
   });
 
   test('renders date in header', () => {
-    mock({ [MD_DATA]: {} });
+    sandbox.mount({ [MD_DATA]: {} });
     const md = buildMarkdown(emptyEntry({ date: '2026-03-15' }), mdOpts());
     assert.ok(md.includes('2026-03-15'));
   });
@@ -450,7 +453,7 @@ describe('buildMarkdown', () => {
       party: 'Republican',
       bioguide: 'A000055',
     });
-    mock({ [`${MD_DATA}/legislators/A000055.json`]: legFile });
+    sandbox.mount({ [`${MD_DATA}/legislators/A000055.json`]: legFile });
     const md = buildMarkdown(
       emptyEntry({ legislators: { added: ['A000055'], updated: [], removed: [] } }),
       mdOpts(),
@@ -464,7 +467,7 @@ describe('buildMarkdown', () => {
       name: { official_full: 'Jane Brown' },
       latest_term: { type: 'sen', state: 'OH', party: 'Democrat' },
     });
-    mock({ [`${MD_DATA}/legislators/B000123.json`]: legFile });
+    sandbox.mount({ [`${MD_DATA}/legislators/B000123.json`]: legFile });
     const md = buildMarkdown(
       emptyEntry({ legislators: { added: [], updated: ['B000123'], removed: [] } }),
       mdOpts(),
@@ -479,7 +482,7 @@ describe('buildMarkdown', () => {
       state: 'TX',
       party: 'Republican',
     });
-    mock({ [`${MD_DATA}/legislators/C000999.json`]: legFile });
+    sandbox.mount({ [`${MD_DATA}/legislators/C000999.json`]: legFile });
     const md = buildMarkdown(
       emptyEntry({ legislators: { added: [], updated: [], removed: ['C000999'] } }),
       mdOpts(),
@@ -496,7 +499,7 @@ describe('buildMarkdown', () => {
       type: 'hr',
       number: '1',
     });
-    mock({ [`${MD_DATA}/bills/119/hr/1.json`]: billFile });
+    sandbox.mount({ [`${MD_DATA}/bills/119/hr/1.json`]: billFile });
     const md = buildMarkdown(
       emptyEntry({ bills: { added: [], updated: [], newLaws: ['119-HR-1'], withNewVotes: [] } }),
       mdOpts(),
@@ -513,7 +516,7 @@ describe('buildMarkdown', () => {
       type: 'hr',
       number: '5',
     });
-    mock({ [`${MD_DATA}/bills/119/hr/5.json`]: billFile });
+    sandbox.mount({ [`${MD_DATA}/bills/119/hr/5.json`]: billFile });
     const md = buildMarkdown(
       emptyEntry({ bills: { added: ['119-HR-5'], updated: [], newLaws: [], withNewVotes: [] } }),
       mdOpts(),
@@ -533,7 +536,7 @@ describe('buildMarkdown', () => {
         number: String(i),
       });
     }
-    mock(tree);
+    sandbox.mount(tree);
     const updated = Array.from({ length: 55 }, (_, i) => `119-HR-${i}`);
     const md = buildMarkdown(emptyEntry({ bills: { added: [], updated, newLaws: [], withNewVotes: [] } }), mdOpts());
     assert.ok(md.includes('### Updated Bills (55)'));
@@ -549,7 +552,7 @@ describe('buildMarkdown', () => {
         party: 'Democrat',
       });
     }
-    mock(tree);
+    sandbox.mount(tree);
     const legislators_updated = Array.from({ length: 35 }, (_, i) => `L${i}`);
     const md = buildMarkdown(
       emptyEntry({ legislators: { added: [], updated: legislators_updated, removed: [] } }),
@@ -559,7 +562,7 @@ describe('buildMarkdown', () => {
   });
 
   test('does not show no-changes message when there are changes', () => {
-    mock({ [`${MD_DATA}/legislators/X.json`]: JSON.stringify({ nameTitle: 'Rep. X (AA-1)', state: 'AA', party: 'D' }) });
+    sandbox.mount({ [`${MD_DATA}/legislators/X.json`]: JSON.stringify({ nameTitle: 'Rep. X (AA-1)', state: 'AA', party: 'D' }) });
     const md = buildMarkdown(
       emptyEntry({ legislators: { added: ['X'], updated: [], removed: [] } }),
       mdOpts(),
@@ -575,18 +578,18 @@ describe('writeChangelogEntry', () => {
 
   beforeEach(() => {
     originalCwd = process.cwd();
-    mock({});
+    sandbox.mount({});
   });
 
   afterEach(() => {
-    mock.restore();
+    sandbox.restore();
     process.chdir(originalCwd);
   });
 
   test('writes JSON file to changelog dir', () => {
     const entry = emptyEntry();
-    mock({ '/repo/data/changelog': {} });
-    const filePath = writeChangelogEntry(entry, '/repo/data/changelog', fs);
+    sandbox.mount({ [`${R}/repo/data/changelog`]: {} });
+    const filePath = writeChangelogEntry(entry, `${R}/repo/data/changelog`, fs);
     assert.ok(fs.existsSync(filePath));
     const written = JSON.parse(fs.readFileSync(filePath, 'utf8')) as ChangelogEntry;
     assert.equal(written.date, entry.date);
@@ -595,16 +598,16 @@ describe('writeChangelogEntry', () => {
 
   test('creates changelog dir if it does not exist', () => {
     const entry = emptyEntry();
-    mock({});
-    const filePath = writeChangelogEntry(entry, '/new/changelog', fs);
-    assert.ok(fs.existsSync('/new/changelog'));
+    sandbox.mount({});
+    const filePath = writeChangelogEntry(entry, `${R}/new/changelog`, fs);
+    assert.ok(fs.existsSync(`${R}/new/changelog`));
     assert.ok(fs.existsSync(filePath));
   });
 
   test('filename is {date}-{runId}.json', () => {
-    mock({});
+    sandbox.mount({});
     const entry = emptyEntry({ date: '2026-03-01', runId: 'abc123' });
-    const filePath = writeChangelogEntry(entry, '/repo/changelog', fs);
+    const filePath = writeChangelogEntry(entry, `${R}/repo/changelog`, fs);
     assert.ok(filePath.endsWith('2026-03-01-abc123.json'));
   });
 });
@@ -614,48 +617,48 @@ describe('updateAccumulatedChangelog', () => {
 
   beforeEach(() => {
     originalCwd = process.cwd();
-    mock({});
+    sandbox.mount({});
   });
 
   afterEach(() => {
-    mock.restore();
+    sandbox.restore();
     process.chdir(originalCwd);
   });
 
   test('creates new file when it does not exist', () => {
-    mock({});
+    sandbox.mount({});
     const entry = emptyEntry({ date: '2026-01-01', runId: 'r1' });
-    updateAccumulatedChangelog(entry, '/repo/data/changelog.json', fs);
-    const content = JSON.parse(fs.readFileSync('/repo/data/changelog.json', 'utf8')) as ChangelogEntry[];
+    updateAccumulatedChangelog(entry, `${R}/repo/data/changelog.json`, fs);
+    const content = JSON.parse(fs.readFileSync(`${R}/repo/data/changelog.json`, 'utf8')) as ChangelogEntry[];
     assert.equal(content.length, 1);
     assert.equal(content[0]?.runId, 'r1');
   });
 
   test('prepends new entry to existing array', () => {
     const existing: ChangelogEntry[] = [emptyEntry({ runId: 'old' })];
-    mock({ '/repo/data/changelog.json': JSON.stringify(existing) });
+    sandbox.mount({ [`${R}/repo/data/changelog.json`]: JSON.stringify(existing) });
     const newEntry = emptyEntry({ runId: 'new' });
-    updateAccumulatedChangelog(newEntry, '/repo/data/changelog.json', fs);
-    const content = JSON.parse(fs.readFileSync('/repo/data/changelog.json', 'utf8')) as ChangelogEntry[];
+    updateAccumulatedChangelog(newEntry, `${R}/repo/data/changelog.json`, fs);
+    const content = JSON.parse(fs.readFileSync(`${R}/repo/data/changelog.json`, 'utf8')) as ChangelogEntry[];
     assert.equal(content.length, 2);
     assert.equal(content[0]?.runId, 'new');
     assert.equal(content[1]?.runId, 'old');
   });
 
   test('recovers from corrupt existing file', () => {
-    mock({ '/repo/data/changelog.json': 'not valid json' });
+    sandbox.mount({ [`${R}/repo/data/changelog.json`]: 'not valid json' });
     const entry = emptyEntry({ runId: 'fresh' });
-    updateAccumulatedChangelog(entry, '/repo/data/changelog.json', fs);
-    const content = JSON.parse(fs.readFileSync('/repo/data/changelog.json', 'utf8')) as ChangelogEntry[];
+    updateAccumulatedChangelog(entry, `${R}/repo/data/changelog.json`, fs);
+    const content = JSON.parse(fs.readFileSync(`${R}/repo/data/changelog.json`, 'utf8')) as ChangelogEntry[];
     assert.equal(content.length, 1);
     assert.equal(content[0]?.runId, 'fresh');
   });
 
   test('creates directory if it does not exist', () => {
-    mock({});
+    sandbox.mount({});
     const entry = emptyEntry({ runId: 'r99' });
-    updateAccumulatedChangelog(entry, '/brand/new/dir/changelog.json', fs);
-    assert.ok(fs.existsSync('/brand/new/dir'));
+    updateAccumulatedChangelog(entry, `${R}/brand/new/dir/changelog.json`, fs);
+    assert.ok(fs.existsSync(`${R}/brand/new/dir`));
   });
 });
 
@@ -664,41 +667,41 @@ describe('writePrBody', () => {
 
   beforeEach(() => {
     originalCwd = process.cwd();
-    mock({});
+    sandbox.mount({});
   });
 
   afterEach(() => {
-    mock.restore();
+    sandbox.restore();
     process.chdir(originalCwd);
   });
 
   test('writes markdown to pr body path', () => {
-    mock({ '/repo/.github': {} });
-    writePrBody('## Test\nContent', '/repo/.github/pr-body.md', fs, null);
-    const content = fs.readFileSync('/repo/.github/pr-body.md', 'utf8');
+    sandbox.mount({ [`${R}/repo/.github`]: {} });
+    writePrBody('## Test\nContent', `${R}/repo/.github/pr-body.md`, fs, null);
+    const content = fs.readFileSync(`${R}/repo/.github/pr-body.md`, 'utf8');
     assert.equal(content, '## Test\nContent');
   });
 
   test('creates directory if it does not exist', () => {
-    mock({});
-    writePrBody('content', '/new/dir/pr-body.md', fs, null);
-    assert.ok(fs.existsSync('/new/dir'));
-    assert.ok(fs.existsSync('/new/dir/pr-body.md'));
+    sandbox.mount({});
+    writePrBody('content', `${R}/new/dir/pr-body.md`, fs, null);
+    assert.ok(fs.existsSync(`${R}/new/dir`));
+    assert.ok(fs.existsSync(`${R}/new/dir/pr-body.md`));
   });
 
   test('appends to step summary path when provided', () => {
-    mock({ '/github-summary.md': '' });
-    writePrBody('## Summary', '/repo/.github/pr-body.md', fs, '/github-summary.md');
-    const summary = fs.readFileSync('/github-summary.md', 'utf8');
+    sandbox.mount({ [`${R}/github-summary.md`]: '' });
+    writePrBody('## Summary', `${R}/repo/.github/pr-body.md`, fs, `${R}/github-summary.md`);
+    const summary = fs.readFileSync(`${R}/github-summary.md`, 'utf8');
     assert.ok(summary.includes('## Summary'));
   });
 
   test('does not write step summary when path not provided', () => {
     const original = process.env['GITHUB_STEP_SUMMARY'];
     delete process.env['GITHUB_STEP_SUMMARY'];
-    mock({});
-    writePrBody('content', '/repo/.github/pr-body.md', fs, undefined);
-    mock.restore();
+    sandbox.mount({});
+    writePrBody('content', `${R}/repo/.github/pr-body.md`, fs, undefined);
+    sandbox.restore();
     if (original) process.env['GITHUB_STEP_SUMMARY'] = original;
   });
 });
@@ -777,28 +780,28 @@ describe('generateChangeSummary', () => {
 
   beforeEach(() => {
     originalCwd = process.cwd();
-    mock({});
+    sandbox.mount({});
   });
 
   afterEach(() => {
-    mock.restore();
+    sandbox.restore();
     process.chdir(originalCwd);
   });
 
   test('returns ChangelogEntry with correct shape', () => {
-    mock({
-      '/test/data/legislators/A000055.json': legJson,
-      '/test/data/bills/119/hr/42.json': billJson,
-      '/test/.github': {},
+    sandbox.mount({
+      [`${R}/test/data/legislators/A000055.json`]: legJson,
+      [`${R}/test/data/bills/119/hr/42.json`]: billJson,
+      [`${R}/test/.github`]: {},
     });
 
     const gitDiff = 'A\tdata/legislators/A000055.json\nA\tdata/bills/119/hr/42.json';
     const entry = generateChangeSummary({
-      cwd: '/test',
-      dataDir: '/test/data',
-      changelogDir: '/test/data/changelog',
-      accumulatedPath: '/test/data/changelog.json',
-      prBodyPath: '/test/.github/pr-body.md',
+      cwd: `${R}/test`,
+      dataDir: `${R}/test/data`,
+      changelogDir: `${R}/test/data/changelog`,
+      accumulatedPath: `${R}/test/data/changelog.json`,
+      prBodyPath: `${R}/test/.github/pr-body.md`,
       runId: 'test-001',
       today: '2026-02-01',
       siteBaseUrl: 'https://votedfor.us',
@@ -814,14 +817,14 @@ describe('generateChangeSummary', () => {
   });
 
   test('writes per-run changelog JSON file', () => {
-    mock({ '/test/data/legislators/A000055.json': legJson });
+    sandbox.mount({ [`${R}/test/data/legislators/A000055.json`]: legJson });
 
     generateChangeSummary({
-      cwd: '/test',
-      dataDir: '/test/data',
-      changelogDir: '/test/data/changelog',
-      accumulatedPath: '/test/data/changelog.json',
-      prBodyPath: '/test/.github/pr-body.md',
+      cwd: `${R}/test`,
+      dataDir: `${R}/test/data`,
+      changelogDir: `${R}/test/data/changelog`,
+      accumulatedPath: `${R}/test/data/changelog.json`,
+      prBodyPath: `${R}/test/.github/pr-body.md`,
       runId: 'run-xyz',
       today: '2026-02-15',
       fsModule: fs,
@@ -829,21 +832,21 @@ describe('generateChangeSummary', () => {
       stepSummaryPath: null,
     });
 
-    const perRunPath = '/test/data/changelog/2026-02-15-run-xyz.json';
+    const perRunPath = `${R}/test/data/changelog/2026-02-15-run-xyz.json`;
     assert.ok(fs.existsSync(perRunPath));
     const written = JSON.parse(fs.readFileSync(perRunPath, 'utf8')) as ChangelogEntry;
     assert.equal(written.runId, 'run-xyz');
   });
 
   test('writes accumulated changelog.json', () => {
-    mock({ '/test/data/legislators/A000055.json': legJson });
+    sandbox.mount({ [`${R}/test/data/legislators/A000055.json`]: legJson });
 
     generateChangeSummary({
-      cwd: '/test',
-      dataDir: '/test/data',
-      changelogDir: '/test/data/changelog',
-      accumulatedPath: '/test/data/changelog.json',
-      prBodyPath: '/test/.github/pr-body.md',
+      cwd: `${R}/test`,
+      dataDir: `${R}/test/data`,
+      changelogDir: `${R}/test/data/changelog`,
+      accumulatedPath: `${R}/test/data/changelog.json`,
+      prBodyPath: `${R}/test/.github/pr-body.md`,
       runId: 'run-aaa',
       today: '2026-02-15',
       fsModule: fs,
@@ -851,20 +854,20 @@ describe('generateChangeSummary', () => {
       stepSummaryPath: null,
     });
 
-    assert.ok(fs.existsSync('/test/data/changelog.json'));
-    const accumulated = JSON.parse(fs.readFileSync('/test/data/changelog.json', 'utf8')) as ChangelogEntry[];
+    assert.ok(fs.existsSync(`${R}/test/data/changelog.json`));
+    const accumulated = JSON.parse(fs.readFileSync(`${R}/test/data/changelog.json`, 'utf8')) as ChangelogEntry[];
     assert.equal(accumulated.length, 1);
   });
 
   test('writes pr-body.md', () => {
-    mock({ '/test/data/legislators/A000055.json': legJson });
+    sandbox.mount({ [`${R}/test/data/legislators/A000055.json`]: legJson });
 
     generateChangeSummary({
-      cwd: '/test',
-      dataDir: '/test/data',
-      changelogDir: '/test/data/changelog',
-      accumulatedPath: '/test/data/changelog.json',
-      prBodyPath: '/test/.github/pr-body.md',
+      cwd: `${R}/test`,
+      dataDir: `${R}/test/data`,
+      changelogDir: `${R}/test/data/changelog`,
+      accumulatedPath: `${R}/test/data/changelog.json`,
+      prBodyPath: `${R}/test/.github/pr-body.md`,
       runId: 'run-bbb',
       today: '2026-02-20',
       fsModule: fs,
@@ -872,19 +875,19 @@ describe('generateChangeSummary', () => {
       stepSummaryPath: null,
     });
 
-    assert.ok(fs.existsSync('/test/.github/pr-body.md'));
-    const prBody = fs.readFileSync('/test/.github/pr-body.md', 'utf8');
+    assert.ok(fs.existsSync(`${R}/test/.github/pr-body.md`));
+    const prBody = fs.readFileSync(`${R}/test/.github/pr-body.md`, 'utf8');
     assert.ok(prBody.includes('## Congressional Data Update'));
   });
 
   test('works correctly with no changes', () => {
-    mock({});
+    sandbox.mount({});
     const entry = generateChangeSummary({
-      cwd: '/test',
-      dataDir: '/test/data',
-      changelogDir: '/test/data/changelog',
-      accumulatedPath: '/test/data/changelog.json',
-      prBodyPath: '/test/.github/pr-body.md',
+      cwd: `${R}/test`,
+      dataDir: `${R}/test/data`,
+      changelogDir: `${R}/test/data/changelog`,
+      accumulatedPath: `${R}/test/data/changelog.json`,
+      prBodyPath: `${R}/test/.github/pr-body.md`,
       runId: 'run-empty',
       today: '2026-03-01',
       fsModule: fs,
@@ -893,26 +896,26 @@ describe('generateChangeSummary', () => {
     });
     assert.equal(entry.legislators.added.length, 0);
     assert.equal(entry.bills.added.length, 0);
-    const prBody = fs.readFileSync('/test/.github/pr-body.md', 'utf8');
+    const prBody = fs.readFileSync(`${R}/test/.github/pr-body.md`, 'utf8');
     assert.ok(prBody.includes('_No content changes detected._'));
   });
 
   test('does not write accumulated changelog when accumulatedPath omitted', () => {
-    mock({
-      '/test/data/legislators/A000055.json': JSON.stringify({ bioguideId: 'A000055', nameTitle: 'Rep. X' }),
-      '/test/.github': {},
+    sandbox.mount({
+      [`${R}/test/data/legislators/A000055.json`]: JSON.stringify({ bioguideId: 'A000055', nameTitle: 'Rep. X' }),
+      [`${R}/test/.github`]: {},
     });
     generateChangeSummary({
-      cwd: '/test',
-      dataDir: '/test/data',
-      changelogDir: '/test/data/changelog',
-      prBodyPath: '/test/.github/pr-body.md',
+      cwd: `${R}/test`,
+      dataDir: `${R}/test/data`,
+      changelogDir: `${R}/test/data/changelog`,
+      prBodyPath: `${R}/test/.github/pr-body.md`,
       runId: 'run-no-acc',
       today: '2026-04-01',
       fsModule: fs,
       runGit: () => 'A\tdata/legislators/A000055.json',
       stepSummaryPath: null,
     });
-    assert.ok(!fs.existsSync('/test/data/changelog.json'));
+    assert.ok(!fs.existsSync(`${R}/test/data/changelog.json`));
   });
 });

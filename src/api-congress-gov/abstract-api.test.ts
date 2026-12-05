@@ -1,6 +1,6 @@
 import { test, describe, beforeEach, afterEach, before, after } from "node:test";
 import assert from "node:assert";
-import mock from "mock-fs";
+import { createTempFs } from "../test-utils/temp-fs.js";
 import fs from "node:fs";
 import fetchMock from "fetch-mock";
 import { setupTestEnvironment, cleanupTestEnvironment, TEST_API_KEY } from "../test-setup.js";
@@ -21,6 +21,9 @@ import {
   mockNominationListResponse,
   mockEndpointResponses,
 } from "./mocks/congress-api-responses.js";
+
+const sandbox = createTempFs();
+const R = sandbox.root;
 
 /**
  * Concrete implementation of AbstractCongressApi for testing
@@ -132,11 +135,11 @@ describe("AbstractCongressApi", () => {
 
   beforeEach(() => {
     fetchMock.hardReset();
-    mock({});
+    sandbox.mount({});
 
     // Create AbstractCongressApi instance with mocks
     // Use a unique temporary directory for each test to avoid cache conflicts
-    const tempDir = `/tmp/abstract-api-test-cache-${Date.now()}-${Math.random()}`;
+    const tempDir = `${R}/tmp/abstract-api-test-cache-${Date.now()}-${Math.random()}`;
     abstractApi = new TestAbstractCongressApi(
       119,
       fetchMock.fetchHandler as typeof fetch,
@@ -146,7 +149,7 @@ describe("AbstractCongressApi", () => {
 
   afterEach(() => {
     fetchMock.hardReset();
-    mock.restore();
+    sandbox.restore();
   });
 
   describe("constructor and configuration", () => {
@@ -163,11 +166,11 @@ describe("AbstractCongressApi", () => {
       const api = new TestAbstractCongressApi(
         118,
         fetchMock.fetchHandler as typeof fetch,
-        "/tmp/custom-cache",
+        `${R}/tmp/custom-cache`,
       );
       
       assert.strictEqual(api.getCongressionalTerm(), 118);
-      assert.strictEqual(api.testGetCacheDir(), "/tmp/custom-cache");
+      assert.strictEqual(api.testGetCacheDir(), `${R}/tmp/custom-cache`);
     });
 
     test("should use environment API key", () => {
@@ -637,7 +640,7 @@ describe("AbstractCongressApi", () => {
 
   describe("congressional term handling", () => {
     test("should use congressional term in bill endpoints", async () => {
-      const tempDir = `/tmp/abstract-api-test-cache-${Date.now()}-${Math.random()}`;
+      const tempDir = `${R}/tmp/abstract-api-test-cache-${Date.now()}-${Math.random()}`;
       const api = new TestAbstractCongressApi(118, fetchMock.fetchHandler as typeof fetch, tempDir);
       const expectedUrl = `https://api.congress.gov/v3/bill/118/hr/3?api_key=${api.testGetApiKey()}&format=json`;
       fetchMock.get(expectedUrl, mockBillResponse);

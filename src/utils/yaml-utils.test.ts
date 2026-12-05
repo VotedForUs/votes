@@ -3,9 +3,12 @@ import { strict as assert } from "node:assert";
 import * as fs from "fs";
 import * as path from "path";
 import * as os from "os";
-import mock from "mock-fs";
+import { createTempFs } from "../test-utils/temp-fs.js";
 import fetchMock from "fetch-mock";
 import { YamlUtils, YamlDownloadConfig } from "./yaml-utils.js";
+
+const sandbox = createTempFs();
+const R = sandbox.root;
 
 describe("YamlUtils", () => {
   const testCacheDir = "./test-cache";
@@ -177,14 +180,14 @@ describe("YamlUtils", () => {
 
     beforeEach(() => {
       fetchMock.hardReset();
-      mock({});
+      sandbox.mount({});
       originalFetch = globalThis.fetch;
       globalThis.fetch = fetchMock.fetchHandler as typeof fetch;
     });
 
     afterEach(() => {
       fetchMock.hardReset();
-      mock.restore();
+      sandbox.restore();
       globalThis.fetch = originalFetch;
     });
 
@@ -197,7 +200,7 @@ describe("YamlUtils", () => {
     });
 
     it("should skip cache when skipCache is true", async () => {
-      mock({ [testCacheDir + "/cached.json"]: JSON.stringify([{ existing: true }]) });
+      sandbox.mount({ [testCacheDir + "/cached.json"]: JSON.stringify([{ existing: true }]) });
       fetchMock.get(testUrl, { status: 200, body: mockYaml });
 
       const result = await YamlUtils.downloadYaml({
@@ -296,13 +299,13 @@ describe("YamlUtils", () => {
   });
 
   describe("clearCache", () => {
-    afterEach(() => mock.restore());
+    afterEach(() => sandbox.restore());
 
     it("should clear cache for a specific URL", () => {
       const url = testUrl;
       const urlFilename = path.basename(new URL(url).pathname).replace(/\.yaml$/, ".json");
       const cachePath = testCacheDir + "/" + urlFilename;
-      mock({ [cachePath]: '[]', [testCacheDir + "/other.json"]: '[]' });
+      sandbox.mount({ [cachePath]: '[]', [testCacheDir + "/other.json"]: '[]' });
       assert.ok(fs.existsSync(cachePath));
       YamlUtils.clearCache(testCacheDir, url);
       assert.ok(!fs.existsSync(cachePath));
@@ -319,28 +322,28 @@ describe("YamlUtils", () => {
     });
 
     it("should handle missing cache directory gracefully", () => {
-      mock({});
+      sandbox.mount({});
       assert.doesNotThrow(() => YamlUtils.clearCache("/nonexistent-dir"));
     });
 
     it("should handle URL not in cache gracefully", () => {
-      mock({ [testCacheDir + "/a.json"]: "[]" });
+      sandbox.mount({ [testCacheDir + "/a.json"]: "[]" });
       assert.doesNotThrow(() => YamlUtils.clearCache(testCacheDir, "https://example.com/missing.yaml"));
     });
   });
 
   describe("getCacheStats", () => {
-    afterEach(() => mock.restore());
+    afterEach(() => sandbox.restore());
 
     it("should return empty stats for missing directory", () => {
-      mock({});
+      sandbox.mount({});
       const stats = YamlUtils.getCacheStats("/nonexistent-dir");
       assert.strictEqual(stats.totalFiles, 0);
       assert.strictEqual(stats.totalSize, 0);
     });
 
     it("should return file stats for existing cache directory", () => {
-      mock({ [testCacheDir + "/a.json"]: '["data1"]', [testCacheDir + "/b.json"]: '["data2"]' });
+      sandbox.mount({ [testCacheDir + "/a.json"]: '["data1"]', [testCacheDir + "/b.json"]: '["data2"]' });
       const stats = YamlUtils.getCacheStats(testCacheDir);
       assert.strictEqual(stats.totalFiles, 2);
       assert.ok(stats.totalSize > 0);
@@ -349,17 +352,17 @@ describe("YamlUtils", () => {
   });
 
   describe("loadFromCache", () => {
-    afterEach(() => mock.restore());
+    afterEach(() => sandbox.restore());
 
     it("should load and parse JSON data", () => {
       const data = [{ id: 1, name: "Test" }];
-      mock({ "/cache/data.json": JSON.stringify(data) });
-      const result = YamlUtils.loadFromCache("/cache/data.json");
+      sandbox.mount({ [`${R}/cache/data.json`]: JSON.stringify(data) });
+      const result = YamlUtils.loadFromCache(`${R}/cache/data.json`);
       assert.deepStrictEqual(result, data);
     });
 
     it("should throw on missing file", () => {
-      mock({});
+      sandbox.mount({});
       assert.throws(() => YamlUtils.loadFromCache("/nonexistent.json"), /Failed to load cached YAML/);
     });
   });
