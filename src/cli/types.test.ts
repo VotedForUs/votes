@@ -42,6 +42,31 @@ describe("processTypesFile", () => {
     );
   });
 
+  it("keeps everything after a one-line JSDoc comment inside a module", () => {
+    runProcessTypesFileTest(
+      `declare module "a" {
+    export interface Row {
+        /** e.g. "S.J.Res. 197" */
+        issue?: string;
+        tally?: {
+            yeas?: number;
+        };
+    }
+    export interface After {
+        ok: boolean;
+    }
+}
+declare module "b" {
+    export type Later = string;
+}`,
+      (output) => {
+        assert.ok(output.includes("issue?: string"), "Line after the one-line comment is kept");
+        assert.ok(output.includes("export interface After"), "Declarations after it stay in the module");
+        assert.ok(output.includes("export type Later = string"), "The next module is processed");
+      }
+    );
+  });
+
   it("should remove import statements", () => {
     runProcessTypesFileTest(
       `declare module "test" {
