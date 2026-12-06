@@ -1,4 +1,6 @@
 import { YamlDownloadConfig, YamlDownloadResult } from "../yaml-utils.js";
+import * as yaml from "js-yaml";
+import { sourceRefFor } from "../source-ref.js";
 // import { RawLegislatorsData, RawLegislatorsSocialMediaData } from '../../legislators/congress-legislators.types.js'; // Unused import
 import {
   mockLegislatorsData,
@@ -57,48 +59,23 @@ export class MockYamlUtils {
     }
 
     const { url } = config;
+    // Mock data may be raw YAML (a real file, parsed like production) or already-parsed data
+    const respond = (raw: any, fromCache: boolean): YamlDownloadResult<T> => ({
+      data: (typeof raw === "string" ? yaml.load(raw) : raw) as T,
+      fromCache,
+      url,
+      source: sourceRefFor(url, typeof raw === "string" ? raw : JSON.stringify(raw)),
+    });
 
-    // Check if we have fromCache mock data for this URL
-    if (this.fromCacheData.has(url)) {
-      return {
-        data: this.fromCacheData.get(url),
-        fromCache: true,
-        url,
-      };
-    }
-
-    // Check if we have mock data for this URL
-    if (this.mockData.has(url)) {
-      return {
-        data: this.mockData.get(url),
-        fromCache: false,
-        url,
-      };
-    }
+    if (this.fromCacheData.has(url)) return respond(this.fromCacheData.get(url), true);
+    if (this.mockData.has(url)) return respond(this.mockData.get(url), false);
 
     // Default mock data based on URL
-    if (url.includes("legislators-current.yaml")) {
-      return {
-        data: mockLegislatorsData as T,
-        fromCache: false,
-        url,
-      };
-    }
-
-    if (url.includes("legislators-social-media.yaml")) {
-      return {
-        data: mockSocialMediaData as T,
-        fromCache: false,
-        url,
-      };
-    }
+    if (url.includes("legislators-current.yaml")) return respond(mockLegislatorsData, false);
+    if (url.includes("legislators-social-media.yaml")) return respond(mockSocialMediaData, false);
 
     // If no specific mock data, return empty array
-    return {
-      data: [] as T,
-      fromCache: false,
-      url,
-    };
+    return respond([], false);
   }
 
   /**

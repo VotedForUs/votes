@@ -22,6 +22,17 @@ export type CongressApiRequest = {
   session?: string;
 }
 
+/**
+ * Provenance of one fetched document (Congress.gov response, senate.gov XML,
+ * congress-legislators YAML): where it came from, when, and the SHA-256 of the
+ * response body as received. The URL never carries the API key.
+ */
+export type SourceRef = {
+  url: string;
+  retrieved: string;
+  sha256: string;
+}
+
 export type CongressApiPagination = {
   count: number;
   next?: string;
@@ -65,7 +76,12 @@ export type CosponsoredLegislationParams = CongressApiParamsList;
 export type CommitteeListParams = CongressApiParamsList;
 
 // Nomination API params
-export type NominationListParams = CongressApiParamsList;
+export type NominationListParams = CongressApiParamsList & {
+  fromDateTime?: string;
+  toDateTime?: string;
+};
+
+export type TreatyListParams = NominationListParams;
 
 // ===== BASE INFO TYPES =====
 
@@ -156,18 +172,46 @@ export type CommitteeInfo = {
   updateDate: string;
 }
 
+/** Row of the /nomination/{congress} list */
 export type NominationInfo = {
+  citation: string;
   congress: number;
   description: string;
   latestAction?: {
     actionDate: string;
     text: string;
   };
-  nominationNumber: string;
+  nominationType?: NominationType;
+  number: number;
+  organization?: string;
+  /** "00" when the nomination is not split into parts */
   partNumber: string;
   receivedDate: string;
   url: string;
   updateDate: string;
+}
+
+export type NominationType = {
+  isCivilian?: boolean;
+  isMilitary?: boolean;
+}
+
+export type Nominee = {
+  introText?: string;
+  nomineeCount?: number;
+  ordinal?: number;
+  organization?: string;
+  positionTitle?: string;
+  url?: string;
+}
+
+/** /nomination/{congress}/{number}[-{part}] */
+export type NominationDetail = Omit<NominationInfo, 'url'> & {
+  actions?: { count: number; url: string };
+  authorityDate?: string;
+  committees?: { count: number; url: string };
+  isList?: boolean;
+  nominees?: Nominee[];
 }
 
 // ===== HOUSE VOTES TYPES =====
@@ -200,6 +244,11 @@ export type HouseRollCallVote = {
   legislationNumber?: string;
   legislationType?: string;
   legislationUrl?: string;
+  /** Present when the vote is on an amendment, e.g. "HAMDT" (one of AMENDMENT_TYPES, uppercase) */
+  amendmentType?: string;
+  amendmentNumber?: string;
+  /** e.g. "Austin Scott of Georgia Amendment" */
+  amendmentAuthor?: string;
   result: string;
   rollCallNumber: number;
   sessionNumber: number;
@@ -229,6 +278,11 @@ export type HouseRollCallVoteDetails = {
   legislationType?: string;
   legislationNumber?: string;
   legislationUrl?: string;
+  /** Present when the vote is on an amendment, e.g. "HAMDT" (one of AMENDMENT_TYPES, uppercase) */
+  amendmentType?: string;
+  amendmentNumber?: string;
+  /** e.g. "Austin Scott of Georgia Amendment" */
+  amendmentAuthor?: string;
   votePartyTotal: HouseVotePartyTotal[];
 }
 
@@ -266,52 +320,6 @@ export type HouseVoteMemberVotes = {
   voteType: string;
 }
 
-// ===== SENATE VOTES TYPES =====
-
-export type SenateVote = {
-  congress: number;
-  date: string;
-  issue: string;
-  question: string;
-  result: string;
-  title: string;
-  vote_number: number;
-  vote_tally?: {
-    yeas: number;
-    nays: number;
-    present: number;
-    absent: number;
-  };
-  vote_document_text?: string;
-  vote_document_url?: string;
-}
-
-export type SenateVoteMember = {
-  bioguide_id: string;
-  first_name: string;
-  last_name: string;
-  party: string;
-  state: string;
-  vote_cast: string;
-}
-
-export type SenateVoteDetails = {
-  congress: number;
-  date: string;
-  issue: string;
-  question: string;
-  result: string;
-  title: string;
-  vote_number: number;
-  members: SenateVoteMember[];
-  vote_tally: {
-    yeas: number;
-    nays: number;
-    present: number;
-    absent: number;
-  };
-}
-
 // ===== BILLS TYPES =====
 
 // Common recorded vote structure used in both actions and bill summaries
@@ -336,6 +344,12 @@ export type BillAction = {
     systemCode: string;
     url: string;
   }>;
+  /** Treaty and nomination actions name one committee here instead of `committees` */
+  committee?: {
+    name: string;
+    systemCode: string;
+    url: string;
+  };
   recordedVotes?: RecordedVote[];
   sourceSystem?: {
     code?: string | number;
@@ -405,14 +419,21 @@ export type BillCommittee = {
   }>;
 }
 
+export type BillLaw = {
+  number: string;
+  type: string;
+}
+
+export type BillRelationship = {
+  identifiedBy: string;
+  type: string;
+}
+
 export type BillRelatedBill = {
   congress: number;
   latestAction?: BillLatestAction;
   number: string;
-  relationshipDetails?: Array<{
-    identifiedBy: string;
-    type: string;
-  }>;
+  relationshipDetails?: BillRelationship[];
   title: string;
   type: string;
   url: string;
@@ -438,13 +459,121 @@ export type BillTitle = {
   chamberName?: string;
 }
 
+export type BillSummary = {
+  actionDate: string;
+  actionDesc: string;
+  text: string;
+  updateDate?: string;
+  versionCode: string;
+}
+
+// ===== AMENDMENTS TYPES =====
+
+/** A bill or amendment that an amendment amends */
+export type AmendedItem = {
+  congress: number;
+  number: string;
+  originChamber?: string;
+  originChamberCode?: string;
+  title?: string;
+  type: string;
+  updateDateIncludingText?: string;
+  url: string;
+}
+
+/** /amendment/{congress}/{type}/{number} */
+export type AmendmentDetail = {
+  actions?: { count: number; url: string };
+  amendedAmendment?: AmendedItem;
+  amendedBill?: AmendedItem;
+  amendmentsToAmendment?: { count: number; url: string };
+  chamber?: string;
+  congress: number;
+  cosponsors?: { count: number; countIncludingWithdrawnCosponsors?: number; url: string };
+  description?: string;
+  latestAction?: BillLatestAction & { links?: Array<{ name: string; url: string }> };
+  number: string;
+  onBehalfOfSponsor?: Array<Pick<BillSponsor, 'bioguideId' | 'firstName' | 'fullName' | 'lastName' | 'party' | 'state' | 'url'> & { type: string }>;
+  proposedDate?: string;
+  purpose?: string;
+  sponsors?: Array<Pick<BillSponsor, 'bioguideId' | 'firstName' | 'fullName' | 'lastName' | 'party' | 'state' | 'url'>>;
+  submittedDate?: string;
+  textVersions?: { count: number; url: string };
+  /** e.g. "SAMDT" (one of AMENDMENT_TYPES, uppercase) */
+  type: string;
+  updateDate: string;
+}
+
+// ===== TREATIES TYPES =====
+
+/** Row of the /treaty/{congress} list */
+export type TreatyInfo = {
+  congressConsidered?: number | null;
+  congressReceived: number;
+  number: number;
+  parts?: Record<string, unknown>;
+  /** "" or a letter, for treaties split into parts */
+  suffix: string;
+  topic?: string;
+  transmittedDate?: string;
+  updateDate: string;
+  url: string;
+}
+
+/** /treaty/{congress}/{number}[/{suffix}]: one entry per part */
+export type TreatyDetail = Omit<TreatyInfo, 'url'> & {
+  actions?: { count: number; url: string };
+  countriesParties?: Array<{ name: string }>;
+  inForceDate?: string | null;
+  indexTerms?: Array<{ name: string }>;
+  oldNumber?: string | null;
+  oldNumberDisplayName?: string | null;
+  relatedDocs?: Array<Record<string, unknown>>;
+  resolutionText?: string | null;
+  titles?: TreatyTitle[];
+}
+
+export type TreatyTitle = {
+  title: string;
+  titleType: string;
+}
+
+// ===== CONGRESS TYPES =====
+
+export type CongressSession = {
+  chamber: string;
+  endDate?: string;
+  number: number;
+  startDate: string;
+  type: string;
+}
+
+/** /congress/current */
+export type CongressInfo = {
+  endYear: string;
+  name: string;
+  number: number;
+  sessions: CongressSession[];
+  startYear: string;
+  updateDate: string;
+  url: string;
+}
+
 // Bill types as a const array for iteration and type derivation
 export const BILL_TYPES = ['hr', 's', 'hjres', 'sjres', 'hconres', 'sconres', 'hres', 'sres'] as const;
 export type BillType = typeof BILL_TYPES[number];
 export type BillTypeUpper = Uppercase<BillType>;
 // Union type for backwards compatibility (accepts both lowercase and uppercase)
 export type BillTypes = BillType | BillTypeUpper;
-export type Chambers = 'house' | 'senate' | 'House' | 'Senate';
+// Amendment types as a const array, as Congress.gov writes them in paths (/amendment/{congress}/{type}/{n})
+export const AMENDMENT_TYPES = ['samdt', 'hamdt', 'suamdt'] as const;
+export type AmendmentType = typeof AMENDMENT_TYPES[number];
+export type AmendmentTypeUpper = Uppercase<AmendmentType>;
+// Accepts both cases, like BillTypes
+export type AmendmentTypes = AmendmentType | AmendmentTypeUpper;
+/** Chamber, lowercase (paths and stored files) */
+export type Chamber = 'house' | 'senate';
+export type Chambers = Chamber | 'House' | 'Senate';
 export type ChamberCodes = 'h' | 's' | 'H' | 'S';
 
 export type BaseBillSummary = {
@@ -466,40 +595,45 @@ export type BillActionSummary = {
   url?: string;
 }
 // Extended bill summary interface - contains additional fields that may be present
+/**
+ * Link to a sub-list of a record (`/bill/.../cosponsors` and similar):
+ * Congress.gov gives the count and the URL, not the items.
+ */
+export type CongressApiLink = {
+  count: number;
+  countIncludingWithdrawnCosponsors?: number;
+  url: string;
+}
+
+/** /bill/{congress}/{type}/{number}: sub-lists come as links (checked against the real response) */
 export type ExtendedBillSummary = BaseBillSummary & {
   constitutionalAuthorityStatementText?: string;
+  legislationUrl?: string;
+  updateDateIncludingText?: string;
   policyArea?: BillPolicyArea;
-  subjects?: BillSubject;
-  sponsors?: BillSponsor;
+  subjects?: CongressApiLink;
+  sponsors?: Array<BillSponsor & { isByRequest?: string }>;
   actions?: BillActionSummary;
-  cosponsors?: BillCosponsor;
-  committees?: BillCommittee;
+  cosponsors?: CongressApiLink;
+  committees?: CongressApiLink;
   committeeReports?: Array<{
     citation: string;
     url: string;
   }>;
-  relatedBills?: BillRelatedBill;
-  amendments?: BillAmendment;
+  relatedBills?: CongressApiLink;
+  amendments?: CongressApiLink;
+  summaries?: CongressApiLink;
+  titles?: CongressApiLink;
+  textVersions?: CongressApiLink;
   cboCostEstimates?: Array<{
     description: string;
     pubDate: string;
     title: string;
     url: string;
   }>;
-  laws?: Array<{
-    number: string;
-    type: string;
-  }>;
+  laws?: BillLaw[];
   notes?: Array<{
     text: string;
-  }>;
-  textVersions?: Array<{
-    date: string;
-    type: string;
-    formats: Array<{
-      type: string;
-      url: string;
-    }>;
   }>;
 }
 
@@ -518,14 +652,6 @@ export type HouseVoteResponse = {
 
 export type HouseMembersResponse = {
   houseRollCallVoteMemberVotes: HouseVoteMemberVotes;
-  request: CongressApiRequest;
-}
-
-// ===== SENATE VOTES API RESPONSE TYPES =====
-
-export type SenateVoteListResponse = {
-  votes: SenateVote[];
-  pagination: CongressApiPagination;
   request: CongressApiRequest;
 }
 
@@ -626,12 +752,58 @@ export type CommitteeListResponse = {
   request: CongressApiRequest;
 }
 
+// ===== BILL DETAIL LIST RESPONSE TYPES =====
+
+export type BillSummariesResponse = {
+  summaries: BillSummary[];
+  pagination?: CongressApiPagination;
+  request?: CongressApiRequest;
+}
+
+export type BillRelatedBillsResponse = {
+  relatedBills: BillRelatedBill[];
+  pagination?: CongressApiPagination;
+  request?: CongressApiRequest;
+}
+
+// ===== AMENDMENTS, TREATIES, CONGRESS API RESPONSE TYPES =====
+
+export type AmendmentResponse = {
+  amendment: AmendmentDetail;
+  request?: CongressApiRequest;
+}
+
+/** /{bill|amendment|nomination|treaty}/.../actions: every subject's actions share BillAction's shape */
+export type ActionsResponse = BillActionsResponse;
+
+export type TreatyResponse = {
+  /** An array even for a treaty with no parts */
+  treaty: TreatyDetail[];
+  request?: CongressApiRequest;
+}
+
+export type TreatyListResponse = {
+  treaties: TreatyInfo[];
+  pagination: CongressApiPagination;
+  request: CongressApiRequest;
+}
+
+export type CongressResponse = {
+  congress: CongressInfo;
+  request?: CongressApiRequest;
+}
+
 // ===== NOMINATIONS API RESPONSE TYPES =====
 
 export type NominationListResponse = {
   nominations: NominationInfo[];
   pagination: CongressApiPagination;
   request: CongressApiRequest;
+}
+
+export type NominationResponse = {
+  nomination: NominationDetail;
+  request?: CongressApiRequest;
 }
 
 // ===== ERROR RESPONSE TYPES =====

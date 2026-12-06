@@ -25,7 +25,6 @@ import {
   BillLatestAction,
   BillAction,
   BillTitle,
-  SenateVote,
   HouseVoteListResponse,
   HouseVoteResponse,
   HouseMembersResponse,
@@ -41,7 +40,6 @@ import {
   CosponsoredLegislationResponse,
   CommitteeListResponse,
   NominationListResponse,
-  SenateVoteListResponse,
   CongressApiError,
   ExtendedBillSummary,
 } from "../abstract-api.types.js";
@@ -479,8 +477,9 @@ export const mockBillActionsWithoutChamberVotes: BillActionsResponse = {
   request: mockCongressApiRequest,
 };
 
+const { titles: _titles, actions: _actions, ...mockBillSummaryFields } = mockBillSummary;
 export const mockBillWithActions: BillWithActions = {
-  ...mockBillSummary,
+  ...mockBillSummaryFields,
   id: `${mockBillSummary.congress}-${mockBillSummary.type}-${mockBillSummary.number}`,
   actions: {
     actions: mockBillActions,
@@ -781,80 +780,48 @@ export const mockCommitteeListResponse: CommitteeListResponse = {
 
 // ===== NOMINATIONS API RESPONSES =====
 
+/** Two real rows of /nomination/119 (2026-12-06): one whole nomination and one part of a split nomination. */
 export const mockNominationsList: NominationInfo[] = [
   {
-    congress: 119,
-    description: "John Doe to be Secretary of Agriculture",
-    latestAction: {
-      actionDate: "2025-01-15",
-      text: "Confirmed by Senate",
+    "citation": "PN1272-16",
+    "congress": 119,
+    "description": "Zachary Paul West, of Oklahoma, to be United States District Judge for the Eastern District of Oklahoma, vice Ronald A. White, retired.",
+    "latestAction": {
+      "actionDate": "2026-12-03",
+      "text": "Cloture motion presented in Senate."
     },
-    nominationNumber: "PN1",
-    partNumber: "1",
-    receivedDate: "2025-01-10",
-    url: "https://api.congress.gov/v3/nomination/119/PN1",
-    updateDate: "2025-01-15T11:00:00Z",
+    "nominationType": {
+      "isCivilian": true
+    },
+    "number": 1272,
+    "organization": "The Judiciary",
+    "partNumber": "16",
+    "receivedDate": "2026-09-14",
+    "updateDate": "2026-12-04T12:00:41Z",
+    "url": "https://api.congress.gov/v3/nomination/119/1272-16?format=json"
   },
   {
-    congress: 119,
-    description: "Jane Smith to be Secretary of Commerce",
-    latestAction: {
-      actionDate: "2025-01-12",
-      text: "Received in Senate",
+    "citation": "PN1272-16",
+    "congress": 119,
+    "description": "Zachary Paul West, of Oklahoma, to be United States District Judge for the Eastern District of Oklahoma, vice Ronald A. White, retired.",
+    "latestAction": {
+      "actionDate": "2026-12-03",
+      "text": "Cloture motion presented in Senate."
     },
-    nominationNumber: "PN2",
-    partNumber: "1",
-    receivedDate: "2025-01-12",
-    url: "https://api.congress.gov/v3/nomination/119/PN2",
-    updateDate: "2025-01-12T11:00:00Z",
-  },
+    "nominationType": {
+      "isCivilian": true
+    },
+    "number": 1272,
+    "organization": "The Judiciary",
+    "partNumber": "16",
+    "receivedDate": "2026-09-14",
+    "updateDate": "2026-12-04T12:00:41Z",
+    "url": "https://api.congress.gov/v3/nomination/119/1272-16?format=json"
+  }
 ];
 
 export const mockNominationListResponse: NominationListResponse = {
   nominations: mockNominationsList,
-  pagination: mockCongressApiPagination,
-  request: mockCongressApiRequest,
-};
-
-// ===== SENATE VOTES API RESPONSES =====
-
-export const mockSenateVotes: SenateVote[] = [
-  {
-    congress: 119,
-    date: "2025-01-15",
-    issue: "Confirmation of John Doe",
-    question: "On the Nomination",
-    result: "Confirmed",
-    title: "Confirmation Vote",
-    vote_number: 1,
-    vote_tally: {
-      yeas: 52,
-      nays: 48,
-      present: 0,
-      absent: 0,
-    },
-    vote_document_text: "The nomination was confirmed.",
-    vote_document_url: "https://senate.gov/legislative/LIS/roll_call_lists/roll_call_vote_cfm.cfm?congress=119&session=1&vote=00001",
-  },
-  {
-    congress: 119,
-    date: "2025-01-16",
-    issue: "H.R. 1 - Test Bill",
-    question: "On Passage of the Bill",
-    result: "Passed",
-    title: "Final Passage",
-    vote_number: 2,
-    vote_tally: {
-      yeas: 55,
-      nays: 45,
-      present: 0,
-      absent: 0,
-    },
-  },
-];
-
-export const mockSenateVoteListResponse: SenateVoteListResponse = {
-  votes: mockSenateVotes,
   pagination: mockCongressApiPagination,
   request: mockCongressApiRequest,
 };

@@ -1,4 +1,6 @@
 import * as fs from "fs";
+import type { SourceRef } from "../api-congress-gov/abstract-api.types.js";
+import { readSourceSidecar, sourceRefFor, writeSourceSidecar } from "./source-ref.js";
 import * as path from "path";
 import * as yaml from "js-yaml";
 import { CacheConfig, isCacheFileFresh } from "./cache-config.js";
@@ -39,6 +41,11 @@ export interface YamlDownloadResult<T = any> {
   cachePath?: string;
   /** Download URL */
   url: string;
+  /**
+   * Provenance: URL, retrieval time and SHA-256 of the YAML text. The cache
+   * stores parsed JSON, so this comes from the sidecar written at download.
+   */
+  source?: SourceRef;
 }
 
 
@@ -79,9 +86,10 @@ export class YamlUtils {
     const cachePath = this.getCachePath(url, cacheDir, cacheFilename);
 
     const hasCachedCopy = useCache && !skipCache && fs.existsSync(cachePath);
+    const cachedSource = hasCachedCopy ? readSourceSidecar(cachePath) : undefined;
 
-    // Serve from cache unless skipped or older than maxAgeMs
-    if (hasCachedCopy && isCacheFileFresh(cachePath, maxAgeMs)) {
+    // Serve from cache unless skipped, older than maxAgeMs, or cached before provenance was recorded
+    if (hasCachedCopy && cachedSource && isCacheFileFresh(cachePath, maxAgeMs)) {
       console.log(`Loading YAML data from cache: ${cachePath}`);
       const cachedData = this.loadFromCache<T>(cachePath);
       return {
@@ -89,6 +97,7 @@ export class YamlUtils {
         fromCache: true,
         cachePath,
         url,
+        source: cachedSource,
       };
     }
 
@@ -111,15 +120,18 @@ export class YamlUtils {
         fromCache: true,
         cachePath,
         url,
+        source: cachedSource,
       };
     }
 
+    const source = sourceRefFor(url, yamlText);
     const yamlData = yaml.load(yamlText) as T;
     console.log(`Successfully downloaded and parsed YAML data`);
 
     // Save to cache
     if (useCache) {
       this.saveToCache(cachePath, yamlData);
+      writeSourceSidecar(cachePath, source);
       console.log(`YAML data cached to: ${cachePath}`);
     }
 
@@ -128,6 +140,7 @@ export class YamlUtils {
       fromCache: false,
       cachePath: useCache ? cachePath : undefined,
       url,
+      source,
     };
   }
 

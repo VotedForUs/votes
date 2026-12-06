@@ -12,7 +12,10 @@ import {
   getErrorMessage,
   FetchError,
   CachedApiCallConfig,
+  getCacheFilePath,
 } from "./fetchUtils.js";
+import { sha256 } from "./source-ref.js";
+import type { SourceRef } from "../api-congress-gov/abstract-api.types.js";
 
 const sandbox = createTempFs();
 const R = sandbox.root;
@@ -538,4 +541,61 @@ describe("fetchUtils", () => {
     });
   });
 
+});
+
+describe("makeCachedApiCall provenance, retries and freshness", () => {
+  const sandbox = createTempFs();
+  const dir = `${sandbox.root}/prov`;
+  beforeEach(() => sandbox.mount({ [dir]: {} }));
+  afterEach(() => sandbox.restore());
+
+  const scripted = (responses: Array<{ status: number; body: string }>) => {
+    const urls: string[] = [];
+    const fn = (async (url: string | URL) => {
+      urls.push(String(url));
+      const r = responses.shift();
+      if (!r) throw new Error("no response queued");
+      return new Response(r.body, { status: r.status });
+    }) as typeof fetch;
+    return { fn, urls };
+  };
+  const config = (extra: Partial<CachedApiCallConfig> = {}): CachedApiCallConfig => ({ baseUrl: "https://api.congress.gov/v3", apiKey: "SECRET", cacheDir: dir, ...extra });
+
+  test("reports the source of a fetched and of a cached response", async () => {
+    const body = '{"ok":true}';
+    const f = scripted([{ status: 200, body }]);
+    const seen: SourceRef[] = [];
+    await makeCachedApiCall("/bill/119", config({ onSource: (s) => seen.push(s) }), { limit: 2 }, f.fn);
+    await makeCachedApiCall("/bill/119", config({ onSource: (s) => seen.push(s) }), { limit: 2 }, f.fn);
+    assert.equal(f.urls.length, 1);
+    assert.equal(seen.length, 2);
+    assert.deepEqual(seen[1], seen[0]);
+    assert.equal(seen[0].url, "https://api.congress.gov/v3/bill/119?format=json&limit=2");
+    assert.equal(seen[0].sha256, sha256(body));
+  });
+
+  test("re-fetches a cached response that predates provenance when a source is wanted", async () => {
+    const cacheFile = getCacheFilePath(dir, "/bill/119");
+    sandbox.mount({ [cacheFile]: '{"old":true}' });
+    const f = scripted([{ status: 200, body: '{"new":true}' }]);
+    assert.deepEqual(await makeCachedApiCall("/bill/119", config(), undefined, f.fn), { old: true });
+    assert.deepEqual(await makeCachedApiCall("/bill/119", config({ onSource: () => {} }), undefined, f.fn), { new: true });
+  });
+
+  test("retries 429 and 5xx when asked, waiting between attempts", async () => {
+    const waits: number[] = [];
+    const f = scripted([{ status: 429, body: "" }, { status: 503, body: "" }, { status: 200, body: "{}" }]);
+    let before = 0;
+    await makeCachedApiCall("/x", config({ retry: { attempts: 4, sleep: async (ms) => void waits.push(ms) }, beforeRequest: async () => void before++ }), undefined, f.fn);
+    assert.deepEqual(waits, [60_000, 4000]);
+    assert.equal(before, 3);
+  });
+
+  test("re-fetches a cached response older than maxAgeMs", async () => {
+    const f = scripted([{ status: 200, body: '{"n":1}' }, { status: 200, body: '{"n":2}' }]);
+    await makeCachedApiCall("/y", config(), undefined, f.fn);
+    const old = new Date(Date.now() - 2 * 3600_000);
+    fs.utimesSync(getCacheFilePath(dir, "/y"), old, old);
+    assert.deepEqual(await makeCachedApiCall("/y", config({ maxAgeMs: 3600_000 }), undefined, f.fn), { n: 2 });
+  });
 });

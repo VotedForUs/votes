@@ -1,4 +1,5 @@
 import { describe, it, beforeEach, afterEach } from "node:test";
+import { sha256 } from "./source-ref.js";
 import { strict as assert } from "node:assert";
 import * as fs from "fs";
 import * as path from "path";
@@ -225,8 +226,11 @@ describe("YamlUtils", () => {
       const HOUR = 60 * 60 * 1000;
       const cacheFile = () => path.join(testCacheDir, "aged.json");
       /** Writes the cached copy and backdates it by `ageMs`. */
-      const seedCache = (ageMs: number) => {
-        sandbox.mount({ [cacheFile()]: JSON.stringify([{ version: "old" }]) });
+      const seedCache = (ageMs: number, withSource = true) => {
+        sandbox.mount({
+          [cacheFile()]: JSON.stringify([{ version: "old" }]),
+          ...(withSource ? { [`${cacheFile()}.source`]: JSON.stringify({ url: testUrl, retrieved: "2026-01-01T00:00:00.000Z", sha256: "abc" }) } : {}),
+        });
         const when = new Date(Date.now() - ageMs);
         fs.utimesSync(cacheFile(), when, when);
       };
@@ -246,6 +250,21 @@ describe("YamlUtils", () => {
         assert.strictEqual(result.fromCache, true);
         assert.deepStrictEqual(result.data, [{ version: "old" }]);
         assert.strictEqual(fetchMock.callHistory.calls().length, 0);
+      });
+
+      it("re-downloads a cached copy that has no provenance sidecar, and records one", async () => {
+        seedCache(10 * 60 * 1000, false);
+        fetchMock.get(testUrl, { status: 200, body: "- version: new\n" });
+        const result = await YamlUtils.downloadYaml({ url: testUrl, cacheDir: testCacheDir, cacheFilename: "aged.json", maxAgeMs: HOUR });
+        assert.strictEqual(result.fromCache, false);
+        assert.strictEqual(result.source?.sha256, sha256("- version: new\n"));
+        assert.deepStrictEqual(JSON.parse(fs.readFileSync(`${cacheFile()}.source`, "utf8")), result.source);
+      });
+
+      it("returns the recorded provenance with a cached copy", async () => {
+        seedCache(10 * 60 * 1000);
+        const result = await YamlUtils.downloadYaml({ url: testUrl, cacheDir: testCacheDir, cacheFilename: "aged.json", maxAgeMs: HOUR });
+        assert.strictEqual(result.source?.sha256, "abc");
       });
 
       it("keeps a permanent cache when maxAgeMs is omitted", async () => {

@@ -96,10 +96,6 @@ class TestAbstractCongressApi extends AbstractCongressApi {
     return this.fetchNominations(congress);
   }
 
-  public testFetchSenateVotes(congress: number, year: number) {
-    return this.fetchSenateVotes(congress, year);
-  }
-
   public testEnsureInitialized() {
     return this.ensureInitialized();
   }
@@ -118,6 +114,11 @@ class TestAbstractCongressApi extends AbstractCongressApi {
 
   public getIsInitialized() {
     return this.isInitialized;
+  }
+
+  /** Calls any protected method by name (v3 endpoint tests). */
+  public callProtected(name: string, ...args: unknown[]): Promise<any> {
+    return (this as unknown as Record<string, (...a: unknown[]) => Promise<any>>)[name](...args);
   }
 }
 
@@ -234,24 +235,24 @@ describe("AbstractCongressApi", () => {
   });
 
   describe("House votes API methods", () => {
-    test("should fetch House votes successfully", async () => {
-      const expectedUrl = `https://api.congress.gov/v3/house-vote/119/1?api_key=${abstractApi.testGetApiKey()}&format=json`;
-      fetchMock.get(expectedUrl, mockHouseVoteListResponse);
+    test("should fetch every page of House votes", async () => {
+      const rows = mockHouseVoteListResponse.houseRollCallVotes;
+      fetchMock.get("path:/v3/house-vote/119/1", (call) =>
+        new URL(call.url).searchParams.get("offset") === "0"
+          ? { houseRollCallVotes: rows, pagination: { count: rows.length * 2, next: "more" } }
+          : { houseRollCallVotes: rows, pagination: { count: rows.length * 2 } },
+      );
 
       const votes = await abstractApi.testFetchHouseVotes(119, 1);
-      
-      assert.ok(Array.isArray(votes));
-      assert.strictEqual(votes.length, mockHouseVoteListResponse.houseRollCallVotes.length);
+
+      assert.strictEqual(votes.length, rows.length * 2);
+      assert.strictEqual(fetchMock.callHistory.calls().length, 2);
+      assert.match(fetchMock.callHistory.calls()[1].url, /offset=250/);
     });
 
-    test("should throw error when no votes found", async () => {
-      const expectedUrl = `https://api.congress.gov/v3/house-vote/119/2?api_key=${abstractApi.testGetApiKey()}&format=json`;
-      fetchMock.get(expectedUrl, { houseRollCallVotes: [] });
-
-      await assert.rejects(
-        () => abstractApi.testFetchHouseVotes(119, 2),
-        /No votes found in the API response/
-      );
+    test("should return no votes before a session's first vote (404)", async () => {
+      fetchMock.get("path:/v3/house-vote/120/1", { status: 404, body: { error: "Not found" } });
+      assert.deepStrictEqual(await abstractApi.testFetchHouseVotes(120, 1), []);
     });
 
     test("should fetch House vote details successfully", async () => {
@@ -264,7 +265,7 @@ describe("AbstractCongressApi", () => {
     });
 
     test("should fetch House vote members successfully", async () => {
-      const expectedUrl = `https://api.congress.gov/v3/house-vote/119/1/1/members?api_key=${abstractApi.testGetApiKey()}&format=json`;
+      const expectedUrl = `https://api.congress.gov/v3/house-vote/119/1/1/members?api_key=${abstractApi.testGetApiKey()}&format=json&limit=500`;
       fetchMock.get(expectedUrl, mockHouseMembersResponse);
 
       const members = await abstractApi.testFetchHouseVoteMembers(119, 1, 1);
@@ -274,7 +275,7 @@ describe("AbstractCongressApi", () => {
     });
 
     test("should handle empty member results", async () => {
-      const expectedUrl = `https://api.congress.gov/v3/house-vote/119/1/2/members?api_key=${abstractApi.testGetApiKey()}&format=json`;
+      const expectedUrl = `https://api.congress.gov/v3/house-vote/119/1/2/members?api_key=${abstractApi.testGetApiKey()}&format=json&limit=500`;
       fetchMock.get(expectedUrl, {
         houseRollCallVoteMemberVotes: {
           congress: 119,
@@ -293,7 +294,7 @@ describe("AbstractCongressApi", () => {
     });
 
     test("should throw error when member votes structure is invalid", async () => {
-      const expectedUrl = `https://api.congress.gov/v3/house-vote/119/1/3/members?api_key=${abstractApi.testGetApiKey()}&format=json`;
+      const expectedUrl = `https://api.congress.gov/v3/house-vote/119/1/3/members?api_key=${abstractApi.testGetApiKey()}&format=json&limit=500`;
       fetchMock.get(expectedUrl, { houseRollCallVoteMemberVotes: null });
 
       await assert.rejects(
@@ -591,11 +592,57 @@ describe("AbstractCongressApi", () => {
   });
 
   describe("Senate votes API methods", () => {
-    test("should throw error for Senate votes (placeholder)", async () => {
-      await assert.rejects(
-        () => abstractApi.testFetchSenateVotes(119, 2025),
-        /Senate vote fetching should be implemented by subclasses/
-      );
+  });
+
+  describe("v3 subject and list endpoints", () => {
+    const fixture = (rel: string) => JSON.parse(fs.readFileSync(new URL(`../fixtures/${rel}`, import.meta.url), "utf8"));
+
+    test("fetchTreaty unwraps Congress.gov's one-entry array (real response)", async () => {
+      fetchMock.get("path:/v3/treaty/119/1", fixture("congress/treaty-119-1.json"));
+      const treaty = await abstractApi.callProtected("fetchTreaty", 1);
+      assert.strictEqual(treaty.topic, "Mutual Legal Assistance");
+      assert.strictEqual(treaty.titles.length, 2);
+    });
+
+    test("fetchNomination addresses one part of a split nomination", async () => {
+      fetchMock.get("path:/v3/nomination/119/1272-16", { nomination: { citation: "PN1272-16" } });
+      const res = await abstractApi.callProtected("fetchNomination", 1272, "16");
+      assert.strictEqual(res.nomination.citation, "PN1272-16");
+    });
+
+    test("fetchAmendment and fetchActions (real responses)", async () => {
+      fetchMock.get("path:/v3/amendment/119/samdt/2307", fixture("congress/amendment-119-samdt-2307.json"));
+      fetchMock.get("path:/v3/amendment/119/samdt/2307/actions", fixture("congress/amendment-119-samdt-2307-actions.json"));
+      const res = await abstractApi.callProtected("fetchAmendment", "SAMDT", "2307");
+      assert.strictEqual(res.amendment.purpose, "In the nature of a substitute.");
+      const actions = await abstractApi.callProtected("fetchActions", "/amendment/119/samdt/2307");
+      assert.ok(actions.some((a: { recordedVotes?: unknown[] }) => a.recordedVotes?.length));
+    });
+
+    test("fetchAllTreaties asks for changes since a time and always refreshes", async () => {
+      fetchMock.get("path:/v3/treaty/119", fixture("congress/treaty-list-119.json"));
+      await abstractApi.callProtected("fetchAllTreaties", 119, "2026-12-01T00:00:00Z");
+      const rows = await abstractApi.callProtected("fetchAllTreaties", 119, "2026-12-01T00:00:00Z");
+      assert.strictEqual(rows.length, 2);
+      assert.strictEqual(fetchMock.callHistory.calls().length, 2);
+      assert.match(fetchMock.callHistory.calls()[0].url, /fromDateTime=2026-12-01T00%3A00%3A00Z/);
+    });
+
+    test("fetchCurrentCongress (real response)", async () => {
+      fetchMock.get("path:/v3/congress/current", fixture("congress/congress-current.json"));
+      assert.strictEqual((await abstractApi.callProtected("fetchCurrentCongress")).number, 119);
+    });
+
+    test("collectSources returns the provenance of each call, without the key", async () => {
+      fetchMock.get("path:/v3/treaty/119/1", fixture("congress/treaty-119-1.json"));
+      fetchMock.get("path:/v3/treaty/119/1/actions", fixture("congress/treaty-119-1-actions.json"));
+      const { result, sources } = await abstractApi.callProtected("collectSources", async () => {
+        await abstractApi.callProtected("fetchTreaty", 1);
+        return abstractApi.callProtected("fetchActions", "/treaty/119/1");
+      });
+      assert.strictEqual(result.length, 1);
+      assert.deepStrictEqual(sources.map((s: { url: string }) => new URL(s.url).pathname), ["/v3/treaty/119/1", "/v3/treaty/119/1/actions"]);
+      assert.ok(sources.every((s: { url: string; sha256: string }) => !s.url.includes("api_key") && s.sha256.length === 64));
     });
   });
 
