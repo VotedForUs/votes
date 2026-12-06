@@ -43,7 +43,11 @@ Cases 2–4 get a synthetic `recordedVotes[0]` with `rollNumber: 0`, `url: ""`, 
 |--------|----------|
 | `getBill` | info + actions + titles in parallel, optional vote population |
 | `getBills` | full list, then per bill; `includeActions: 'votes'` fetches actions first and skips bills without votes |
-| `getBillsWithVotes` (used by `vfu voted-bills[-sync]`) | read all cached list pages for previous `updateDate`s → refetch the full list with `forceRefresh` → process new/changed bills (plus `ensureOutputCoverage` gaps) → pre-filter by `latestAction.text` → actions → info + titles + votes |
+| `getBillsWithVotes` (used by `vfu voted-bills[-sync]`) | read all cached list pages for previous `updateDate`s → refetch the full list with `forceRefresh` → process new/changed bills, plus `ensureOutputCoverage` backfill → drop bills still at introduction (`isAwaitingFirstFloorAction`) → actions → info + titles + votes |
+
+**Skipping without fetching actions** (`isAwaitingFirstFloorAction`) is only allowed when the list row shows a bill introduced and referred **in its origin chamber** and nothing since. A latest action such as "Received in the Senate and Read twice and referred to the Committee…" means the House already voted. An earlier version skipped those, which dropped every House-passed bill waiting in a Senate committee.
+
+**Backfill** (`ensureOutputCoverage`) only re-processes bills that are both missing on disk and listed in `.cache/congress/billsWithVotes-{congress}-{type}.json`, the record of bills known to have votes. That record only grows. It is first built from the output files already on disk, and only by a whole-list run with an output dir. Without it, every vote-less bill (about 19,000 in the 119th) would be refetched daily.
 
 `getBillsWithVotes` sets `apiConfig.forceRefresh` for its whole loop, which also re-fetches immutable House vote data. Restore the original value in `finally` if you touch it.
 

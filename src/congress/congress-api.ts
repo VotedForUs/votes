@@ -132,6 +132,42 @@ export function actionHasRecordedVote(action: VoteDetectableAction): boolean {
   return Array.isArray(action.recordedVotes) && action.recordedVotes.length > 0;
 }
 
+/** Latest actions of a House bill that has only been introduced and referred within the House. */
+const HOUSE_INTRODUCTION_REFERRALS = [
+  "Referred to the House Committee",
+  "Referred to the Committee",
+  "Referred to the Subcommittee",
+] as const;
+
+/** Latest action of a Senate bill or joint resolution that has only been introduced and referred. */
+const SENATE_INTRODUCTION_REFERRALS = ["Read twice and referred to the Committee"] as const;
+
+/**
+ * True when the bill list row shows a bill still at introduction in its **origin** chamber
+ * (introduced and referred to committee, nothing since), so it cannot have a floor vote yet and
+ * its actions need not be fetched.
+ *
+ * A bill received from the other chamber ("Received in the Senate and Read twice and referred…",
+ * or a Senate bill "Referred to the House Committee…") has already passed a floor vote and is
+ * never skipped. Rows without `originChamber` are never skipped.
+ *
+ * @param bill Bill list row (`originChamber`, `latestAction.text`)
+ * @returns Whether the bill can be skipped without fetching its actions
+ */
+export function isAwaitingFirstFloorAction(bill: {
+  originChamber?: string;
+  latestAction?: { text?: string };
+}): boolean {
+  const text = bill.latestAction?.text ?? "";
+  if (bill.originChamber === "House") {
+    return HOUSE_INTRODUCTION_REFERRALS.some((prefix) => text.startsWith(prefix));
+  }
+  if (bill.originChamber === "Senate") {
+    return SENATE_INTRODUCTION_REFERRALS.some((prefix) => text.startsWith(prefix));
+  }
+  return false;
+}
+
 /** Substrings in latestAction.text that indicate the bill became law (excludes "Presented to President" etc.). */
 const BECAME_LAW_PATTERNS = /became public law|signed by president\.?/i;
 
@@ -366,18 +402,13 @@ export class CongressApi extends Legislators {
   }
 
   /**
-   * Pre-filter bills by latestAction.text to skip those unlikely to have votes
-   * @param bills - Array of bills to filter
-   * @returns Filtered array excluding bills with committee referral actions
+   * Drops bills that are still at introduction in their origin chamber (see
+   * {@link isAwaitingFirstFloorAction}) so their actions are not fetched.
+   * @param bills - Bill list rows
+   * @returns Bills that may have recorded votes
    */
   private preFilterBillsByLatestAction(bills: BaseBillSummary[]): BaseBillSummary[] {
-    return bills.filter(bill => {
-      const latestActionText = bill.latestAction?.text || '';
-      const shouldFilter = CongressApi.FILTER_LATEST_ACTION_STRINGS.some(
-        filterString => latestActionText.startsWith(filterString)
-      );
-      return !shouldFilter;
-    });
+    return bills.filter((bill) => !isAwaitingFirstFloorAction(bill));
   }
 
   /**
@@ -1007,15 +1038,46 @@ export class CongressApi extends Legislators {
   }
 
   /**
-   * Strings in latestAction.text that indicate a bill has no recorded votes yet
-   * Bills with these exact strings will be filtered out before fetching actions
+   * Path of the record of bill numbers known to have recorded votes, for one bill type.
+   * Lives beside `memberUpdateDates-{congress}.json`, outside `bill/` so list-cache scans ignore it.
    */
-  private static readonly FILTER_LATEST_ACTION_STRINGS = [
-    'Received in the Senate and Read twice and referred to the Committee',
-    'Referred to the House Committee',
-    'Referred to the Subcommittee',
-    'Referred to the Committee',
-  ];
+  private knownVotedBillsPath(billType: string): string {
+    return path.join(
+      this.apiConfig.cacheDir,
+      `billsWithVotes-${this.congressionalTerm}-${billType.toLowerCase()}.json`,
+    );
+  }
+
+  /**
+   * Reads the bill numbers (of one type) known from earlier runs to have recorded votes.
+   * Recorded votes never disappear, so this only grows. `ensureOutputCoverage` backfills
+   * missing output files from this set instead of from every bill on the list.
+   *
+   * @param billType Bill type (e.g. "HR")
+   * @returns The set, or `null` when no record exists yet
+   */
+  private readKnownVotedBills(billType: string): Set<string> | null {
+    const numbers = readCacheFile<string[]>(this.knownVotedBillsPath(billType), this.fsModule);
+    return Array.isArray(numbers) ? new Set(numbers.map(String)) : null;
+  }
+
+  /**
+   * Writes the record read by {@link readKnownVotedBills}. Skipped when caching is off.
+   *
+   * @param billType Bill type (e.g. "HR")
+   * @param numbers Bill numbers known to have recorded votes
+   */
+  private writeKnownVotedBills(billType: string, numbers: Set<string>): void {
+    if (this.apiConfig.skipCache) return;
+    try {
+      const filePath = this.knownVotedBillsPath(billType);
+      this.fsModule.mkdirSync(path.dirname(filePath), { recursive: true });
+      const sorted = [...numbers].sort((a, b) => Number(a) - Number(b));
+      this.fsModule.writeFileSync(filePath, JSON.stringify(sorted, null, 2));
+    } catch (error) {
+      console.warn(`Failed to write known voted bills for ${billType}:`, error);
+    }
+  }
 
   /**
    * Get bills that have recorded votes, optimized to minimize API calls
@@ -1051,13 +1113,17 @@ export class CongressApi extends Legislators {
       toDateTime?: string;
     },
     options?: {
-      /** When set, every bill on the fresh API list without a matching `.json` here is also processed */
+      /**
+       * When set, bills known to have recorded votes whose `.json` is missing here are also
+       * processed (backfill after a data PR that never merged). See {@link readKnownVotedBills}.
+       */
       ensureOutputCoverage?: { outputDir: string; term: number };
     },
   ): Promise<BillWithActions[]> {
     await this.ensureInitialized();
 
     try {
+      const knownVoted = this.readKnownVotedBills(billType);
       // Step 1: Read ALL cached bill list pages to get previous updateDates (API cache = prior run)
       const cachedBills = this.readAllCachedBillLists(billType);
       const previousUpdateDates = cachedBills ? this.getBillUpdateDates(cachedBills) : null;
@@ -1087,26 +1153,47 @@ export class CongressApi extends Legislators {
       }
 
       const cov = options?.ensureOutputCoverage;
+      const billRoot = cov
+        ? path.join(cov.outputDir, "bills", String(cov.term), billType.toLowerCase())
+        : undefined;
+      const missingOnDisk = (b: BaseBillSummary): boolean =>
+        !!billRoot && !this.fsModule.existsSync(path.join(billRoot, `${b.number}.json`));
       if (cov) {
-        const typeLower = billType.toLowerCase();
-        const billRoot = path.join(cov.outputDir, "bills", String(cov.term), typeLower);
-        const missingOnDisk = allBills.filter(
-          (b) => !this.fsModule.existsSync(path.join(billRoot, `${b.number}.json`)),
+        // Only bills known to have votes belong on disk. Without a record yet (first run),
+        // fall back to every missing bill once; the record is written below.
+        const backfill = allBills.filter(
+          (b) => missingOnDisk(b) && (knownVoted === null || knownVoted.has(b.number)),
         );
-        if (missingOnDisk.length > 0) {
+        if (backfill.length > 0) {
           const byNumber = new Map(billsToProcess.map((b) => [b.number, b]));
-          for (const b of missingOnDisk) {
+          for (const b of backfill) {
             byNumber.set(b.number, b);
           }
           billsToProcess = Array.from(byNumber.values());
           console.log(
-            `ensureOutputCoverage: added ${missingOnDisk.length} bills missing under ${billRoot}`,
+            `ensureOutputCoverage: added ${backfill.length} ${knownVoted === null ? "missing" : "voted but missing"} bills under ${billRoot}`,
           );
         }
       }
 
+      // Record of bills known to have votes: previous record, plus (first run) files already on disk.
+      // A first record is only started from a complete view (whole list, output dir known);
+      // otherwise later runs would trust an incomplete set and skip backfills.
+      const nextKnownVoted = new Set<string>(knownVoted ?? []);
+      const wholeList = params?.offset === undefined && params?.limit === undefined;
+      const canRecord = knownVoted !== null || (!!billRoot && wholeList);
+      if (knownVoted === null && canRecord) {
+        for (const b of allBills) {
+          if (!missingOnDisk(b)) nextKnownVoted.add(b.number);
+        }
+      }
+      const saveKnownVoted = (): void => {
+        if (canRecord) this.writeKnownVotedBills(billType, nextKnownVoted);
+      };
+
       if (billsToProcess.length === 0) {
         console.log(`No bills to process`);
+        saveKnownVoted();
         return [];
       }
 
@@ -1147,12 +1234,14 @@ export class CongressApi extends Legislators {
           if (!billResponse?.bill) continue;
 
           billsWithVotes.push(this.buildBillWithActions(billResponse, populatedActions, titlesResponse));
+          nextKnownVoted.add(bill.number);
         }
       } finally {
         // Restore original forceRefresh setting
         this.apiConfig.forceRefresh = originalForceRefresh;
       }
 
+      saveKnownVoted();
       return billsWithVotes;
     } catch (error) {
       console.warn(
