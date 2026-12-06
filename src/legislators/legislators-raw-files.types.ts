@@ -73,6 +73,15 @@ export type RawLegislatorTerm = {
   contact_form?: string;
   rss_url?: string;
   how?: string;
+  /** Present when the member changed party during the term */
+  party_affiliations?: RawLegislatorPartyAffiliation[];
+}
+
+/** A stretch of one party within a YAML term */
+export type RawLegislatorPartyAffiliation = {
+  start: string;
+  end: string;
+  party: string;
 }
 
 export type RawLegislatorSocial = {
