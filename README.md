@@ -5,7 +5,7 @@ TypeScript library and CLI for fetching and analyzing U.S. Congressional floor v
 
 ## Vote-first data (v3): `vfu votes-sync`
 
-One file per vote (roll call, voice or unanimous consent), plus bills, amendments, nominations, treaties, rosters and legislators, each listing the official documents it came from. See [src/sync/AGENTS.md](src/sync/AGENTS.md).
+One file per vote (roll call, voice or unanimous consent), plus bills, amendments, nominations, treaties, rosters and legislators, each listing the official documents it came from. See [src/cli/AGENTS.md](src/cli/AGENTS.md) and [src/congress/AGENTS.md](src/congress/AGENTS.md).
 
 ```bash
 CONGRESS_API_KEY=... npx vfu votes-sync --output src/data --summary data-pr.md
@@ -16,8 +16,9 @@ CONGRESS_API_KEY=... npx vfu votes-sync --output /tmp/scratch --limit 5 --no-leg
 The run stops before writing anything if one of the seven checks fails, and exits 1.
 
 ```ts
-import type { VoteFile, BillFile } from "@votedforus/votes/model";
-import { voteFileSchema } from "@votedforus/votes/zod"; // needs zod 4
+import type { VoteFile, BillFile, RosterFile, LegislatorFile } from "@votedforus/votes/types";
+import { parseVoteId, RosterIndex } from "@votedforus/votes";
+// Zod schemas for every file: voteFileSchema, subjectFileSchema, … in dist/types.zod.ts
 ```
 
 ## Features

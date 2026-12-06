@@ -11,7 +11,7 @@ A TypeScript **library + CLI (`vfu`)** that turns Congress.gov, senate.gov and `
 - imports types (`RecordedVoteWithVotes`, `BillActionWithVotes`, `LegislatorSmall`, `BILL_TYPES`, …) from `@votedforus/votes/types`;
 - validates its content collections with `src/types.zod.ts`, a copy of this repo's `dist/types.zod.ts`.
 
-v3 adds `vfu votes-sync` and two exports, `@votedforus/votes/model` (types, id helpers) and `@votedforus/votes/zod` (schemas; `zod` is an optional peer dependency). The site's redesign branch moves to them; the bill-first commands are removed in the following major release.
+v3 adds `vfu votes-sync`: one file per vote plus subjects, rosters and legislators. Its types are in the existing types files (so in `@votedforus/votes/types` and `dist/types.zod.ts`), its Congress.gov calls in `AbstractCongressApi`, its builders in `src/congress/` and `src/legislators/`. The site's redesign branch moves to it; the bill-first commands are then removed.
 
 So **`exports`, the CLI flags, the JSON shapes written to disk, and the vote `id` format are the public API.** Changing any of them is a 💥 change and needs a matching site change.
 
@@ -28,7 +28,6 @@ VotedFor.Us is a **neutral observer**: it publishes how members voted and the of
 | `src/congress/` | `CongressApi`: bills, actions, recorded votes (roll call, UC, voice), vote ids, bill state | [AGENTS.md](src/congress/AGENTS.md) |
 | `src/cli/` | `vfu` commands, file layout on disk, change summaries | [AGENTS.md](src/cli/AGENTS.md) |
 | `src/utils/` | Cached fetch, YAML/XML download + parse, cache paths | [AGENTS.md](src/utils/AGENTS.md) |
-| `src/model/`, `src/sources/`, `src/build/`, `src/checks/`, `src/sync/` | **v3 vote-first pipeline** (`vfu votes-sync`): one file per vote, subjects, rosters, legislators, the 7 checks | [src/sync/AGENTS.md](src/sync/AGENTS.md) |
 | `src/fixtures/` | Trimmed copies of real Congress.gov, senate.gov and congress-legislators responses | — |
 | `src/test-utils/` | `createTempFs()` — real temp-dir filesystem fixtures for tests; `fixtures.ts` loaders | [temp-fs.ts](src/test-utils/temp-fs.ts) |
 | `scripts/` | `generate-change-summary.ts` (thin wrapper over `src/cli/changelog.ts`); `summarize-changes.ts` is legacy and unused | — |
@@ -59,7 +58,6 @@ Node 26 for development (`.nvmrc`); the package supports **Node 22.12–26** (`e
 | `npm test` | Every `*.test.ts` under `src/` and `scripts/`, via `@scottnath/devx/test-runner`, with coverage |
 | `npm run test:cli` (`:api-congress`, `:congress`, `:legislators`, `:utils`) | One suite |
 | `npm run build:typesfile` / `build:schema` | `dist/types.bundle.d.ts` → `dist/types.zod.ts` (the site copies the latter) |
-| `npm run build:zod` | `src/model/types.ts` → `src/model/types.zod.ts` (v3 schemas; committed, checked by a test) |
 | `npm run deps:check` | List available dependency updates |
 | `npx tsx src/cli/index.ts <cmd> --help` | Run the CLI from source |
 
@@ -67,6 +65,7 @@ The CLI needs `CONGRESS_API_KEY` (loaded from `.env` in cwd or up to three paren
 
 ## Rules
 
+0. **Single source of truth.** A type that describes an API response lives in `abstract-api.types.ts` (or `*-raw-files.types.ts` for YAML/XML); everything else derives from it (`Pick`, indexed access, the const arrays `BILL_TYPES` / `AMENDMENT_TYPES`). Every Congress.gov call goes through `AbstractCongressApi`; every download through `src/utils`. Extend an existing method or type instead of writing a parallel one.
 1. **Verify before committing.** `npm run verify` must pass; CI runs it on every PR and before every release.
 2. **Gitmoji commits decide the release** (`@scottnath/devx/npm` preset): 💥 major, ✨/🆕 minor, a curated patch list (⬆️ 🐛 ♻️ 🔧 🔥 📝 ✅ ⚡️ …), anything else (👷 🚨 💚 …) no release. The full list is `node_modules/@scottnath/devx/release-rules.mjs`. Never write 🔖 by hand. See `node_modules/@scottnath/devx/docs/how-to-write-a-commit.md`.
 3. **Merge without squashing.** semantic-release reads each commit; squashing loses release types and the dependency lines in the changelog.
