@@ -1,0 +1,33 @@
+{
+  "pagination": {
+    "count": 1
+  },
+  "relatedBills": [
+    {
+      "congress": 119,
+      "latestAction": {
+        "actionDate": "2026-06-18",
+        "text": "Referred to the House Committee on Energy and Commerce."
+      },
+      "number": 197,
+      "relationshipDetails": [
+        {
+          "identifiedBy": "CRS",
+          "type": "Identical bill"
+        }
+      ],
+      "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Centers for Medicare & Medicaid Services of the Department of Health and Human Services relating to \"Patient Protection and Affordable Care Act, HHS Notice of Benefit and Payment Parameters for 2027; and Basic Health Program\".",
+      "type": "HJRES",
+      "url": "https://api.congress.gov/v3/bill/119/hjres/197?format=json"
+    }
+  ],
+  "request": {
+    "billNumber": "197",
+    "billType": "sjres",
+    "billUrl": "https://api.congress.gov/v3/bill/119/sjres/197?format=json",
+    "congress": "119",
+    "contentType": "application/json",
+    "format": "json"
+  },
+  "_fixture": "Copy of a Congress.gov v3 response (2026-12-06)."
+}
