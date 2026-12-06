@@ -1,0 +1,24 @@
+{
+  "houseRollCallVotes": [
+    {
+      "amendmentAuthor": "Austin Scott of Georgia Amendment",
+      "amendmentNumber": "175",
+      "amendmentType": "HAMDT",
+      "congress": 119,
+      "identifier": 11922026123,
+      "legislationUrl": "https://www.congress.gov/amendment/119/house-amendment/175",
+      "result": "Failed",
+      "rollCallNumber": 123,
+      "sessionNumber": 2,
+      "sourceDataURL": "https://clerk.house.gov/evs/2026/roll123.xml",
+      "startDate": "2026-04-17T01:22:00-04:00",
+      "updateDate": "2026-04-18T01:09:14-04:00",
+      "url": "https://api.congress.gov/v3/house-vote/119/2/123",
+      "voteType": "Yea-and-Nay"
+    }
+  ],
+  "pagination": {
+    "count": 1
+  },
+  "_fixture": "Copy of Congress.gov /house-vote/119/2 (2026-12-06), trimmed to roll 123."
+}

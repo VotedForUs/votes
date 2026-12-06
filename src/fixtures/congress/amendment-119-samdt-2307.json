@@ -1,0 +1,104 @@
+{
+  "amendment": {
+    "actions": {
+      "count": 15,
+      "url": "https://api.congress.gov/v3/amendment/119/samdt/2307/actions?format=json"
+    },
+    "amendedBill": {
+      "congress": 119,
+      "number": "1582",
+      "originChamber": "Senate",
+      "originChamberCode": "S",
+      "title": "GENIUS Act",
+      "type": "S",
+      "updateDateIncludingText": "2026-07-29",
+      "url": "https://api.congress.gov/v3/bill/119/s/1582?format=json"
+    },
+    "amendmentsToAmendment": {
+      "count": 28,
+      "url": "https://api.congress.gov/v3/amendment/119/samdt/2307/amendments?format=json"
+    },
+    "chamber": "Senate",
+    "congress": 119,
+    "cosponsors": {
+      "count": 1,
+      "countIncludingWithdrawnCosponsors": 1,
+      "url": "https://api.congress.gov/v3/amendment/119/samdt/2307/cosponsors?format=json"
+    },
+    "latestAction": {
+      "actionDate": "2025-06-12",
+      "links": [
+        {
+          "name": "Record Vote Number: 311",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00311.htm"
+        },
+        {
+          "name": "SA 2307",
+          "url": "https://www.congress.gov/amendment/119th-congress/senate-amendment/2307"
+        }
+      ],
+      "text": "Amendment SA 2307 agreed to in Senate by Yea-Nay Vote. 67 - 30. Record Vote Number: 311."
+    },
+    "number": "2307",
+    "onBehalfOfSponsor": [
+      {
+        "bioguideId": "T000250",
+        "firstName": "John",
+        "fullName": "Sen. Thune, John [R-SD]",
+        "lastName": "Thune",
+        "party": "R",
+        "state": "SD",
+        "type": "Proposed on behalf of",
+        "url": "https://api.congress.gov/v3/member/T000250?format=json"
+      },
+      {
+        "bioguideId": "H000601",
+        "firstName": "Bill",
+        "fullName": "Sen. Hagerty, Bill [R-TN]",
+        "lastName": "Hagerty",
+        "party": "R",
+        "state": "TN",
+        "type": "Submitted on behalf of",
+        "url": "https://api.congress.gov/v3/member/H000601?format=json"
+      },
+      {
+        "bioguideId": "T000250",
+        "firstName": "John",
+        "fullName": "Sen. Thune, John [R-SD]",
+        "lastName": "Thune",
+        "party": "R",
+        "state": "SD",
+        "type": "Submitted on behalf of",
+        "url": "https://api.congress.gov/v3/member/T000250?format=json"
+      }
+    ],
+    "proposedDate": "2025-06-09T04:00:00Z",
+    "purpose": "In the nature of a substitute.",
+    "sponsors": [
+      {
+        "bioguideId": "H000601",
+        "firstName": "Bill",
+        "fullName": "Sen. Hagerty, Bill [R-TN]",
+        "lastName": "Hagerty",
+        "party": "R",
+        "state": "TN",
+        "url": "https://api.congress.gov/v3/member/H000601?format=json"
+      }
+    ],
+    "submittedDate": "2025-06-05T04:00:00Z",
+    "textVersions": {
+      "count": 1,
+      "url": "https://api.congress.gov/v3/amendment/119/samdt/2307/text?format=json"
+    },
+    "type": "SAMDT",
+    "updateDate": "2025-06-12T18:22:06Z"
+  },
+  "request": {
+    "amendmentNumber": "2307",
+    "amendmentType": "samdt",
+    "congress": "119",
+    "contentType": "application/json",
+    "format": "json"
+  },
+  "_fixture": "Copy of a Congress.gov v3 response (2026-12-06)."
+}

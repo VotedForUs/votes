@@ -54,12 +54,12 @@ describe("SourceClient", () => {
     assert.equal(fs.existsSync(`${cachePathFor(`${R}/cache`, "https://x.test/v.xml")}.body`), false);
   });
 
-  it("retries 429 and 5xx, but not 404", async () => {
+  it("retries 429 (waiting a minute), 403 and 5xx, but not 404", async () => {
     const sleeps: number[] = [];
-    const f = scriptedFetch([{ status: 429, body: "" }, { status: 503, body: "" }, { status: 200, body: "ok" }, { status: 404, body: "" }]);
+    const f = scriptedFetch([{ status: 429, body: "" }, { status: 403, body: "" }, { status: 503, body: "" }, { status: 200, body: "ok" }, { status: 404, body: "" }]);
     const client = new SourceClient({ cacheDir: `${R}/cache`, fetch: f.fn, now, sleep: async (ms) => void sleeps.push(ms) });
     assert.equal((await client.get("https://x.test/r")).body, "ok");
-    assert.deepEqual(sleeps, [1000, 4000]);
+    assert.deepEqual(sleeps, [60_000, 4000, 16_000]);
     await assert.rejects(client.get("https://x.test/missing"), (e: unknown) => e instanceof SourceHttpError && e.status === 404);
   });
 
@@ -72,6 +72,24 @@ describe("SourceClient", () => {
     assert.equal(res.data.ok, true);
     const cached = fs.readFileSync(`${cachePathFor(`${R}/cache`, res.ref.url)}.meta.json`, "utf8");
     assert.doesNotMatch(cached, /SECRET/);
+  });
+
+  it("downloads a binary once", async () => {
+    const f = scriptedFetch([{ status: 200, body: "JPEG" }]);
+    const client = new SourceClient({ cacheDir: `${R}/cache`, fetch: f.fn, now });
+    assert.equal(await client.download("https://x.test/p.jpg", `${R}/out/p.jpg`), true);
+    assert.equal(await client.download("https://x.test/p.jpg", `${R}/out/p.jpg`), true);
+    assert.equal(fs.readFileSync(`${R}/out/p.jpg`, "utf8"), "JPEG");
+    assert.equal(f.calls.length, 1);
+  });
+
+  it("spaces requests to one host", async () => {
+    const f = scriptedFetch([{ status: 200, body: "a" }, { status: 200, body: "b" }]);
+    const client = new SourceClient({ cacheDir: `${R}/cache`, fetch: f.fn, now, minIntervalMs: { "x.test": 40 } });
+    const t0 = Date.now();
+    await client.get("https://x.test/1");
+    await client.get("https://x.test/2");
+    assert.ok(Date.now() - t0 >= 35);
   });
 
   it("requires a key for Congress.gov", async () => {

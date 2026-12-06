@@ -82,7 +82,8 @@ describe("fetching from Congress.gov", () => {
       "/v3/house-vote/119/2/123": fixtureText("house/house-vote-119-2-123.json"),
       "/v3/house-vote/119/2/123/members": fixtureText("house/house-vote-119-2-123-members.json"),
     });
-    const vote = await fetchHouseRollCall(client, 119, 2, 123);
+    const { vote, recordParties } = await fetchHouseRollCall(client, 119, 2, 123);
+    assert.equal(recordParties.A000055, "R");
     assert.equal(client.requests, 2);
     assert.equal(vote.sources.length, 2);
     assert.ok(vote.sources.every((s) => !s.url.includes("api_key")));

@@ -215,3 +215,17 @@ export function subjectFromCitation(congress: number, citation: string): Subject
   }
   throw new Error(`Unrecognised citation "${citation}"`);
 }
+
+/**
+ * Subject type of a subject id.
+ *
+ * @param id e.g. `119-hr-1`, `119-samdt-2307`, `119-pn-1272-16`, `119-treaty-5`
+ * @returns Type
+ */
+export function subjectTypeOfId(id: string): SubjectRef["type"] {
+  const type = id.split("-")[1];
+  if (type === "pn") return "nomination";
+  if (type === "treaty") return "treaty";
+  if ((AMENDMENT_TYPE_CODES as readonly string[]).includes(type)) return "amendment";
+  return "bill";
+}

@@ -50,7 +50,16 @@ export interface SourceClientOptions {
   sleep?: (ms: number) => Promise<void>;
   /** Attempts per request (default 4) */
   attempts?: number;
+  /**
+   * Minimum milliseconds between requests to one host. Congress.gov allows
+   * 5,000 requests an hour per key, so it defaults to 750 ms there and 100 ms
+   * for senate.gov. The defaults apply only to the real `fetch`; a client
+   * given a `fetch` (tests) is unthrottled unless this is set.
+   */
+  minIntervalMs?: Record<string, number>;
 }
+
+const DEFAULT_MIN_INTERVAL_MS: Record<string, number> = { "api.congress.gov": 750, "www.senate.gov": 100 };
 
 /** An HTTP failure with its status. */
 export class SourceHttpError extends Error {
@@ -74,6 +83,12 @@ export const BROWSER_HEADERS: Record<string, string> = {
   Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
   "Accept-Language": "en-US,en;q=0.5",
 };
+
+/**
+ * Whether a status is worth retrying: rate limits (429), server errors, and
+ * 403, which senate.gov's bot protection returns for a few seconds under load.
+ */
+const retryable = (status: number): boolean => status === 403 || status === 429 || status >= 500;
 
 const CONGRESS_API = "https://api.congress.gov/v3";
 
@@ -111,6 +126,7 @@ export class SourceClient {
   private readonly attempts: number;
   /** Network requests made (cache hits excluded) */
   requests = 0;
+  private readonly lastRequestAt = new Map<string, number>();
 
   constructor(private readonly options: SourceClientOptions) {
     this.fetchFn = options.fetch ?? fetch;
@@ -190,21 +206,50 @@ export class SourceClient {
     return { items, refs };
   }
 
+  /**
+   * Downloads a binary file (a portrait) once; later calls return the cached path.
+   *
+   * @param url URL
+   * @param target File to write
+   * @returns True when the file exists afterwards
+   */
+  async download(url: string, target: string): Promise<boolean> {
+    if (fs.existsSync(target)) return true;
+    await this.throttle(url);
+    this.requests++;
+    const res = await this.fetchFn(url, { headers: BROWSER_HEADERS });
+    if (!res.ok) return false;
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, Buffer.from(await res.arrayBuffer()));
+    return true;
+  }
+
+  private async throttle(url: string): Promise<void> {
+    const host = new URL(url).hostname;
+    const gap = this.options.minIntervalMs?.[host] ?? (this.options.fetch ? 0 : DEFAULT_MIN_INTERVAL_MS[host] ?? 0);
+    if (!gap) return;
+    const last = this.lastRequestAt.get(host) ?? 0;
+    const wait = last + gap - Date.now();
+    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+    this.lastRequestAt.set(host, Date.now());
+  }
+
   private async fetchWithRetry(url: string, headers?: Record<string, string>): Promise<string> {
     let lastError: unknown;
     for (let attempt = 1; attempt <= this.attempts; attempt++) {
       try {
+        await this.throttle(url);
         this.requests++;
         const res = await this.fetchFn(url, headers ? { headers } : undefined);
         if (res.ok) return await res.text();
         const redacted = url.replace(/api_key=[^&]+/, "api_key=***");
-        if (res.status !== 429 && res.status < 500) throw new SourceHttpError(redacted, res.status);
+        if (!retryable(res.status)) throw new SourceHttpError(redacted, res.status);
         lastError = new SourceHttpError(redacted, res.status);
       } catch (error) {
-        if (error instanceof SourceHttpError && error.status !== 429 && error.status < 500) throw error;
+        if (error instanceof SourceHttpError && !retryable(error.status)) throw error;
         lastError = error;
       }
-      if (attempt < this.attempts) await this.sleep(1000 * 4 ** (attempt - 1));
+      if (attempt < this.attempts) await this.sleep(lastError instanceof SourceHttpError && lastError.status === 429 ? 60_000 * attempt : 1000 * 4 ** (attempt - 1));
     }
     throw lastError;
   }

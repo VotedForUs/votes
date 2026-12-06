@@ -49,8 +49,9 @@ describe("Senate vote menu", () => {
 
 describe("buildSenateRollCall (real vote XML)", () => {
   it("builds a procedural vote on a joint resolution", () => {
-    const { vote, unresolvedLis } = build("vote_119_2_00251.xml");
+    const { vote, unresolvedLis, recordParties } = build("vote_119_2_00251.xml");
     assert.deepEqual(unresolvedLis, []);
+    assert.equal(Object.keys(recordParties).length, 100);
     assert.equal(vote.id, "119-s-2-251");
     assert.equal(vote.date, "2026-09-29T14:21:00-04:00");
     assert.equal(vote.question, "On the Motion to Proceed");

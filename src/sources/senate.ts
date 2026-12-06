@@ -131,6 +131,8 @@ export interface SenateBuild {
   vote: RollCallVoteFile;
   /** LIS ids on the roll that no roster seat carries (a data error) */
   unresolvedLis: string[];
+  /** Party label the record gives each member (bioguide → code), for the party check */
+  recordParties: Record<string, string>;
 }
 
 /**
@@ -166,6 +168,7 @@ export function buildSenateRollCall(xml: string, source: FetchedSource["ref"], r
   const positions: Record<string, string[]> = {};
   const parties: Record<string, CategoryCounts> = {};
   const unresolvedLis: string[] = [];
+  const recordParties: Record<string, string> = {};
   for (const m of toArray((v.members as { member?: unknown } | undefined)?.member as Record<string, unknown> | Array<Record<string, unknown>>)) {
     const lis = text(m.lis_member_id);
     const cast = text(m.vote_cast);
@@ -178,6 +181,7 @@ export function buildSenateRollCall(xml: string, source: FetchedSource["ref"], r
     const category = castCategory(cast);
     if (!category) throw new Error(`${source.url}: unknown cast "${cast}"`);
     const party = partyCode(text(m.party));
+    recordParties[bioguide] = party;
     (parties[party] ??= emptyCounts())[category]++;
   }
   for (const list of Object.values(positions)) list.sort();
@@ -209,7 +213,7 @@ export function buildSenateRollCall(xml: string, source: FetchedSource["ref"], r
     sources: [source],
     revision: 1,
   };
-  return { vote, unresolvedLis };
+  return { vote, unresolvedLis, recordParties };
 }
 
 /**

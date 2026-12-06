@@ -160,6 +160,16 @@ export function buildHouseRollCall(item: HouseVoteItem, members: HouseVoteMember
 }
 
 /**
+ * Party label the record gives each member, for the party check.
+ *
+ * @param members Member rows
+ * @returns bioguide → party code
+ */
+export function houseRecordParties(members: HouseVoteMemberRow[]): Record<string, string> {
+  return Object.fromEntries(members.filter((m) => m.voteParty).map((m) => [m.bioguideID, partyCode(m.voteParty!)]));
+}
+
+/**
  * Fetches and builds one House roll call (item + members: two requests).
  *
  * @param client Source client
@@ -167,11 +177,18 @@ export function buildHouseRollCall(item: HouseVoteItem, members: HouseVoteMember
  * @param session Session number
  * @param rollNumber Roll-call number
  * @param options Cache policy (pass `refresh` for a correction)
- * @returns The vote file
+ * @returns The vote file and the record's party labels
  */
-export async function fetchHouseRollCall(client: SourceClient, congress: number, session: number, rollNumber: number, options: GetOptions = {}): Promise<RollCallVoteFile> {
+export async function fetchHouseRollCall(
+  client: SourceClient,
+  congress: number,
+  session: number,
+  rollNumber: number,
+  options: GetOptions = {},
+): Promise<{ vote: RollCallVoteFile; recordParties: Record<string, string> }> {
   const base = `/house-vote/${congress}/${session}/${rollNumber}`;
   const item = await client.congress<{ houseRollCallVote: HouseVoteItem }>(base, {}, options);
   const members = await client.congress<{ houseRollCallVoteMemberVotes: { results: HouseVoteMemberRow[] } }>(`${base}/members`, { limit: 500 }, options);
-  return buildHouseRollCall(item.data.houseRollCallVote, members.data.houseRollCallVoteMemberVotes.results ?? [], [item.ref, members.ref]);
+  const rows = members.data.houseRollCallVoteMemberVotes.results ?? [];
+  return { vote: buildHouseRollCall(item.data.houseRollCallVote, rows, [item.ref, members.ref]), recordParties: houseRecordParties(rows) };
 }
