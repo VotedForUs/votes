@@ -10,6 +10,11 @@ import { XmlUtils, XmlDownloadConfig } from "./xml-utils.js";
 const sandbox = createTempFs();
 const R = sandbox.root;
 
+/** Trimmed House roll-call XML in the clerk.house.gov format. */
+const sampleRollCallXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rollcall-vote><vote-metadata><congress>118</congress><session>2nd</session><rollcall-num>1</rollcall-num></vote-metadata>
+<vote-data><recorded-vote><legislator name-id="A000001" party="R" state="AL">Aye</legislator><vote>Yea</vote></recorded-vote></vote-data></rollcall-vote>`;
+
 describe("XmlUtils", () => {
   const testCacheDir = "./test-cache-xml";
   const testUrl = "https://clerk.house.gov/evs/2024/roll001.xml"; // Example House vote XML
@@ -29,6 +34,21 @@ describe("XmlUtils", () => {
   });
 
   describe("downloadXml", () => {
+    // Offline: serve sampleRollCallXml for testUrl and keep every cache write inside the sandbox
+    let originalFetch: typeof globalThis.fetch;
+    beforeEach(() => {
+      fetchMock.hardReset();
+      sandbox.mount({});
+      originalFetch = globalThis.fetch;
+      globalThis.fetch = fetchMock.fetchHandler as typeof fetch;
+      fetchMock.get(testUrl, { status: 200, body: sampleRollCallXml });
+    });
+    afterEach(() => {
+      fetchMock.hardReset();
+      sandbox.restore();
+      globalThis.fetch = originalFetch;
+    });
+
     it("should use default cache directory when none specified", async () => {
       const config: XmlDownloadConfig = {
         url: testUrl,
@@ -207,6 +227,57 @@ describe("XmlUtils", () => {
       fetchMock.hardReset();
       sandbox.restore();
       globalThis.fetch = originalFetch;
+    });
+
+    describe("maxAgeMs", () => {
+      const HOUR = 60 * 60 * 1000;
+      const cacheFile = () => path.join(testCacheDir, "aged.xml");
+      /** Writes the cached copy and backdates it by `ageMs`. */
+      const seedCache = (ageMs: number) => {
+        sandbox.mount({ [cacheFile()]: "<old/>" });
+        const when = new Date(Date.now() - ageMs);
+        fs.utimesSync(cacheFile(), when, when);
+      };
+
+      it("re-downloads a cached file older than maxAgeMs", async () => {
+        seedCache(2 * HOUR);
+        fetchMock.get(testUrl, { status: 200, body: "<new/>" });
+        const result = await XmlUtils.downloadXml({ url: testUrl, cacheDir: testCacheDir, cacheFilename: "aged.xml", maxAgeMs: HOUR });
+        assert.strictEqual(result.fromCache, false);
+        assert.strictEqual(result.data, "<new/>");
+        assert.strictEqual(fetchMock.callHistory.calls().length, 1);
+      });
+
+      it("serves a cached file younger than maxAgeMs without a request", async () => {
+        seedCache(10 * 60 * 1000);
+        const result = await XmlUtils.downloadXml({ url: testUrl, cacheDir: testCacheDir, cacheFilename: "aged.xml", maxAgeMs: HOUR });
+        assert.strictEqual(result.fromCache, true);
+        assert.strictEqual(result.data, "<old/>");
+        assert.strictEqual(fetchMock.callHistory.calls().length, 0);
+      });
+
+      it("keeps a permanent cache when maxAgeMs is omitted", async () => {
+        seedCache(365 * 24 * HOUR);
+        const result = await XmlUtils.downloadXml({ url: testUrl, cacheDir: testCacheDir, cacheFilename: "aged.xml" });
+        assert.strictEqual(result.fromCache, true);
+        assert.strictEqual(fetchMock.callHistory.calls().length, 0);
+      });
+
+      it("falls back to the stale cached file when the refresh fails", async () => {
+        seedCache(2 * HOUR);
+        fetchMock.get(testUrl, { status: 503, body: "Service Unavailable" });
+        const result = await XmlUtils.downloadXml({ url: testUrl, cacheDir: testCacheDir, cacheFilename: "aged.xml", maxAgeMs: HOUR });
+        assert.strictEqual(result.fromCache, true);
+        assert.strictEqual(result.data, "<old/>");
+      });
+
+      it("still throws when the refresh fails and nothing is cached", async () => {
+        fetchMock.get(testUrl, { status: 503, body: "Service Unavailable" });
+        await assert.rejects(
+          () => XmlUtils.downloadXml({ url: testUrl, cacheDir: testCacheDir, cacheFilename: "aged.xml", maxAgeMs: HOUR }),
+          /HTTP 503/,
+        );
+      });
     });
 
     it("should throw on HTTP error response", async () => {

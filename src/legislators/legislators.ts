@@ -27,6 +27,25 @@ export const SENATE_MEMBERS_URL =
   "https://www.senate.gov/legislative/LIS_MEMBER/cvc_member_data.xml";
 
 /**
+ * How long the downloaded legislator source files (YAML + Senate XML) are reused
+ * before being fetched again. They change whenever a member is seated or leaves,
+ * and the site's CI restores `.cache/` between daily runs, so a permanent cache
+ * would freeze them (newly seated senators would never be mapped from LIS ids).
+ */
+export const LEGISLATOR_SOURCES_MAX_AGE_MS = 12 * 60 * 60 * 1000;
+
+/**
+ * Normalises a parsed XML child that may be absent, a single object, or an array.
+ *
+ * @param value Parsed element(s)
+ * @returns Always an array
+ */
+function toArray<T>(value: T | T[] | undefined | null): T[] {
+  if (value === undefined || value === null) return [];
+  return Array.isArray(value) ? value : [value];
+}
+
+/**
  * Legislators class for downloading, processing, and managing legislator data
  * Extends AbstractCongressApi to leverage Congress.gov API capabilities
  */
@@ -71,7 +90,7 @@ export class Legislators extends AbstractCongressApi {
     console.log(`Downloaded ${legislatorsData.length} legislators (current + historical)`);
     console.log(`Downloaded ${socialMediaData.length} social media records`);
     
-    const senateMembers = senateMembersData?.senators?.senator || [];
+    const senateMembers = toArray(senateMembersData?.senators?.senator);
     console.log(`Downloaded ${senateMembers.length} Senate members from XML`);
 
     // Build maps for efficient lookup
@@ -97,6 +116,7 @@ export class Legislators extends AbstractCongressApi {
         cacheFilename: "legislators-current.yaml",
         useCache: true,
         skipCache,
+        maxAgeMs: LEGISLATOR_SOURCES_MAX_AGE_MS,
       },
       {
         url: LEGISLATORS_SOCIAL_URL,
@@ -104,6 +124,7 @@ export class Legislators extends AbstractCongressApi {
         cacheFilename: "legislators-social-media.yaml",
         useCache: true,
         skipCache,
+        maxAgeMs: LEGISLATOR_SOURCES_MAX_AGE_MS,
       },
       {
         url: LEGISLATORS_HISTORICAL_URL,
@@ -111,6 +132,7 @@ export class Legislators extends AbstractCongressApi {
         cacheFilename: "legislators-historical.yaml",
         useCache: true,
         skipCache,
+        maxAgeMs: LEGISLATOR_SOURCES_MAX_AGE_MS,
       },
     ];
 
@@ -121,6 +143,7 @@ export class Legislators extends AbstractCongressApi {
       cacheFilename: "cvc_member_data.xml",
       useCache: true,
       skipCache,
+      maxAgeMs: LEGISLATOR_SOURCES_MAX_AGE_MS,
       parseXml: true,
     };
 
@@ -185,8 +208,8 @@ export class Legislators extends AbstractCongressApi {
 
     // Build senate members map
     senateMembers.forEach((senator) => {
-      if (senator.bioguide_id) {
-        this.senateMembersMap.set(senator.bioguide_id, senator);
+      if (senator.bioguideId) {
+        this.senateMembersMap.set(senator.bioguideId, senator);
       }
     });
 
@@ -200,8 +223,9 @@ export class Legislators extends AbstractCongressApi {
     
     // Then, override with Senate XML data (more current/accurate for current senators)
     senateMembers.forEach((senator) => {
-      if (senator.lis_member_id && senator.bioguide_id) {
-        this.lisMemberIdToBioguideMap.set(senator.lis_member_id, senator.bioguide_id);
+      const lisMemberId = senator["@_lis_member_id"];
+      if (lisMemberId && senator.bioguideId) {
+        this.lisMemberIdToBioguideMap.set(lisMemberId, senator.bioguideId);
       }
     });
   }
@@ -336,44 +360,36 @@ export class Legislators extends AbstractCongressApi {
       };
     }
 
+    // LIS id: current senators from the Senate XML, former senators from YAML
+    const lisMemberId = senateMember?.["@_lis_member_id"] ?? rawLegislator?.id?.lis;
+    if (lisMemberId) {
+      legislator.lis_member_id = lisMemberId;
+    }
+
     // Add Senate-specific data (second priority, overrides YAML where applicable)
     if (senateMember) {
-      // Add LIS member ID
-      legislator.lis_member_id = senateMember.lis_member_id;
-      
-      // Parse committees
-      if (senateMember.committees?.committee) {
-        const committeeData = senateMember.committees.committee;
-        if (Array.isArray(committeeData)) {
-          legislator.committees = committeeData.map((c) => ({
-            name: c._,
-            code: c.$?.code,
-          }));
-        } else {
-          legislator.committees = [{
-            name: committeeData._,
-            code: committeeData.$?.code,
-          }];
-        }
+      const committees = typeof senateMember.committees === "object"
+        ? toArray(senateMember.committees.committee)
+        : [];
+      if (committees.length > 0) {
+        legislator.committees = committees.map((c) => ({
+          name: c["#text"] ?? "",
+          code: c["@_code"],
+        }));
       }
 
-      // Merge address information (second priority, don't override API data)
+      // Office from the Senate XML only fills a gap; API address data wins
+      const office = senateMember.office?.trim();
       if (!legislator.addressInformation) {
         legislator.addressInformation = {
           city: '',
           district: '',
-          officeAddress: senateMember.office || '',
-          phoneNumber: senateMember.phone || '',
+          officeAddress: office || '',
+          phoneNumber: '',
           zipCode: 0,
         };
-      } else {
-        // Only fill in missing fields
-        if (!legislator.addressInformation.officeAddress && senateMember.office) {
-          legislator.addressInformation.officeAddress = senateMember.office;
-        }
-        if (!legislator.addressInformation.phoneNumber && senateMember.phone) {
-          legislator.addressInformation.phoneNumber = senateMember.phone;
-        }
+      } else if (!legislator.addressInformation.officeAddress && office) {
+        legislator.addressInformation.officeAddress = office;
       }
     }
 

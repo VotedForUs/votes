@@ -23,7 +23,7 @@ Anything you change here runs unattended against production data the next mornin
 
 ## Rules for this directory
 
-- **One definition of "has a vote".** `build-from-cache` scans cached actions to decide which bills to rebuild. It must agree exactly with `CongressApi.hasRecordedVotes` (roll call, Senate UC, House UC, voice). A narrower check silently drops those bills and then deletes their files.
+- **One definition of "has a vote".** `build-from-cache` decides which cached bills to rebuild with `actionHasRecordedVote` from `src/congress/congress-api.ts` (roll call, Senate UC, House UC, voice). Do not write a local variant: anything narrower silently drops bills and then deletes their files.
 - Output JSON is consumed by the site's content collections, validated by `types.zod.ts`. Adding optional fields is safe; removing or renaming is 💥.
 - `legislators` skips rewriting a file when only `updateDate` fields changed (`legislatorJsonWithoutUpdateDates`) to keep data PRs small. Keep that property when adding fields.
 - `changelog.ts` takes `fs` and a git runner as parameters; tests pass a temp-dir sandbox and a fake git. Keep new functions injectable the same way.

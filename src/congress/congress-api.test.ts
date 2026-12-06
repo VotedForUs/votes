@@ -5,7 +5,7 @@ import { createTempFs } from "../test-utils/temp-fs.js";
 import fs from "node:fs";
 import fetchMock from "fetch-mock";
 import { setupTestEnvironment, cleanupTestEnvironment, TEST_API_KEY } from "../test-setup.js";
-import { CongressApi, shouldKeepAction, computeBillDateFields, getBillState, isBillRejectedOrDead, isVotePassed } from "./congress-api.js";
+import { CongressApi, shouldKeepAction, computeBillDateFields, getBillState, isBillRejectedOrDead, isVotePassed, actionHasRecordedVote } from "./congress-api.js";
 import { getCacheFilePath } from "../utils/fetchUtils.js";
 import { MockYamlUtils } from "../utils/mocks/mock-yaml-utils.js";
 import { MockXmlUtils } from "../utils/mocks/mock-xml-utils.js";
@@ -2187,3 +2187,37 @@ describe("CongressApi", () => {
     });
   });
 });
+
+describe("actionHasRecordedVote (shared by CongressApi and vfu build-from-cache)", () => {
+  const floor = (text: string, chamber: string) => ({ text, type: "Floor", sourceSystem: { name: chamber } });
+
+  test("roll call listed in recordedVotes", () => {
+    assert.strictEqual(actionHasRecordedVote({ ...floor("On passage Passed by the Yeas and Nays: 215 - 210", "House floor actions"), recordedVotes: [{}] }), true);
+  });
+
+  test("Senate unanimous consent passage", () => {
+    assert.strictEqual(actionHasRecordedVote(floor("Passed Senate without amendment by Unanimous Consent.", "Senate")), true);
+  });
+
+  test("House passage without objection", () => {
+    assert.strictEqual(actionHasRecordedVote(floor("On passage Passed without objection.", "House floor actions")), true);
+  });
+
+  test("voice vote in either chamber", () => {
+    assert.strictEqual(actionHasRecordedVote(floor("Passed Senate without amendment by Voice Vote.", "Senate")), true);
+    assert.strictEqual(actionHasRecordedVote(floor("On motion to suspend the rules and pass the bill Agreed to by voice vote.", "House floor actions")), true);
+  });
+
+  test("voice vote superseded by a demand for the yeas and nays does not count", () => {
+    assert.strictEqual(
+      actionHasRecordedVote(floor("On motion to suspend the rules and pass the bill, the Chair put the question by voice vote. Mr. X demanded the yeas and nays.", "House floor actions")),
+      false,
+    );
+  });
+
+  test("procedural without-objection and Library of Congress actions do not count", () => {
+    assert.strictEqual(actionHasRecordedVote(floor("Motion to reconsider laid on the table Agreed to without objection.", "House floor actions")), false);
+    assert.strictEqual(actionHasRecordedVote({ ...floor("Passed Senate without amendment by Voice Vote.", "Library of Congress"), type: "Floor" }), false);
+  });
+});
+

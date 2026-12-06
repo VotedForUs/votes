@@ -3,6 +3,7 @@ import {
   RawLegislatorsSocialMediaData,
   RawSenateMemberData,
 } from "../legislators-raw-files.types.js";
+import { XmlUtils } from "../../utils/xml-utils.js";
 
 /**
  * Mock data for legislators-current.yaml
@@ -263,56 +264,58 @@ export const mockSocialMediaData: RawLegislatorsSocialMediaData = [
 ];
 
 /**
- * Mock data for cvc_member_data.xml (Senate members)
+ * Fixture in the exact format of senate.gov's cvc_member_data.xml (people are fictional).
+ * Covers: LIS id as an attribute, camelCase `bioguideId`, several committees, a single
+ * committee (parses to an object, not an array), and the empty `<suffix>` the feed emits.
  */
-export const mockSenateMembersData: RawSenateMemberData = {
-  senators: {
-    senator: [
-      {
-        member_full: "Blake Brown",
-        party: "D",
-        state: "CA",
-        address: "456 Senate Building",
-        bioguide_id: "B000002",
-        office: "456 Russell",
-        phone: "202-555-0003",
-        lis_member_id: "S001",
-        committees: {
-          committee: [
-            {
-              _: "Committee on Finance",
-              $: {
-                code: "SSFI",
-              },
-            },
-            {
-              _: "Committee on the Judiciary",
-              $: {
-                code: "SSJU",
-              },
-            },
-          ],
-        },
-      },
-      // Single committee (object, not array) to cover mergeLegislatorData branch
-      {
-        member_full: "Single Committee Senator",
-        party: "R",
-        state: "WY",
-        bioguide_id: "F000006",
-        office: "789 Dirksen",
-        phone: "202-555-0009",
-        lis_member_id: "S002",
-        committees: {
-          committee: {
-            _: "Committee on Appropriations",
-            $: { code: "AP" },
-          },
-        },
-      },
-    ],
-  },
-};
+export const mockSenateMembersXml = `<senators>
+<lastUpdate>
+<date>Saturday, December 5, 2026</date>
+<time>5:00:14 AM EST</time>
+</lastUpdate>
+<senator lis_member_id="S001">
+<name>
+<prefix>Mr.</prefix>
+<first>Blake</first>
+<last>Brown</last>
+<suffix>        
+</suffix>
+</name>
+<party>D</party>
+<state>CA</state>
+<homeTown>Fresno</homeTown>
+<stateRank>1</stateRank>
+<bioguideId>B000002</bioguideId>
+<office>456 Russell </office>
+<committees>
+<committee code="SSFI">Committee on Finance</committee>
+<committee code="SSJU">Committee on the Judiciary</committee>
+</committees>
+</senator>
+<senator lis_member_id="S002">
+<name>
+<prefix>Ms.</prefix>
+<first>Single</first>
+<last>Committee</last>
+<suffix>        
+</suffix>
+</name>
+<party>R</party>
+<state>WY</state>
+<homeTown>Casper</homeTown>
+<stateRank>2</stateRank>
+<bioguideId>F000006</bioguideId>
+<office>789 Dirksen </office>
+<committees>
+<committee code="AP">Committee on Appropriations</committee>
+</committees>
+</senator>
+</senators>`;
+
+/**
+ * {@link mockSenateMembersXml} parsed exactly as `XmlUtils.downloadXml` parses the real file.
+ */
+export const mockSenateMembersData: RawSenateMemberData = XmlUtils.parse<RawSenateMemberData>(mockSenateMembersXml);
 
 /**
  * Mock data for a legislator without social media

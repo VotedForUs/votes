@@ -1,7 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import { XMLParser } from "fast-xml-parser";
-import { CacheConfig } from "./cache-config.js";
+import { CacheConfig, isCacheFileFresh } from "./cache-config.js";
 
 /**
  * Configuration for XML download and caching
@@ -17,6 +17,12 @@ export interface XmlDownloadConfig {
   useCache?: boolean;
   /** Whether to skip cache and force fresh download (defaults to false) */
   skipCache?: boolean;
+  /**
+   * Re-download when the cached file is older than this many milliseconds.
+   * If that download fails, the stale cached copy is used (with a warning).
+   * Omit for a permanent cache (the default).
+   */
+  maxAgeMs?: number;
   /** Custom headers for the HTTP request */
   headers?: Record<string, string>;
   /** Whether to parse XML to object (defaults to false) */
@@ -88,6 +94,7 @@ export class XmlUtils {
       cacheFilename,
       useCache = true,
       skipCache = false,
+      maxAgeMs,
       headers = {},
       parseXml = false,
     } = config;
@@ -102,8 +109,10 @@ export class XmlUtils {
 
     const cachePath = this.getCachePath(url, cacheDir, cacheFilename);
 
-    // Check cache first (unless skipCache is true)
-    if (useCache && !skipCache && fs.existsSync(cachePath)) {
+    const hasCachedCopy = useCache && !skipCache && fs.existsSync(cachePath);
+
+    // Serve from cache unless skipped or older than maxAgeMs
+    if (hasCachedCopy && isCacheFileFresh(cachePath, maxAgeMs)) {
       console.log(`Loading XML data from cache: ${path.basename(cachePath)}`);
       const cachedData = this.loadFromCache<T>(cachePath, parseXml);
       return {
@@ -114,17 +123,29 @@ export class XmlUtils {
       };
     }
 
-    // Download fresh data
-    console.log(`📥 Downloading XML data from: ${url}`);
-    const response = await fetch(url, {
-      headers: requestHeaders,
-    });
+    // Download fresh data; a stale cached copy is the fallback when that fails
+    let rawXmlData: string;
+    try {
+      console.log(`📥 Downloading XML data from: ${url}`);
+      const response = await fetch(url, {
+        headers: requestHeaders,
+      });
 
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      }
+
+      rawXmlData = await response.text();
+    } catch (error) {
+      if (!hasCachedCopy) throw error;
+      console.warn(`Could not refresh ${url} (${error instanceof Error ? error.message : error}); using cached copy`);
+      return {
+        data: this.loadFromCache<T>(cachePath, parseXml),
+        fromCache: true,
+        cachePath,
+        url,
+      };
     }
-
-    const rawXmlData = await response.text();
 
     let xmlData: T;
     if (parseXml) {
@@ -147,6 +168,17 @@ export class XmlUtils {
       cachePath: useCache ? cachePath : undefined,
       url,
     };
+  }
+
+  /**
+   * Parses an XML string with the same options used for downloaded files
+   * (attributes as `@_name`, text beside attributes as `#text`).
+   *
+   * @param xml Raw XML text
+   * @returns The parsed object
+   */
+  static parse<T = any>(xml: string): T {
+    return this.xmlParser.parse(xml) as T;
   }
 
   /**

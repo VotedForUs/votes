@@ -10,6 +10,8 @@ import {
 } from "./legislators.js";
 import { MockYamlUtils } from "../utils/mocks/mock-yaml-utils.js";
 import { MockXmlUtils } from "../utils/mocks/mock-xml-utils.js";
+import { XmlUtils } from "../utils/xml-utils.js";
+import type { RawSenateMemberData } from "./legislators-raw-files.types.js";
 import fetchMock from "fetch-mock";
 import {
   mockLegislatorsData,
@@ -128,7 +130,8 @@ describe("Legislators", () => {
       // Senate data is now merged into top-level properties
       assert.strictEqual(blakeBrown.lis_member_id, "S001");
       assert.strictEqual(blakeBrown.addressInformation?.officeAddress, "456 Russell");
-      assert.strictEqual(blakeBrown.addressInformation?.phoneNumber, "202-555-0003");
+      // cvc_member_data.xml carries no phone number; only the API can supply one
+      assert.strictEqual(blakeBrown.addressInformation?.phoneNumber, "");
       assert.ok(blakeBrown.committees);
       assert.strictEqual(blakeBrown.committees.length, 2);
       assert.strictEqual(
@@ -136,6 +139,50 @@ describe("Legislators", () => {
         "Committee on Finance",
       );
       assert.strictEqual(blakeBrown.committees[0].code, "SSFI");
+    });
+
+    test("maps LIS ids from the Senate XML even when the YAML has no lis id", async () => {
+      MockYamlUtils.setMockData(LEGISLATORS_CURRENT_URL, mockLegislatorsData);
+      MockYamlUtils.setMockData(LEGISLATORS_SOCIAL_URL, mockSocialMediaData);
+      MockXmlUtils.setMockData(SENATE_MEMBERS_URL, mockSenateMembersData);
+
+      await legislators.initialize();
+
+      assert.strictEqual(legislators.bioguideIdFromLisMemberId("S001"), "B000002");
+      assert.strictEqual(legislators.bioguideIdFromLisMemberId("S002"), "F000006");
+      assert.strictEqual(legislators.bioguideIdFromLisMemberId("S999"), undefined);
+    });
+
+    test("parses a Senate XML with a single <senator> (object, not array)", async () => {
+      const oneSenator = XmlUtils.parse<RawSenateMemberData>(
+        `<senators><senator lis_member_id="S010"><name><first>Solo</first><last>Senator</last></name>` +
+          `<party>I</party><state>ME</state><bioguideId>B000002</bioguideId><office>1 Hart</office><committees/></senator></senators>`,
+      );
+      MockYamlUtils.setMockData(LEGISLATORS_CURRENT_URL, mockLegislatorsData);
+      MockYamlUtils.setMockData(LEGISLATORS_SOCIAL_URL, mockSocialMediaData);
+      MockXmlUtils.setMockData(SENATE_MEMBERS_URL, oneSenator);
+
+      await legislators.initialize();
+
+      assert.strictEqual(legislators.bioguideIdFromLisMemberId("S010"), "B000002");
+      const solo = await legislators.getLegislator("B000002");
+      assert.strictEqual(solo?.lis_member_id, "S010");
+      assert.strictEqual(solo?.committees, undefined, "an empty <committees/> adds no committees");
+    });
+
+    test("uses the YAML lis id for a senator who is not in the Senate XML", async () => {
+      const formerSenator = structuredClone(mockLegislatorsData);
+      const brown = formerSenator.find((l) => l.id.bioguide === "B000002")!;
+      brown.id.lis = "S077";
+      MockYamlUtils.setMockData(LEGISLATORS_CURRENT_URL, formerSenator);
+      MockYamlUtils.setMockData(LEGISLATORS_SOCIAL_URL, mockSocialMediaData);
+      MockXmlUtils.setMockData(SENATE_MEMBERS_URL, { senators: { senator: [] } });
+
+      await legislators.initialize();
+
+      assert.strictEqual(legislators.bioguideIdFromLisMemberId("S077"), "B000002");
+      const former = await legislators.getLegislator("B000002");
+      assert.strictEqual(former?.lis_member_id, "S077");
     });
 
     test("should merge Senate member with single committee (non-array)", async () => {
@@ -636,7 +683,7 @@ describe("Legislators", () => {
   });
 
   describe("mergeLegislatorData: addressInformation merge", () => {
-    test("should fill missing office/phone from senate XML when addressInformation exists but is incomplete", async () => {
+    test("should fill a missing office from senate XML when addressInformation exists but is incomplete", async () => {
       const memberInfoWithAddress = {
         bioguideId: "B000002",
         currentMember: true,
@@ -673,9 +720,9 @@ describe("Legislators", () => {
       const leg = await legislators.getLegislator("B000002");
       assert.ok(leg);
       assert.ok(leg!.addressInformation);
-      // officeAddress and phoneNumber were empty — should be filled from senate XML
+      // officeAddress was empty — filled from senate XML (trimmed); the feed has no phone number
       assert.strictEqual(leg!.addressInformation!.officeAddress, "456 Russell");
-      assert.strictEqual(leg!.addressInformation!.phoneNumber, "202-555-0003");
+      assert.strictEqual(leg!.addressInformation!.phoneNumber, "");
       // city/district/zipCode came from the API MemberInfo
       assert.strictEqual(leg!.addressInformation!.city, "Washington");
       assert.strictEqual(leg!.addressInformation!.zipCode, 20510);

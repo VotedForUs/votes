@@ -12,7 +12,7 @@
 
 ## What counts as a recorded vote
 
-`hasRecordedVotes(action)` is the definition. After dropping Library of Congress actions (except `President` / `BecameLaw`, see `shouldKeepAction`), an action is a vote when any of these hold:
+`actionHasRecordedVote(action)` (exported; `CongressApi.hasRecordedVotes` delegates to it) is the definition. After dropping Library of Congress actions (except `President` / `BecameLaw`, see `shouldKeepAction`), an action is a vote when any of these hold:
 
 1. **Roll call** — the API put entries in `action.recordedVotes`.
 2. **Senate unanimous consent** — text contains "without amendment by unanimous consent" and a Senate passage.
@@ -21,7 +21,7 @@
 
 Cases 2–4 get a synthetic `recordedVotes[0]` with `rollNumber: 0`, `url: ""`, `recordType` `"unanimous-consent"` or `"voice"`, `votes: {}` and `membersAtAction` (bioguide ids seated in that chamber on the action date, from YAML terms). **Never** invent per-member casts or tallies for them.
 
-`src/cli/bills.ts` must use the same definition when it scans the cache. If you change one, change both and add a test for each.
+`vfu build-from-cache` (`src/cli/bills.ts`) imports the same function to decide which cached bills to rebuild. Never re-implement the check elsewhere: a narrower copy once dropped every voice-vote-only bill (a third of the site's bills) and deleted their files.
 
 ## Vote ids (permanent site URLs)
 

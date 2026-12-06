@@ -46,6 +46,92 @@ export function shouldKeepAction(
   return t === "president" || t === "becamelaw";
 }
 
+/**
+ * The fields of a bill action that vote detection reads. Accepts raw API/cache actions.
+ */
+export type VoteDetectableAction = {
+  text?: string;
+  type?: string;
+  sourceSystem?: { name?: string };
+  recordedVotes?: unknown[];
+};
+
+/**
+ * True for a Senate passage "without amendment by unanimous consent". No roll call exists;
+ * the action becomes a synthetic recorded vote with recordType "unanimous-consent".
+ *
+ * @param action Bill action (raw API or cached)
+ * @returns Whether the action is a Senate UC passage
+ */
+export function isSenateUnanimousConsentPass(action: VoteDetectableAction): boolean {
+  if (!shouldKeepAction(action) || !action.text) return false;
+  const t = action.text.toLowerCase();
+  const hasUnanimousConsent = t.includes("without amendment by unanimous consent");
+  const hasSenatePass =
+    t.includes("passed senate") ||
+    (t.includes("passed") && action.sourceSystem?.name === "Senate");
+  return hasUnanimousConsent && hasSenatePass;
+}
+
+/**
+ * True for a House Floor passage "without objection" (e.g. "On passage Passed without objection").
+ * Non-passage "without objection" actions (motion to reconsider laid on the table) do not count.
+ *
+ * @param action Bill action (raw API or cached)
+ * @returns Whether the action is a House UC passage
+ */
+export function isHouseUnanimousConsentPass(action: VoteDetectableAction): boolean {
+  if (!shouldKeepAction(action) || !action.text) return false;
+  const sourceName = (action.sourceSystem?.name ?? "").toLowerCase();
+  if (!sourceName.startsWith("house")) return false;
+  if ((action.type ?? "").toLowerCase() !== "floor") return false;
+  const t = action.text.toLowerCase();
+  if (!t.includes("without objection")) return false;
+  if (!/\bon passage\b/.test(t)) return false;
+  return t.includes("passed") || t.includes("agreed");
+}
+
+/** Phrases that mean a voice vote was superseded by a demand for a recorded vote. */
+const VOICE_VOTE_DEMANDED_PHRASES = [
+  "demanded the yeas and nays",
+  "demanded a recorded vote",
+  "demanded yeas and nays",
+] as const;
+
+/**
+ * True for a Floor action decided by voice vote (passed, rejected, agreed, prevailed) where no
+ * recorded vote was demanded. Becomes a synthetic recorded vote with recordType "voice".
+ *
+ * @param action Bill action (raw API or cached)
+ * @returns Whether the action is a chamber voice vote
+ */
+export function isVoiceVoteChamberVote(action: VoteDetectableAction): boolean {
+  if (!shouldKeepAction(action) || !action.text) return false;
+  const t = action.text.toLowerCase();
+  if ((action.type ?? "").toLowerCase() !== "floor" || !t.includes("voice vote")) return false;
+  if (VOICE_VOTE_DEMANDED_PHRASES.some((phrase) => t.includes(phrase))) return false;
+  return t.includes("passed") || t.includes("rejected") || t.includes("agreed") || t.includes("prevailed");
+}
+
+/**
+ * The single definition of "this action is a recorded vote": a roll call listed in
+ * `recordedVotes`, a Senate or House unanimous-consent passage, or a voice vote.
+ * Library of Congress actions never count (see {@link shouldKeepAction}).
+ *
+ * Used by `CongressApi` when fetching and by `vfu build-from-cache` when scanning the cache;
+ * the two must agree or bills are dropped. Changing it can renumber vote ids.
+ *
+ * @param action Bill action (raw API or cached)
+ * @returns Whether the action is a recorded vote
+ */
+export function actionHasRecordedVote(action: VoteDetectableAction): boolean {
+  if (!shouldKeepAction(action)) return false;
+  if (isSenateUnanimousConsentPass(action)) return true;
+  if (isHouseUnanimousConsentPass(action)) return true;
+  if (isVoiceVoteChamberVote(action)) return true;
+  return Array.isArray(action.recordedVotes) && action.recordedVotes.length > 0;
+}
+
 /** Substrings in latestAction.text that indicate the bill became law (excludes "Presented to President" etc.). */
 const BECAME_LAW_PATTERNS = /became public law|signed by president\.?/i;
 
@@ -184,65 +270,24 @@ export class CongressApi extends Legislators {
     return /pass|agreed|confirmed/i.test(s) ? "passed" : "rejected";
   }
 
-  /**
-   * Returns true if the action text indicates a Senate pass by unanimous consent without amendment.
-   * Such actions have no roll call; they are included as recorded votes with recordType unanimous-consent.
-   */
+  /** @see isSenateUnanimousConsentPass */
   private isSenateUnanimousConsentPass(action: BillAction): boolean {
-    if (!shouldKeepAction(action) || !action.text) return false;
-    const t = action.text.toLowerCase();
-    const hasUnanimousConsent = t.includes("without amendment by unanimous consent");
-    const hasSenatePass =
-      t.includes("passed senate") ||
-      (t.includes("passed") && action.sourceSystem?.name === "Senate");
-    return hasUnanimousConsent && !!hasSenatePass;
+    return isSenateUnanimousConsentPass(action);
   }
 
-  /**
-   * Returns true if the action text indicates a House passage by unanimous consent / without objection.
-   * Such actions have no roll call; they are included as recorded votes with recordType unanimous-consent.
-   * Matches House Floor passage actions like "On passage Passed without objection".
-   * Excludes non-passage "without objection" floor actions (e.g. "Motion to reconsider laid on the table").
-   */
+  /** @see isHouseUnanimousConsentPass */
   private isHouseUnanimousConsentPass(action: BillAction): boolean {
-    if (!shouldKeepAction(action) || !action.text) return false;
-    const sourceName = (action.sourceSystem?.name ?? "").toLowerCase();
-    if (!sourceName.startsWith("house")) return false;
-    if ((action.type ?? "").toLowerCase() !== "floor") return false;
-    const t = action.text.toLowerCase();
-    if (!t.includes("without objection")) return false;
-    const isPassage = /\bon passage\b/.test(t);
-    if (!isPassage) return false;
-    return t.includes("passed") || t.includes("agreed");
+    return isHouseUnanimousConsentPass(action);
   }
 
-  /** Phrases that indicate a voice vote was superseded by a demand for a recorded vote (exclude these). */
-  private static readonly VOICE_VOTE_DEMANDED_PHRASES = [
-    "demanded the yeas and nays",
-    "demanded a recorded vote",
-    "demanded yeas and nays",
-  ] as const;
-
-  /**
-   * Returns true if the action is a floor action where a voice vote was used to pass or reject
-   * (and no recorded vote was demanded). Such actions get a synthetic recorded vote with
-   * recordType "voice" and a membership list, not per-member casts.
-   */
+  /** @see isVoiceVoteChamberVote */
   private isVoiceVoteChamberVote(action: BillAction): boolean {
-    if (!shouldKeepAction(action) || !action.text) return false;
-    const t = action.text.toLowerCase();
-    const typeFloor = (action.type ?? "").toLowerCase() === "floor";
-    if (!typeFloor || !t.includes("voice vote")) return false;
-    const hasDemand = CongressApi.VOICE_VOTE_DEMANDED_PHRASES.some((phrase) =>
-      t.includes(phrase.toLowerCase())
-    );
-    if (hasDemand) return false;
-    const hasOutcome =
-      t.includes("passed") ||
-      t.includes("rejected") ||
-      t.includes("agreed") ||
-      t.includes("prevailed");
-    return !!hasOutcome;
+    return isVoiceVoteChamberVote(action);
+  }
+
+  /** @see actionHasRecordedVote */
+  private hasRecordedVotes(action: BillAction): boolean {
+    return actionHasRecordedVote(action);
   }
 
   /**
@@ -254,19 +299,6 @@ export class CongressApi extends Legislators {
       return "rejected";
     }
     return "passed";
-  }
-
-  /**
-   * Check if an action has recorded votes
-   * @param action - The bill action to check
-   * @returns true if the action has recorded votes (excluding Library of Congress source)
-   */
-  private hasRecordedVotes(action: BillAction): boolean {
-    if (!shouldKeepAction(action)) return false;
-    if (this.isSenateUnanimousConsentPass(action)) return true;
-    if (this.isHouseUnanimousConsentPass(action)) return true;
-    if (this.isVoiceVoteChamberVote(action)) return true;
-    return Array.isArray(action.recordedVotes) && action.recordedVotes.length > 0;
   }
 
   /**

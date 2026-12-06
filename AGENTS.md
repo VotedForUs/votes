@@ -76,9 +76,9 @@ The CLI needs `CONGRESS_API_KEY` (loaded from `.env` in cwd or up to three paren
 ## Caching (read before touching fetch code)
 
 - `.cache/` under the **current working directory** (the site's repo root in CI). `.cache/congress/` mirrors API paths; `.cache/legislators/` holds the YAML/XML source files; Senate vote XML lives under `.cache/congress/senate/roll_call_votes/`.
-- Entries **never expire**. `skipCache` = no read, no write. `forceRefresh` = no read, still write (used for list endpoints in incremental runs).
+- Entries **never expire**, except the legislator source files (YAML + `cvc_member_data.xml`), which are re-downloaded once they are older than `LEGISLATOR_SOURCES_MAX_AGE_MS` (12 h), falling back to the cached copy if the download fails. `skipCache` = no read, no write. `forceRefresh` = no read, still write (used for list endpoints in incremental runs).
 - Incremental runs compare the fresh Congress.gov list (`updateDate`) with the **previous cached list**, not with the site's committed JSON. `ensureOutputCoverage` / `legislatorDataDir` backfill anything missing on disk.
-- The site's CI restores `.cache/` from the previous run, so anything that is cached forever is effectively frozen in production. Think about this whenever a source can change after first download.
+- The site's CI restores `.cache/` from the previous run, so anything that is cached forever is effectively frozen in production. Give any source that can change after first download a `maxAgeMs`.
 
 ## Dependencies
 

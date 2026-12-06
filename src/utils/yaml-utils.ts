@@ -1,7 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import * as yaml from "js-yaml";
-import { CacheConfig } from "./cache-config.js";
+import { CacheConfig, isCacheFileFresh } from "./cache-config.js";
 
 /**
  * Configuration for YAML download and caching
@@ -17,6 +17,12 @@ export interface YamlDownloadConfig {
   useCache?: boolean;
   /** Whether to skip cache and force fresh download (defaults to false) */
   skipCache?: boolean;
+  /**
+   * Re-download when the cached file is older than this many milliseconds.
+   * If that download fails, the stale cached copy is used (with a warning).
+   * Omit for a permanent cache (the default).
+   */
+  maxAgeMs?: number;
   /** Custom headers for the HTTP request */
   headers?: Record<string, string>;
 }
@@ -61,6 +67,7 @@ export class YamlUtils {
       cacheFilename,
       useCache = true,
       skipCache = false,
+      maxAgeMs,
       headers = {},
     } = config;
 
@@ -71,8 +78,10 @@ export class YamlUtils {
 
     const cachePath = this.getCachePath(url, cacheDir, cacheFilename);
 
-    // Check cache first (unless skipCache is true)
-    if (useCache && !skipCache && fs.existsSync(cachePath)) {
+    const hasCachedCopy = useCache && !skipCache && fs.existsSync(cachePath);
+
+    // Serve from cache unless skipped or older than maxAgeMs
+    if (hasCachedCopy && isCacheFileFresh(cachePath, maxAgeMs)) {
       console.log(`Loading YAML data from cache: ${cachePath}`);
       const cachedData = this.loadFromCache<T>(cachePath);
       return {
@@ -83,15 +92,28 @@ export class YamlUtils {
       };
     }
 
-    // Download fresh data
-    console.log(`Downloading YAML data from: ${url}`);
-    const response = await fetch(url, { headers });
+    // Download fresh data; a stale cached copy is the fallback when that fails
+    let yamlText: string;
+    try {
+      console.log(`Downloading YAML data from: ${url}`);
+      const response = await fetch(url, { headers });
 
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      }
+
+      yamlText = await response.text();
+    } catch (error) {
+      if (!hasCachedCopy) throw error;
+      console.warn(`Could not refresh ${url} (${error instanceof Error ? error.message : error}); using cached copy`);
+      return {
+        data: this.loadFromCache<T>(cachePath),
+        fromCache: true,
+        cachePath,
+        url,
+      };
     }
 
-    const yamlText = await response.text();
     const yamlData = yaml.load(yamlText) as T;
     console.log(`Successfully downloaded and parsed YAML data`);
 

@@ -10,6 +10,21 @@ import { YamlUtils, YamlDownloadConfig } from "./yaml-utils.js";
 const sandbox = createTempFs();
 const R = sandbox.root;
 
+/** Trimmed legislators-current.yaml record in the unitedstates/congress-legislators format. */
+const sampleLegislatorsYaml = `- id:
+    bioguide: A000001
+    lis: S001
+  name:
+    first: Alex
+    last: Example
+  terms:
+  - type: sen
+    start: '2025-01-03'
+    end: '2031-01-03'
+    state: ME
+    party: Independent
+`;
+
 describe("YamlUtils", () => {
   const testCacheDir = "./test-cache";
   const testUrl =
@@ -30,6 +45,21 @@ describe("YamlUtils", () => {
   });
 
   describe("downloadYaml", () => {
+    // Offline: serve sampleLegislatorsYaml for testUrl and keep every cache write inside the sandbox
+    let originalFetch: typeof globalThis.fetch;
+    beforeEach(() => {
+      fetchMock.hardReset();
+      sandbox.mount({});
+      originalFetch = globalThis.fetch;
+      globalThis.fetch = fetchMock.fetchHandler as typeof fetch;
+      fetchMock.get(testUrl, { status: 200, body: sampleLegislatorsYaml });
+    });
+    afterEach(() => {
+      fetchMock.hardReset();
+      sandbox.restore();
+      globalThis.fetch = originalFetch;
+    });
+
     it("should use default cache directory when none specified", async () => {
       const config: YamlDownloadConfig = {
         url: testUrl,
@@ -136,7 +166,7 @@ describe("YamlUtils", () => {
       // This test replicates the exact config used in legislators.ts
       const legislatorsConfig: YamlDownloadConfig = {
         url: "https://raw.githubusercontent.com/unitedstates/congress-legislators/main/legislators-current.yaml",
-        cacheDir: "../../.cache/legislators",
+        cacheDir: "./.cache/legislators",
         cacheFilename: "legislators-current.json",
         useCache: true,
       };
@@ -189,6 +219,57 @@ describe("YamlUtils", () => {
       fetchMock.hardReset();
       sandbox.restore();
       globalThis.fetch = originalFetch;
+    });
+
+    describe("maxAgeMs", () => {
+      const HOUR = 60 * 60 * 1000;
+      const cacheFile = () => path.join(testCacheDir, "aged.json");
+      /** Writes the cached copy and backdates it by `ageMs`. */
+      const seedCache = (ageMs: number) => {
+        sandbox.mount({ [cacheFile()]: JSON.stringify([{ version: "old" }]) });
+        const when = new Date(Date.now() - ageMs);
+        fs.utimesSync(cacheFile(), when, when);
+      };
+
+      it("re-downloads a cached file older than maxAgeMs", async () => {
+        seedCache(2 * HOUR);
+        fetchMock.get(testUrl, { status: 200, body: "- version: new\n" });
+        const result = await YamlUtils.downloadYaml({ url: testUrl, cacheDir: testCacheDir, cacheFilename: "aged.json", maxAgeMs: HOUR });
+        assert.strictEqual(result.fromCache, false);
+        assert.deepStrictEqual(result.data, [{ version: "new" }]);
+        assert.strictEqual(fetchMock.callHistory.calls().length, 1);
+      });
+
+      it("serves a cached file younger than maxAgeMs without a request", async () => {
+        seedCache(10 * 60 * 1000);
+        const result = await YamlUtils.downloadYaml({ url: testUrl, cacheDir: testCacheDir, cacheFilename: "aged.json", maxAgeMs: HOUR });
+        assert.strictEqual(result.fromCache, true);
+        assert.deepStrictEqual(result.data, [{ version: "old" }]);
+        assert.strictEqual(fetchMock.callHistory.calls().length, 0);
+      });
+
+      it("keeps a permanent cache when maxAgeMs is omitted", async () => {
+        seedCache(365 * 24 * HOUR);
+        const result = await YamlUtils.downloadYaml({ url: testUrl, cacheDir: testCacheDir, cacheFilename: "aged.json" });
+        assert.strictEqual(result.fromCache, true);
+        assert.strictEqual(fetchMock.callHistory.calls().length, 0);
+      });
+
+      it("falls back to the stale cached file when the refresh fails", async () => {
+        seedCache(2 * HOUR);
+        fetchMock.get(testUrl, { status: 503, body: "Service Unavailable" });
+        const result = await YamlUtils.downloadYaml({ url: testUrl, cacheDir: testCacheDir, cacheFilename: "aged.json", maxAgeMs: HOUR });
+        assert.strictEqual(result.fromCache, true);
+        assert.deepStrictEqual(result.data, [{ version: "old" }]);
+      });
+
+      it("still throws when the refresh fails and nothing is cached", async () => {
+        fetchMock.get(testUrl, { status: 503, body: "Service Unavailable" });
+        await assert.rejects(
+          () => YamlUtils.downloadYaml({ url: testUrl, cacheDir: testCacheDir, cacheFilename: "aged.json", maxAgeMs: HOUR }),
+          /HTTP 503/,
+        );
+      });
     });
 
     it("should throw on HTTP error response", async () => {

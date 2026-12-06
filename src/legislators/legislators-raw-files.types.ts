@@ -99,39 +99,60 @@ export type RawLegislatorSocialMedia = {
 }
 
 /**
- * Raw Senate member data from cvc_member_data.xml
- * Structure from https://www.senate.gov/legislative/LIS_MEMBER/cvc_member_data.xml
+ * One `<senator>` from https://www.senate.gov/legislative/LIS_MEMBER/cvc_member_data.xml,
+ * as parsed by `XmlUtils` (attributes become `@_name`; text beside attributes becomes `#text`).
+ *
+ * ```xml
+ * <senator lis_member_id="S428">
+ *   <name><prefix>Ms.</prefix><first>Angela D.</first><last>Alsobrooks</last><suffix/></name>
+ *   <party>D</party><state>MD</state><homeTown>…</homeTown><stateRank>2</stateRank>
+ *   <bioguideId>A000382</bioguideId><office>374 Russell</office>
+ *   <committees><committee code="SSEV00">Committee on Environment and Public Works</committee>…</committees>
+ * </senator>
+ * ```
+ *
+ * The feed lists current senators only and carries no phone number or mailing address.
  */
 export type RawSenateMember = {
-  member_full?: string;
+  /** LIS member id, the only member key in senate.gov roll-call vote XML (e.g. "S428") */
+  "@_lis_member_id"?: string;
+  name?: {
+    prefix?: string;
+    first?: string;
+    last?: string;
+    suffix?: string;
+  };
   party?: string;
   state?: string;
-  address?: string;
-  bioguide_id?: string;
+  homeTown?: string;
+  /** 1 = senior, 2 = junior; the parser turns digits into numbers */
+  stateRank?: number | string;
+  bioguideId?: string;
   office?: string;
-  phone?: string;
-  lis_member_id?: string;
+  /** Present for party leaders (e.g. "Majority Leader") */
+  leadership_position?: string;
+  /** An empty `<committees/>` parses to an empty string */
   committees?: {
     committee?: RawSenateCommittee | RawSenateCommittee[];
-  };
+  } | string;
 }
 
 /**
- * Raw Senate committee data from cvc_member_data.xml
+ * One `<committee code="…">Name</committee>` inside a senator's `<committees>`.
  */
 export type RawSenateCommittee = {
-  _?: string; // Committee name as text content
-  $?: {
-    code?: string;
-  };
+  /** Committee name */
+  "#text"?: string;
+  /** Senate committee code (e.g. "SSFI00") */
+  "@_code"?: string;
 }
 
 /**
- * Root structure of cvc_member_data.xml
+ * Root structure of cvc_member_data.xml. A single `<senator>` parses to an object, several to an array.
  */
 export type RawSenateMemberData = {
   senators?: {
-    senator?: RawSenateMember[];
+    senator?: RawSenateMember | RawSenateMember[];
   };
 }
 
