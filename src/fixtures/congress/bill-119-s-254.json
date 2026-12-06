@@ -1,0 +1,94 @@
+{
+  "bill": {
+    "actions": {
+      "count": 25,
+      "url": "https://api.congress.gov/v3/bill/119/s/254/actions?format=json"
+    },
+    "cboCostEstimates": [
+      {
+        "description": "As ordered reported by the Senate Committee on Commerce, Science, and Transportation on June 25, 2025",
+        "pubDate": "2025-08-15T20:02:00Z",
+        "title": "S. 254, ARTIST Act",
+        "url": "https://www.cbo.gov/publication/61684"
+      }
+    ],
+    "committeeReports": [
+      {
+        "citation": "S. Rept. 119-73",
+        "url": "https://api.congress.gov/v3/committee-report/119/SRPT/73?format=json"
+      }
+    ],
+    "committees": {
+      "count": 1,
+      "url": "https://api.congress.gov/v3/bill/119/s/254/committees?format=json"
+    },
+    "congress": 119,
+    "cosponsors": {
+      "count": 1,
+      "countIncludingWithdrawnCosponsors": 1,
+      "url": "https://api.congress.gov/v3/bill/119/s/254/cosponsors?format=json"
+    },
+    "introducedDate": "2025-01-24",
+    "latestAction": {
+      "actionDate": "2026-06-12",
+      "text": "Became Public Law No: 119-99."
+    },
+    "laws": [
+      {
+        "number": "119-99",
+        "type": "Public Law"
+      }
+    ],
+    "legislationUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/254",
+    "number": "254",
+    "originChamber": "Senate",
+    "originChamberCode": "S",
+    "policyArea": {
+      "name": "Native Americans"
+    },
+    "relatedBills": {
+      "count": 4,
+      "url": "https://api.congress.gov/v3/bill/119/s/254/relatedbills?format=json"
+    },
+    "sponsors": [
+      {
+        "bioguideId": "S001198",
+        "firstName": "Dan",
+        "fullName": "Sen. Sullivan, Dan [R-AK]",
+        "isByRequest": "N",
+        "lastName": "Sullivan",
+        "party": "R",
+        "state": "AK",
+        "url": "https://api.congress.gov/v3/member/S001198?format=json"
+      }
+    ],
+    "subjects": {
+      "count": 6,
+      "url": "https://api.congress.gov/v3/bill/119/s/254/subjects?format=json"
+    },
+    "summaries": {
+      "count": 2,
+      "url": "https://api.congress.gov/v3/bill/119/s/254/summaries?format=json"
+    },
+    "textVersions": {
+      "count": 5,
+      "url": "https://api.congress.gov/v3/bill/119/s/254/text?format=json"
+    },
+    "title": "ARTIST Act",
+    "titles": {
+      "count": 10,
+      "url": "https://api.congress.gov/v3/bill/119/s/254/titles?format=json"
+    },
+    "type": "S",
+    "updateDate": "2026-09-08T18:03:40Z",
+    "updateDateIncludingText": "2026-09-08T18:03:40Z"
+  },
+  "request": {
+    "billNumber": "254",
+    "billType": "s",
+    "congress": "119",
+    "contentType": "application/json",
+    "format": "json"
+  },
+  "_fixture": "Copy of a Congress.gov v3 response (2026-12-06)."
+}

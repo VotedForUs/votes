@@ -1,0 +1,53 @@
+{
+  "actions": [
+    {
+      "actionCode": "S05310",
+      "actionDate": "2026-11-30",
+      "text": "Confirmed by the Senate by Voice Vote.",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "S05181",
+      "actionDate": "2026-11-18",
+      "text": "Placed on Senate Executive Calendar. Calendar No. DESK. Subject to nominee's commitment to respond to requests to appear and testify before any duly constituted committee of the Senate.",
+      "type": "Calendars"
+    },
+    {
+      "actionCode": "S05155",
+      "actionDate": "2026-11-18",
+      "committees": [
+        {
+          "name": "Commerce, Science, and Transportation Committee",
+          "systemCode": "sscm00",
+          "url": "https://api.congress.gov/v3/committee/senate/sscm00?format=json"
+        }
+      ],
+      "text": "Reported by Senator Cruz, Committee on Commerce, Science, and Transportation, without printed report.",
+      "type": "Committee"
+    },
+    {
+      "actionCode": "S05120",
+      "actionDate": "2026-09-15",
+      "committees": [
+        {
+          "name": "Commerce, Science, and Transportation Committee",
+          "systemCode": "sscm00",
+          "url": "https://api.congress.gov/v3/committee/senate/sscm00?format=json"
+        }
+      ],
+      "text": "Received in the Senate and referred to the Committee on Commerce, Science, and Transportation.",
+      "type": "IntroReferral"
+    }
+  ],
+  "pagination": {
+    "count": 4
+  },
+  "request": {
+    "congress": "119",
+    "contentType": "application/json",
+    "format": "json",
+    "nominationUrl": "https://api.congress.gov/v3/nomination/119/1355?format=json",
+    "number": "1355"
+  },
+  "_fixture": "Copy of Congress.gov /nomination/119/1355/actions (2026-12-06)."
+}

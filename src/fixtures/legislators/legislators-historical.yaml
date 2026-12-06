@@ -1,0 +1,632 @@
+# Trimmed copy of unitedstates/congress-legislators legislators-historical.yaml (2026-12-05): everyone who served in the 119th Congress; terms before 2023, bio and office contact fields dropped.
+- id:
+    bioguide: V000137
+    lis: S421
+    fec:
+      - S2OH00436
+    govtrack: 456876
+    opensecrets: N00048832
+    wikidata: Q28935729
+    wikipedia: JD Vance
+    google_entity_id: kg:/g/11c6v_wj1r
+    ballotpedia: J.D. Vance
+    pictorial: 13348
+    votesmart: 201794
+  name:
+    first: James David
+    nickname: J.D.
+    last: Vance
+    official_full: J.D. Vance
+  terms:
+    - type: sen
+      start: '2023-01-03'
+      end: '2025-01-09'
+      state: OH
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.vance.senate.gov
+- id:
+    bioguide: R000595
+    thomas: '02084'
+    lis: S350
+    govtrack: 412491
+    opensecrets: N00030612
+    votesmart: 1601
+    fec:
+      - S0FL00338
+    cspan: 87599
+    wikipedia: Marco Rubio
+    ballotpedia: Marco Rubio
+    maplight: 1496
+    icpsr: 41102
+    wikidata: Q324546
+    google_entity_id: kg:/m/0dpr5f
+    pictorial: 13379
+  name:
+    first: Marco
+    last: Rubio
+    official_full: Marco Rubio
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: FL
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.rubio.senate.gov
+    - type: sen
+      start: '2023-01-03'
+      end: '2025-01-20'
+      state: FL
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.rubio.senate.gov
+- id:
+    bioguide: W000823
+    fec:
+      - H8FL06148
+    govtrack: 412764
+    wikipedia: Mike Waltz
+    wikidata: Q55386653
+    opensecrets: N00042403
+    icpsr: 21981
+    google_entity_id: kg:/g/11f50xlkjm
+    ballotpedia: Michael Waltz
+    votesmart: 182261
+    pictorial: 12987
+  name:
+    first: Michael
+    last: Waltz
+    official_full: Michael Waltz
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: FL
+      district: 6
+      party: Republican
+      url: https://waltz.house.gov
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: FL
+      district: 6
+      party: Republican
+      url: https://waltz.house.gov
+    - type: rep
+      start: '2025-01-03'
+      end: '2025-01-20'
+      state: FL
+      district: 6
+      party: Republican
+      url: https://clerk.house.gov
+- id:
+    bioguide: T000489
+    fec:
+      - H4TX18237
+    govtrack: 457022
+    wikipedia: Sylvester Turner
+    wikidata: Q16751186
+    votesmart: 8018
+    ballotpedia: Sylvester Turner
+  name:
+    first: Sylvester
+    last: Turner
+    official_full: Sylvester Turner
+  terms:
+    - type: rep
+      start: '2025-01-03'
+      end: '2025-03-04'
+      state: TX
+      district: 18
+      party: Democrat
+      url: https://sylvesterturner.house.gov
+- id:
+    bioguide: G000551
+    thomas: '01708'
+    govtrack: 400162
+    opensecrets: N00025284
+    votesmart: 28253
+    fec:
+      - H2AZ07070
+    cspan: 1003551
+    wikipedia: Raúl Grijalva
+    house_history: 14261
+    ballotpedia: Raul Grijalva
+    maplight: 268
+    icpsr: 20305
+    wikidata: Q946606
+    google_entity_id: kg:/m/024s1z
+    pictorial: 12912
+  name:
+    first: Raúl
+    middle: M.
+    last: Grijalva
+    official_full: Raúl M. Grijalva
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: AZ
+      district: 3
+      party: Democrat
+      url: https://grijalva.house.gov
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: AZ
+      district: 7
+      party: Democrat
+      url: https://grijalva.house.gov
+    - type: rep
+      start: '2025-01-03'
+      end: '2025-03-13'
+      state: AZ
+      district: 7
+      party: Democrat
+      url: https://grijalva.house.gov
+- id:
+    bioguide: C001078
+    thomas: '01959'
+    govtrack: 412272
+    opensecrets: N00029891
+    votesmart: 95078
+    fec:
+      - H8VA11062
+    cspan: 64005
+    wikipedia: Gerry Connolly
+    house_history: 11817
+    maplight: 754
+    icpsr: 20952
+    wikidata: Q1514859
+    google_entity_id: kg:/m/04f40kn
+    ballotpedia: Gerald Connolly
+    pictorial: 13309
+  name:
+    first: Gerald
+    middle: E.
+    last: Connolly
+    official_full: Gerald E. Connolly
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: VA
+      district: 11
+      party: Democrat
+      url: https://connolly.house.gov
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: VA
+      district: 11
+      party: Democrat
+      url: https://connolly.house.gov
+    - type: rep
+      start: '2025-01-03'
+      end: '2025-05-21'
+      state: VA
+      district: 11
+      party: Democrat
+      url: https://connolly.house.gov
+- id:
+    bioguide: G000590
+    fec:
+      - H8TN07076
+    govtrack: 412819
+    wikipedia: Mark Green (Tennessee politician)
+    wikidata: Q16224587
+    opensecrets: N00041873
+    google_entity_id: kg:/m/09rx6jq
+    votesmart: 139030
+    icpsr: 21926
+    ballotpedia: Mark Green (Tennessee)
+    pictorial: 13255
+  name:
+    first: Mark
+    middle: E.
+    last: Green
+    official_full: Mark E. Green
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: TN
+      district: 7
+      party: Republican
+      url: https://markgreen.house.gov
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: TN
+      district: 7
+      party: Republican
+      url: https://markgreen.house.gov
+    - type: rep
+      start: '2025-01-03'
+      end: '2025-07-21'
+      state: TN
+      district: 7
+      party: Republican
+      url: https://markgreen.house.gov
+- id:
+    bioguide: S001207
+    fec:
+      - H8NJ11142
+    govtrack: 412799
+    wikipedia: Mikie Sherrill
+    wikidata: Q47087146
+    opensecrets: N00041154
+    votesmart: 179651
+    ballotpedia: Mikie Sherrill
+    icpsr: 21964
+    google_entity_id: kg:/g/11f3r4x6x5
+    pictorial: 13160
+  name:
+    first: Mikie
+    last: Sherrill
+    official_full: Mikie Sherrill
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: NJ
+      district: 11
+      party: Democrat
+      url: https://sherrill.house.gov
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: NJ
+      district: 11
+      party: Democrat
+      url: https://sherrill.house.gov
+    - type: rep
+      start: '2025-01-03'
+      end: '2025-11-20'
+      state: NJ
+      district: 11
+      party: Democrat
+      url: https://sherrill.house.gov
+- id:
+    bioguide: G000596
+    fec:
+      - H0GA06192
+    opensecrets: N00044701
+    govtrack: 456814
+    wikidata: Q98380406
+    wikipedia: Marjorie Taylor Greene
+    google_entity_id: kg:/g/11fscs046n
+    ballotpedia: Marjorie Taylor Greene
+    votesmart: 189785
+    pictorial: 13023
+  name:
+    first: Marjorie
+    middle: Taylor
+    last: Greene
+    official_full: Marjorie Taylor Greene
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: GA
+      district: 14
+      party: Republican
+      url: https://greene.house.gov
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: GA
+      district: 14
+      party: Republican
+      url: https://greene.house.gov
+    - type: rep
+      start: '2025-01-03'
+      end: '2026-01-05'
+      state: GA
+      district: 14
+      party: Republican
+      url: https://greene.house.gov
+- id:
+    govtrack: 412510
+    bioguide: L000578
+    thomas: '02100'
+    cspan: 68493
+    votesmart: 29713
+    wikipedia: Doug LaMalfa
+    fec:
+      - H2CA02142
+      - H2CA01144
+    opensecrets: N00033987
+    ballotpedia: Doug LaMalfa
+    maplight: 1734
+    icpsr: 21302
+    wikidata: Q1703840
+    google_entity_id: kg:/m/0288tnx
+    pictorial: 12915
+  name:
+    first: Doug
+    last: LaMalfa
+    official_full: Doug LaMalfa
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: CA
+      district: 1
+      party: Republican
+      url: https://lamalfa.house.gov
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: CA
+      district: 1
+      party: Republican
+      url: https://lamalfa.house.gov
+    - type: rep
+      start: '2025-01-03'
+      end: '2026-01-05'
+      state: CA
+      district: 1
+      party: Republican
+      url: https://lamalfa.house.gov
+- id:
+    govtrack: 412568
+    bioguide: M001190
+    thomas: '02156'
+    lis: S419
+    cspan: 1034045
+    votesmart: 135898
+    wikipedia: Markwayne Mullin
+    fec:
+      - H2OK02083
+      - S2OK00186
+    opensecrets: N00033410
+    ballotpedia: Markwayne Mullin
+    maplight: 1792
+    icpsr: 21355
+    wikidata: Q3448772
+    google_entity_id: kg:/m/0lq78pn
+    pictorial: 13425
+  name:
+    first: Markwayne
+    last: Mullin
+    official_full: Markwayne Mullin
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: OK
+      district: 2
+      party: Republican
+      url: https://mullin.house.gov
+    - type: sen
+      start: '2023-01-03'
+      end: '2026-03-23'
+      state: OK
+      class: 2
+      state_rank: junior
+      party: Republican
+      url: https://www.mullin.senate.gov
+- id:
+    govtrack: 412514
+    bioguide: S001193
+    thomas: '02104'
+    cspan: 79729
+    opensecrets: N00033508
+    votesmart: 129529
+    wikipedia: Eric Swalwell
+    fec:
+      - H2CA15094
+    ballotpedia: Eric Swalwell
+    maplight: 1738
+    icpsr: 21306
+    wikidata: Q3466996
+    google_entity_id: kg:/m/0ncq55g
+    pictorial: 12928
+  name:
+    first: Eric
+    last: Swalwell
+    official_full: Eric Swalwell
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: CA
+      district: 15
+      party: Democrat
+      url: https://swalwell.house.gov
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: CA
+      district: 14
+      party: Democrat
+      url: https://swalwell.house.gov
+    - type: rep
+      start: '2025-01-03'
+      end: '2026-04-14'
+      state: CA
+      district: 14
+      party: Democrat
+      url: https://swalwell.house.gov
+- id:
+    bioguide: G000594
+    fec:
+      - H0TX35015
+    opensecrets: N00044592
+    govtrack: 456849
+    wikidata: Q104648170
+    google_entity_id: kg:/g/11fs52clcr
+    wikipedia: Tony Gonzales
+    pictorial: 13280
+    votesmart: 188225
+    ballotpedia: Tony Gonzales
+  name:
+    first: Ernest
+    middle: Anthony
+    nickname: Tony
+    last: Gonzales
+    official_full: Tony Gonzales
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: TX
+      district: 23
+      party: Republican
+      url: https://gonzales.house.gov
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: TX
+      district: 23
+      party: Republican
+      url: https://gonzales.house.gov
+    - type: rep
+      start: '2025-01-03'
+      end: '2026-04-14'
+      state: TX
+      district: 23
+      party: Republican
+      url: https://gonzales.house.gov
+- id:
+    bioguide: C001127
+    fec:
+      - H8FL20032
+    govtrack: 456865
+    opensecrets: N00043504
+    wikipedia: Sheila Cherfilus-McCormick
+    wikidata: Q109560948
+    pictorial: 13001
+    google_entity_id: kg:/g/11j8p2mk08
+    votesmart: 182285
+    ballotpedia: Sheila Cherfilus-McCormick
+  name:
+    first: Sheila
+    last: Cherfilus-McCormick
+    official_full: Sheila Cherfilus-McCormick
+  terms:
+    - type: rep
+      start: '2022-01-18'
+      end: '2023-01-03'
+      state: FL
+      district: 20
+      party: Democrat
+      url: https://cherfilus-mccormick.house.gov
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: FL
+      district: 20
+      party: Democrat
+      url: https://cherfilus-mccormick.house.gov
+    - type: rep
+      start: '2025-01-03'
+      end: '2026-04-21'
+      state: FL
+      district: 20
+      party: Democrat
+      url: https://cherfilus-mccormick.house.gov
+- id:
+    bioguide: S001157
+    thomas: '01722'
+    govtrack: 400363
+    opensecrets: N00024871
+    votesmart: 7826
+    fec:
+      - H2GA13012
+    cspan: 1003567
+    wikipedia: David Scott (Georgia politician)
+    ballotpedia: David Scott (Georgia)
+    maplight: 454
+    icpsr: 20321
+    house_history: 22574
+    wikidata: Q132071
+    google_entity_id: kg:/m/0255r4
+    pictorial: 13022
+  name:
+    first: David
+    last: Scott
+    official_full: David Scott
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: GA
+      district: 13
+      party: Democrat
+      url: https://davidscott.house.gov
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: GA
+      district: 13
+      party: Democrat
+      url: https://davidscott.house.gov
+    - type: rep
+      start: '2025-01-03'
+      end: '2026-04-21'
+      state: GA
+      district: 13
+      party: Democrat
+      url: https://davidscott.house.gov
+- id:
+    bioguide: G000359
+    thomas: '00452'
+    lis: S293
+    govtrack: 300047
+    opensecrets: N00009975
+    votesmart: 21992
+    fec:
+      - S0SC00149
+      - H4SC03087
+    cspan: 36782
+    wikipedia: Lindsey Graham
+    house_history: 14015
+    ballotpedia: Lindsey Graham
+    maplight: 569
+    icpsr: 29566
+    wikidata: Q22212
+    google_entity_id: kg:/m/01_pdg
+    pictorial: 13440
+  name:
+    first: Lindsey
+    middle: O.
+    last: Graham
+    official_full: Lindsey Graham
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2026-07-11'
+      state: SC
+      class: 2
+      state_rank: senior
+      party: Republican
+      url: https://www.lgraham.senate.gov/public
+- id:
+    bioguide: A000383
+    lis: S440
+    govtrack: 457040
+    wikipedia: Alan S. Armstrong
+    wikidata: Q138781196
+    ballotpedia: Alan Armstrong
+    votesmart: 237497
+  name:
+    first: Alan
+    last: Armstrong
+    official_full: Alan Armstrong
+  terms:
+    - type: sen
+      start: '2026-03-24'
+      end: '2026-11-30'
+      how: appointment
+      end-type: special-election
+      state: OK
+      class: 2
+      party: Republican
+      state_rank: junior
+      url: https://www.armstrong.senate.gov

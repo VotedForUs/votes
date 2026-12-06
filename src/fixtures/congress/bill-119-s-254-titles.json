@@ -1,0 +1,106 @@
+{
+  "pagination": {
+    "count": 10
+  },
+  "request": {
+    "billNumber": "254",
+    "billType": "s",
+    "billUrl": "https://api.congress.gov/v3/bill/119/s/254?format=json",
+    "congress": "119",
+    "contentType": "application/json",
+    "format": "json"
+  },
+  "titles": [
+    {
+      "billTextVersionCode": "ENR",
+      "billTextVersionName": "Enrolled Bill",
+      "chamberCode": "J",
+      "chamberName": "Joint",
+      "title": "ARTIST Act",
+      "titleType": "Short Titles from ENR (Enrolled) bill text",
+      "titleTypeCode": 147,
+      "updateDate": "2026-06-05T05:38:26Z"
+    },
+    {
+      "billTextVersionCode": "ENR",
+      "billTextVersionName": "Enrolled Bill",
+      "chamberCode": "J",
+      "chamberName": "Joint",
+      "title": "Alaska\u2019s Right to Ivory Sales and Tradition Act",
+      "titleType": "Short Titles from ENR (Enrolled) bill text",
+      "titleTypeCode": 147,
+      "updateDate": "2026-06-05T05:38:26Z"
+    },
+    {
+      "billTextVersionCode": "ES",
+      "billTextVersionName": "Engrossed in Senate",
+      "chamberCode": "S",
+      "chamberName": "Senate",
+      "title": "Alaska\u2019s Right to Ivory Sales and Tradition Act",
+      "titleType": "Short Title(s) as Passed Senate",
+      "titleTypeCode": 105,
+      "updateDate": "2025-10-10T06:08:13Z"
+    },
+    {
+      "billTextVersionCode": "ES",
+      "billTextVersionName": "Engrossed in Senate",
+      "chamberCode": "S",
+      "chamberName": "Senate",
+      "title": "ARTIST Act",
+      "titleType": "Short Title(s) as Passed Senate",
+      "titleTypeCode": 105,
+      "updateDate": "2025-10-10T06:08:13Z"
+    },
+    {
+      "title": "ARTIST Act",
+      "titleType": "Display Title",
+      "titleTypeCode": 45,
+      "updateDate": "2025-10-09T11:03:13Z"
+    },
+    {
+      "billTextVersionCode": "RS",
+      "billTextVersionName": "Reported to Senate",
+      "chamberCode": "S",
+      "chamberName": "Senate",
+      "title": "ARTIST Act",
+      "titleType": "Short Title(s) as Reported to Senate",
+      "titleTypeCode": 103,
+      "updateDate": "2025-10-08T13:08:14Z"
+    },
+    {
+      "billTextVersionCode": "RS",
+      "billTextVersionName": "Reported to Senate",
+      "chamberCode": "S",
+      "chamberName": "Senate",
+      "title": "Alaska\u2019s Right to Ivory Sales and Tradition Act",
+      "titleType": "Short Title(s) as Reported to Senate",
+      "titleTypeCode": 103,
+      "updateDate": "2025-10-08T13:08:14Z"
+    },
+    {
+      "billTextVersionCode": "IS",
+      "billTextVersionName": "Introduced in Senate",
+      "title": "ARTIST Act",
+      "titleType": "Short Title(s) as Introduced",
+      "titleTypeCode": 101,
+      "updateDate": "2025-02-26T05:23:18Z"
+    },
+    {
+      "billTextVersionCode": "IS",
+      "billTextVersionName": "Introduced in Senate",
+      "title": "Alaska\u2019s Right To Ivory Sales and Tradition Act",
+      "titleType": "Short Title(s) as Introduced",
+      "titleTypeCode": 101,
+      "updateDate": "2025-02-26T05:23:18Z"
+    },
+    {
+      "billTextVersionCode": "IS",
+      "billTextVersionName": "Introduced in Senate",
+      "title": "A bill to amend the Marine Mammal Protection Act of 1972 to protect the cultural practices and livelihoods of producers of Alaska Native handicrafts and marine mammal ivory products, and for other purposes.",
+      "titleType": "Official Title as Introduced",
+      "titleTypeCode": 6,
+      "updateDate": "2025-02-26T05:18:35Z"
+    }
+  ],
+  "_fixture": "Copy of a Congress.gov v3 response (2026-12-06)."
+}

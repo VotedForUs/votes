@@ -1,0 +1,58 @@
+{
+  "pagination": {
+    "count": 4
+  },
+  "relatedBills": [
+    {
+      "congress": 119,
+      "latestAction": {
+        "actionDate": "2026-06-02",
+        "text": "Placed on the Union Calendar, Calendar No. 588."
+      },
+      "number": 5694,
+      "relationshipDetails": [
+        {
+          "identifiedBy": "House",
+          "type": "Related bill"
+        },
+        {
+          "identifiedBy": "CRS",
+          "type": "Identical bill"
+        },
+        {
+          "identifiedBy": "CRS",
+          "type": "Public law contains the text"
+        }
+      ],
+      "title": "ARTIST Act",
+      "type": "HR",
+      "url": "https://api.congress.gov/v3/bill/119/hr/5694?format=json"
+    },
+    {
+      "congress": 118,
+      "latestAction": {
+        "actionDate": "2024-09-25",
+        "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+      },
+      "number": 5253,
+      "relationshipDetails": [
+        {
+          "identifiedBy": "CRS",
+          "type": "Cross-Congress related bill"
+        }
+      ],
+      "title": "ARTIST Act",
+      "type": "S",
+      "url": "https://api.congress.gov/v3/bill/118/s/5253?format=json"
+    }
+  ],
+  "request": {
+    "billNumber": "254",
+    "billType": "s",
+    "billUrl": "https://api.congress.gov/v3/bill/119/s/254?format=json",
+    "congress": "119",
+    "contentType": "application/json",
+    "format": "json"
+  },
+  "_fixture": "Copy of a Congress.gov v3 response (2026-12-06)."
+}

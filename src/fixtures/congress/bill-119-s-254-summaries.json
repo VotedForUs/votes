@@ -1,0 +1,30 @@
+{
+  "pagination": {
+    "count": 2
+  },
+  "request": {
+    "billNumber": "254",
+    "billType": "s",
+    "billUrl": "https://api.congress.gov/v3/bill/119/s/254?format=json",
+    "congress": "119",
+    "contentType": "application/json",
+    "format": "json"
+  },
+  "summaries": [
+    {
+      "actionDate": "2025-01-24",
+      "actionDesc": "Introduced in Senate",
+      "text": "<p><strong>Alaska\u2019s Right To Ivory Sales and Tradition Act or the ARTIST Act</strong></p><p>This bill prohibits states from imposing bans on marine mammal products produced by Alaska Natives.</p><p>Specifically, states may not prohibit the importation, sale, transfer, trade, barter, or possession of marine mammal ivory, marine mammal bone, or baleen legally produced by an Alaska Native as an authentic Alaska Native article of handicrafts and clothing.</p>",
+      "updateDate": "2025-06-04T18:38:56Z",
+      "versionCode": "00"
+    },
+    {
+      "actionDate": "2026-06-12",
+      "actionDesc": "Public Law",
+      "text": "<p><strong>Alaska\u2019s Right to Ivory Sales and Tradition Act or the ARTIST Act</strong></p><p>This act prohibits states from imposing bans on marine mammal products produced by Alaska Natives.</p><p>Specifically, states may not prohibit the interstate commerce, importation, sale, transfer, trade, barter, or possession of marine mammal ivory, marine mammal bone, or baleen legally produced by an Alaska Native as an authentic Alaska Native article of handicrafts and clothing.</p>",
+      "updateDate": "2026-06-22T16:54:58Z",
+      "versionCode": "49"
+    }
+  ],
+  "_fixture": "Copy of a Congress.gov v3 response (2026-12-06)."
+}
