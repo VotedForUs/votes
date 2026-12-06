@@ -1,0 +1,5118 @@
+# Trimmed copy of unitedstates/congress-legislators legislators-current.yaml (2026-12-05): 119th-Congress senators plus a few House members; terms before 2023 dropped.
+- id:
+    bioguide: C000127
+    thomas: '00172'
+    lis: S275
+    govtrack: 300018
+    opensecrets: N00007836
+    votesmart: 27122
+    fec:
+      - S8WA00194
+      - H2WA01054
+    cspan: 26137
+    wikipedia: Maria Cantwell
+    house_history: 10608
+    ballotpedia: Maria Cantwell
+    maplight: 544
+    icpsr: 39310
+    wikidata: Q22250
+    google_entity_id: kg:/m/01x68t
+    pictorial: 13398
+  name:
+    first: Maria
+    last: Cantwell
+    official_full: Maria Cantwell
+  bio:
+    birthday: '1958-10-13'
+    gender: F
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: WA
+      class: 1
+      party: Democrat
+      state_rank: junior
+      url: https://www.cantwell.senate.gov
+      rss_url: http://www.cantwell.senate.gov/public/index.cfm/rss/feed
+      contact_form: https://www.cantwell.senate.gov/public/index.cfm/email-maria
+      address: 511 Hart Senate Office Building Washington DC 20510
+      office: 511 Hart Senate Office Building
+      phone: 202-224-3441
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: WA
+      class: 1
+      state_rank: junior
+      party: Democrat
+      url: https://www.cantwell.senate.gov
+      rss_url: http://www.cantwell.senate.gov/public/index.cfm/rss/feed
+      contact_form: https://www.cantwell.senate.gov/public/index.cfm/email-maria
+      address: 511 Hart Senate Office Building Washington DC 20510
+      office: 511 Hart Senate Office Building
+      phone: 202-224-3441
+- id:
+    bioguide: K000367
+    thomas: '01826'
+    lis: S311
+    govtrack: 412242
+    opensecrets: N00027500
+    votesmart: 65092
+    fec:
+      - S6MN00267
+    cspan: 83701
+    wikipedia: Amy Klobuchar
+    house_history: 16558
+    ballotpedia: Amy Klobuchar
+    maplight: 724
+    icpsr: 40700
+    wikidata: Q22237
+    google_entity_id: kg:/m/05fbpt
+    pictorial: 13431
+  name:
+    first: Amy
+    middle: Jean
+    last: Klobuchar
+    official_full: Amy Klobuchar
+  bio:
+    birthday: '1960-05-25'
+    gender: F
+  leadership_roles:
+    - title: Senate Democratic Steering Committee Chair
+      chamber: senate
+      start: '2019-01-03'
+      end: '2021-01-03'
+    - title: Senate Democratic Steering Committee Chair
+      chamber: senate
+      start: '2021-01-03'
+      end: '2023-01-03'
+    - title: Senate Democratic Steering Committee Chair
+      chamber: senate
+      start: '2023-01-03'
+      end: '2025-01-03'
+    - title: Senate Democratic Steering Committee Chair
+      chamber: senate
+      start: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: MN
+      class: 1
+      party: Democrat
+      state_rank: senior
+      url: https://www.klobuchar.senate.gov
+      contact_form: https://www.klobuchar.senate.gov/public/index.cfm/contact
+      address: 425 Dirksen Senate Office Building Washington DC 20510
+      office: 425 Dirksen Senate Office Building
+      phone: 202-224-3244
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: MN
+      class: 1
+      state_rank: senior
+      party: Democrat
+      url: https://www.klobuchar.senate.gov
+      contact_form: https://www.klobuchar.senate.gov/public/index.cfm/contact
+      address: 425 Dirksen Senate Office Building Washington DC 20510
+      office: 425 Dirksen Senate Office Building
+      phone: 202-224-3244
+- id:
+    bioguide: S000033
+    thomas: '01010'
+    lis: S313
+    govtrack: 400357
+    opensecrets: N00000528
+    votesmart: 27110
+    fec:
+      - H8VT01016
+      - S4VT00033
+    cspan: 994
+    wikipedia: Bernie Sanders
+    ballotpedia: Bernie Sanders
+    maplight: 450
+    icpsr: 29147
+    house_history: 21173
+    wikidata: Q359442
+    google_entity_id: kg:/m/01_gbv
+    pictorial: 13382
+  name:
+    first: Bernard
+    last: Sanders
+    nickname: Bernie
+    official_full: Bernard Sanders
+  bio:
+    birthday: '1941-09-08'
+    gender: M
+  leadership_roles:
+    - title: Senate Democratic Outreach Chair
+      chamber: senate
+      start: '2023-01-03'
+      end: '2025-01-03'
+    - title: Senate Democratic Outreach Chair
+      chamber: senate
+      start: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: VT
+      class: 1
+      party: Independent
+      caucus: Democrat
+      state_rank: senior
+      url: https://www.sanders.senate.gov
+      rss_url: http://www.sanders.senate.gov/rss/
+      contact_form: https://www.sanders.senate.gov/contact/
+      address: 332 Dirksen Senate Office Building Washington DC 20510
+      office: 332 Dirksen Senate Office Building
+      phone: 202-224-5141
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: VT
+      class: 1
+      state_rank: senior
+      party: Independent
+      caucus: Democrat
+      url: https://www.sanders.senate.gov
+      rss_url: http://www.sanders.senate.gov/rss/
+      contact_form: https://www.sanders.senate.gov/contact/
+      address: 332 Dirksen Senate Office Building Washington DC 20510
+      office: 332 Dirksen Senate Office Building
+      phone: 202-224-5141
+- id:
+    bioguide: W000802
+    thomas: '01823'
+    lis: S316
+    govtrack: 412247
+    opensecrets: N00027533
+    votesmart: 2572
+    fec:
+      - S6RI00221
+    cspan: 92235
+    wikipedia: Sheldon Whitehouse
+    ballotpedia: Sheldon Whitehouse
+    maplight: 728
+    icpsr: 40704
+    wikidata: Q652066
+    google_entity_id: kg:/m/07qw94
+    pictorial: 13372
+  name:
+    first: Sheldon
+    last: Whitehouse
+    official_full: Sheldon Whitehouse
+  bio:
+    gender: M
+    birthday: '1955-10-20'
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: RI
+      class: 1
+      party: Democrat
+      state_rank: junior
+      url: https://www.whitehouse.senate.gov
+      rss_url: http://www.whitehouse.senate.gov/rss/feeds/?type=all&amp;cachebuster=1
+      contact_form: https://www.whitehouse.senate.gov/contact/email-sheldon
+      address: 530 Hart Senate Office Building Washington DC 20510
+      office: 530 Hart Senate Office Building
+      phone: 202-224-2921
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: RI
+      class: 1
+      state_rank: junior
+      party: Democrat
+      url: https://www.whitehouse.senate.gov
+      rss_url: http://www.whitehouse.senate.gov/rss/feeds/?type=all&amp;cachebuster=1
+      contact_form: https://www.whitehouse.senate.gov/contact/email-sheldon
+      address: 530 Hart Senate Office Building Washington DC 20510
+      office: 530 Hart Senate Office Building
+      phone: 202-224-2921
+- id:
+    bioguide: B001261
+    thomas: '01881'
+    lis: S317
+    govtrack: 412251
+    opensecrets: N00006236
+    votesmart: 52662
+    fec:
+      - S6WY00068
+    cspan: 1024777
+    wikipedia: John Barrasso
+    ballotpedia: John Barrasso
+    maplight: 732
+    icpsr: 40707
+    wikidata: Q720521
+    google_entity_id: kg:/m/02rsm32
+    pictorial: 13410
+  name:
+    first: John
+    middle: A.
+    last: Barrasso
+    official_full: John Barrasso
+  bio:
+    birthday: '1952-07-21'
+    gender: M
+  leadership_roles:
+    - title: Senate Republican Conference Chair
+      chamber: senate
+      start: '2019-01-03'
+      end: '2021-01-03'
+    - title: Senate Republican Conference Chair
+      chamber: senate
+      start: '2021-01-03'
+      end: '2023-01-03'
+    - title: Senate Republican Conference Chair
+      chamber: senate
+      start: '2023-01-03'
+      end: '2025-01-03'
+    - title: Senate Majority Whip
+      chamber: senate
+      start: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: WY
+      class: 1
+      party: Republican
+      state_rank: senior
+      url: https://www.barrasso.senate.gov
+      rss_url: http://www.barrasso.senate.gov/public/index.cfm?FuseAction=Rss.Feed
+      contact_form: https://www.barrasso.senate.gov/public/index.cfm/contact-form
+      address: 307 Dirksen Senate Office Building Washington DC 20510
+      office: 307 Dirksen Senate Office Building
+      phone: 202-224-6441
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: WY
+      class: 1
+      state_rank: senior
+      party: Republican
+      url: https://www.barrasso.senate.gov
+      rss_url: http://www.barrasso.senate.gov/public/index.cfm?FuseAction=Rss.Feed
+      contact_form: https://www.barrasso.senate.gov/public/index.cfm/contact-form
+      address: 307 Dirksen Senate Office Building Washington DC 20510
+      office: 307 Dirksen Senate Office Building
+      phone: 202-224-6441
+- id:
+    bioguide: W000437
+    thomas: '01226'
+    lis: S318
+    govtrack: 400432
+    opensecrets: N00003280
+    votesmart: 21926
+    fec:
+      - H4MS01078
+      - S8MS00196
+    cspan: 18203
+    wikipedia: Roger Wicker
+    ballotpedia: Roger Wicker
+    maplight: 517
+    icpsr: 29534
+    house_history: 23734
+    wikidata: Q390491
+    google_entity_id: kg:/m/025xxb
+    pictorial: 13373
+  name:
+    first: Roger
+    middle: F.
+    last: Wicker
+    official_full: Roger F. Wicker
+  bio:
+    birthday: '1951-07-05'
+    gender: M
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: MS
+      class: 1
+      party: Republican
+      state_rank: senior
+      url: https://www.wicker.senate.gov
+      contact_form: https://www.wicker.senate.gov/public/index.cfm/contact
+      address: 425 Russell Senate Office Building Washington DC 20510
+      office: 425 Russell Senate Office Building
+      phone: 202-224-6253
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: MS
+      class: 1
+      state_rank: senior
+      party: Republican
+      url: https://www.wicker.senate.gov
+      contact_form: https://www.wicker.senate.gov/public/index.cfm/contact
+      address: 425 Russell Senate Office Building Washington DC 20510
+      office: 425 Russell Senate Office Building
+      phone: 202-224-6253
+- id:
+    bioguide: C001035
+    thomas: '01541'
+    lis: S252
+    govtrack: 300025
+    opensecrets: N00000491
+    votesmart: 379
+    fec:
+      - S6ME00159
+    cspan: 45738
+    wikipedia: Susan Collins
+    house_history: 11742
+    ballotpedia: Susan Collins
+    maplight: 551
+    icpsr: 49703
+    wikidata: Q22279
+    google_entity_id: kg:/m/020y8m
+    pictorial: 13395
+  name:
+    first: Susan
+    middle: M.
+    last: Collins
+    official_full: Susan M. Collins
+  bio:
+    birthday: '1952-12-07'
+    gender: F
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: ME
+      class: 2
+      state_rank: senior
+      party: Republican
+      url: https://www.collins.senate.gov
+      rss_url: http://www.collins.senate.gov/public/?a=rss.feed
+      contact_form: https://www.collins.senate.gov/contact
+      address: 413 Dirksen Senate Office Building Washington DC 20510
+      office: 413 Dirksen Senate Office Building
+      phone: 202-224-2523
+- id:
+    bioguide: C001056
+    thomas: '01692'
+    lis: S287
+    govtrack: 300027
+    opensecrets: N00024852
+    votesmart: 15375
+    fec:
+      - S2TX00106
+    cspan: 93131
+    wikipedia: John Cornyn
+    ballotpedia: John Cornyn
+    maplight: 553
+    icpsr: 40305
+    wikidata: Q719568
+    google_entity_id: kg:/m/01xcqs
+    pictorial: 13403
+  name:
+    first: John
+    last: Cornyn
+    official_full: John Cornyn
+  bio:
+    birthday: '1952-02-02'
+    gender: M
+  leadership_roles:
+    - title: Senate Minority Whip
+      chamber: senate
+      start: '2013-01-03'
+      end: '2015-01-03'
+    - title: Senate Majority Whip
+      chamber: senate
+      start: '2015-01-03'
+      end: '2017-01-03'
+    - title: Senate Majority Whip
+      chamber: senate
+      start: '2017-01-03'
+      end: '2019-01-03'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: TX
+      class: 2
+      state_rank: senior
+      party: Republican
+      url: https://www.cornyn.senate.gov
+      rss_url: http://www.cornyn.senate.gov/public/?a=rss.feed
+      contact_form: https://www.cornyn.senate.gov/contact
+      address: 517 Hart Senate Office Building Washington DC 20510
+      office: 517 Hart Senate Office Building
+      phone: 202-224-2934
+- id:
+    bioguide: D000563
+    thomas: '00326'
+    lis: S253
+    govtrack: 300038
+    opensecrets: N00004981
+    votesmart: 26847
+    icpsr: 15021
+    fec:
+      - S6IL00151
+      - H2IL20026
+    cspan: 6741
+    wikipedia: Dick Durbin
+    house_history: 12527
+    ballotpedia: Dick Durbin
+    maplight: 563
+    wikidata: Q434804
+    google_entity_id: kg:/m/01xcd1
+  name:
+    first: Richard
+    middle: J.
+    last: Durbin
+    official_full: Richard J. Durbin
+  bio:
+    birthday: '1944-11-21'
+    gender: M
+  leadership_roles:
+    - title: Senate Minority Whip
+      chamber: senate
+      start: '2005-01-04'
+      end: '2007-01-03'
+    - title: Senate Majority Whip
+      chamber: senate
+      start: '2007-01-04'
+      end: '2009-01-06'
+    - title: Senate Majority Whip
+      chamber: senate
+      start: '2009-01-06'
+      end: '2011-01-05'
+    - title: Senate Majority Whip
+      chamber: senate
+      start: '2011-01-05'
+      end: '2013-01-03'
+    - title: Senate Majority Whip
+      chamber: senate
+      start: '2013-01-03'
+      end: '2015-01-03'
+    - title: Senate Minority Whip
+      chamber: senate
+      start: '2015-01-03'
+      end: '2017-01-03'
+    - title: Senate Minority Whip
+      chamber: senate
+      start: '2017-01-03'
+      end: '2019-01-03'
+    - title: Senate Minority Whip
+      chamber: senate
+      start: '2019-01-03'
+      end: '2021-01-03'
+    - title: Senate Minority Whip
+      chamber: senate
+      start: '2021-01-03'
+      end: '2021-01-20'
+    - title: Senate Majority Whip
+      chamber: senate
+      start: '2021-01-20'
+      end: '2023-01-03'
+    - title: Senate Majority Whip
+      chamber: senate
+      start: '2023-01-03'
+      end: '2025-01-03'
+    - title: Senate Minority Whip
+      chamber: senate
+      start: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: IL
+      class: 2
+      state_rank: senior
+      party: Democrat
+      url: https://www.durbin.senate.gov
+      rss_url: http://durbin.senate.gov/public/index.cfm/rss/feed
+      contact_form: https://www.durbin.senate.gov/contact/
+      address: 711 Hart Senate Office Building Washington DC 20510
+      office: 711 Hart Senate Office Building
+      phone: 202-224-2152
+- id:
+    bioguide: M000355
+    thomas: '01395'
+    lis: S174
+    govtrack: 300072
+    opensecrets: N00003389
+    votesmart: 53298
+    icpsr: 14921
+    fec:
+      - S2KY00012
+    cspan: 2351
+    wikipedia: Mitch McConnell
+    ballotpedia: Mitch McConnell
+    maplight: 593
+    wikidata: Q355522
+    google_entity_id: kg:/m/01z6ls
+    pictorial: 13357
+  name:
+    first: Mitch
+    last: McConnell
+    official_full: Mitch McConnell
+  bio:
+    birthday: '1942-02-20'
+    gender: M
+  leadership_roles:
+    - title: Senate Minority Leader
+      chamber: senate
+      start: '2007-01-04'
+      end: '2009-01-06'
+    - title: Senate Minority Leader
+      chamber: senate
+      start: '2009-01-06'
+      end: '2011-01-05'
+    - title: Senate Minority Leader
+      chamber: senate
+      start: '2011-01-05'
+      end: '2013-01-03'
+    - title: Senate Minority Leader
+      chamber: senate
+      start: '2013-01-03'
+      end: '2015-01-03'
+    - title: Senate Majority Leader
+      chamber: senate
+      start: '2015-01-03'
+      end: '2017-01-03'
+    - title: Senate Majority Leader
+      chamber: senate
+      start: '2017-01-03'
+      end: '2019-01-03'
+    - title: Senate Majority Leader
+      chamber: senate
+      start: '2019-01-03'
+      end: '2021-01-03'
+    - title: Senate Majority Leader
+      chamber: senate
+      start: '2021-01-03'
+      end: '2021-01-20'
+    - title: Senate Minority Leader
+      chamber: senate
+      start: '2021-01-20'
+      end: '2023-01-03'
+    - title: Senate Minority Leader
+      chamber: senate
+      start: '2023-01-03'
+      end: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: KY
+      class: 2
+      state_rank: senior
+      party: Republican
+      url: https://www.mcconnell.senate.gov
+      rss_url: http://www.mcconnell.senate.gov/public/?a=rss.feed
+      contact_form: https://www.mcconnell.senate.gov/public/index.cfm?p=contact
+      address: 317 Russell Senate Office Building Washington DC 20510
+      office: 317 Russell Senate Office Building
+      phone: 202-224-2541
+- id:
+    bioguide: M001176
+    thomas: '01900'
+    lis: S322
+    govtrack: 412325
+    opensecrets: N00029303
+    votesmart: 23644
+    fec:
+      - S8OR00207
+    cspan: 1029842
+    wikipedia: Jeff Merkley
+    ballotpedia: Jeff Merkley
+    maplight: 807
+    icpsr: 40908
+    wikidata: Q1368405
+    google_entity_id: kg:/m/026k60f
+    pictorial: 13359
+  name:
+    first: Jeff
+    last: Merkley
+    official_full: Jeff Merkley
+  bio:
+    birthday: '1956-10-24'
+    gender: M
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: OR
+      class: 2
+      state_rank: junior
+      party: Democrat
+      url: https://www.merkley.senate.gov
+      rss_url: http://www.merkley.senate.gov/rss/
+      contact_form: https://www.merkley.senate.gov/contact/
+      address: 531 Hart Senate Office Building Washington DC 20510
+      office: 531 Hart Senate Office Building
+      phone: 202-224-3753
+- id:
+    bioguide: R000122
+    thomas: '00949'
+    lis: S259
+    govtrack: 300081
+    opensecrets: N00000362
+    votesmart: 27060
+    fec:
+      - S6RI00163
+      - H0RI02071
+    cspan: 24239
+    wikipedia: Jack Reed (Rhode Island politician)
+    house_history: 20232
+    ballotpedia: Jack Reed
+    maplight: 600
+    icpsr: 29142
+    wikidata: Q528979
+    google_entity_id: kg:/m/0202mc
+    pictorial: 13349
+  name:
+    first: John
+    middle: F.
+    last: Reed
+    nickname: Jack
+    official_full: Jack Reed
+  bio:
+    birthday: '1949-11-12'
+    gender: M
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: RI
+      class: 2
+      state_rank: senior
+      party: Democrat
+      url: https://www.reed.senate.gov
+      rss_url: https://www.reed.senate.gov//rss/feeds/?type=all
+      contact_form: https://www.reed.senate.gov/contact/
+      address: 728 Hart Senate Office Building Washington DC 20510
+      office: 728 Hart Senate Office Building
+      phone: 202-224-4642
+- id:
+    bioguide: R000584
+    thomas: '01896'
+    lis: S323
+    govtrack: 412322
+    opensecrets: N00029441
+    votesmart: 2919
+    fec:
+      - S8ID00092
+    cspan: 1020034
+    wikipedia: Jim Risch
+    ballotpedia: Jim Risch
+    maplight: 804
+    icpsr: 40902
+    wikidata: Q721871
+    google_entity_id: kg:/m/06y9p0
+    pictorial: 13383
+  name:
+    first: James
+    middle: E.
+    last: Risch
+    official_full: James E. Risch
+  bio:
+    birthday: '1943-05-03'
+    gender: M
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: ID
+      class: 2
+      state_rank: junior
+      party: Republican
+      url: https://www.risch.senate.gov
+      contact_form: https://www.risch.senate.gov/contact/
+      address: 483 Russell Senate Office Building Washington DC 20510
+      office: 483 Russell Senate Office Building
+      phone: 202-224-2752
+- id:
+    bioguide: S001181
+    thomas: '01901'
+    lis: S324
+    govtrack: 412323
+    opensecrets: N00024790
+    votesmart: 1663
+    fec:
+      - S0NH00219
+    cspan: 22850
+    wikipedia: Jeanne Shaheen
+    ballotpedia: Jeanne Shaheen
+    maplight: 805
+    icpsr: 40906
+    house_history: 22618
+    wikidata: Q270316
+    google_entity_id: kg:/m/01rrm2
+    pictorial: 13394
+  name:
+    first: Jeanne
+    last: Shaheen
+    official_full: Jeanne Shaheen
+  bio:
+    gender: F
+    birthday: '1947-01-28'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: NH
+      class: 2
+      state_rank: senior
+      party: Democrat
+      url: https://www.shaheen.senate.gov
+      rss_url: http://www.shaheen.senate.gov/rss/
+      contact_form: https://www.shaheen.senate.gov/contact/contact-jeanne
+      address: 506 Hart Senate Office Building Washington DC 20510
+      office: 506 Hart Senate Office Building
+      phone: 202-224-2841
+- id:
+    bioguide: W000805
+    thomas: '01897'
+    lis: S327
+    govtrack: 412321
+    opensecrets: N00002097
+    votesmart: 535
+    fec:
+      - S6VA00093
+      - P80003023
+    cspan: 7630
+    wikipedia: Mark Warner
+    ballotpedia: Mark Warner
+    maplight: 803
+    icpsr: 40909
+    wikidata: Q453893
+    google_entity_id: kg:/m/024mm1
+    pictorial: 13376
+  name:
+    first: Mark
+    middle: R.
+    last: Warner
+    official_full: Mark R. Warner
+  bio:
+    gender: M
+    birthday: '1954-12-15'
+  leadership_roles:
+    - title: Senate Democratic Conference Vice Chair
+      chamber: senate
+      start: '2023-01-03'
+      end: '2025-01-03'
+    - title: Senate Democratic Conference Vice Chair
+      chamber: senate
+      start: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: VA
+      class: 2
+      state_rank: senior
+      party: Democrat
+      url: https://www.warner.senate.gov
+      rss_url: http://www.warner.senate.gov/public/?a=rss.feed
+      contact_form: https://www.warner.senate.gov/public/index.cfm?p=Contact
+      address: 703 Hart Senate Office Building Washington DC 20510
+      office: 703 Hart Senate Office Building
+      phone: 202-224-2023
+- id:
+    bioguide: G000555
+    thomas: '01866'
+    lis: S331
+    govtrack: 412223
+    opensecrets: N00027658
+    votesmart: 65147
+    fec:
+      - H6NY20167
+      - S0NY00410
+    cspan: 1022862
+    wikipedia: Kirsten Gillibrand
+    house_history: 14269
+    ballotpedia: Kirsten Gillibrand
+    maplight: 708
+    icpsr: 20735
+    wikidata: Q22222
+    google_entity_id: kg:/m/0gnfc4
+    pictorial: 13442
+  name:
+    first: Kirsten
+    middle: E.
+    last: Gillibrand
+    official_full: Kirsten E. Gillibrand
+  bio:
+    gender: F
+    birthday: '1966-12-09'
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: NY
+      class: 1
+      party: Democrat
+      state_rank: junior
+      url: https://www.gillibrand.senate.gov
+      rss_url: http://www.gillibrand.senate.gov/rss/
+      contact_form: https://www.gillibrand.senate.gov/contact/email-me
+      address: 478 Russell Senate Office Building Washington DC 20510
+      office: 478 Russell Senate Office Building
+      phone: 202-224-4451
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: NY
+      class: 1
+      state_rank: junior
+      party: Democrat
+      url: https://www.gillibrand.senate.gov
+      rss_url: http://www.gillibrand.senate.gov/rss/
+      contact_form: https://www.gillibrand.senate.gov/contact/email-me
+      address: 478 Russell Senate Office Building Washington DC 20510
+      office: 478 Russell Senate Office Building
+      phone: 202-224-4451
+- id:
+    bioguide: C001088
+    thomas: '01984'
+    lis: S337
+    govtrack: 412390
+    opensecrets: N00031820
+    votesmart: 122834
+    fec:
+      - S0DE00092
+    cspan: 9269028
+    wikipedia: Chris Coons
+    ballotpedia: Chris Coons
+    maplight: 1371
+    icpsr: 40916
+    wikidata: Q923242
+    google_entity_id: kg:/m/082d3d
+    pictorial: 13405
+  name:
+    first: Christopher
+    middle: Andrew
+    last: Coons
+    official_full: Christopher A. Coons
+  bio:
+    birthday: '1963-09-09'
+    gender: M
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: DE
+      class: 2
+      state_rank: senior
+      party: Democrat
+      url: https://www.coons.senate.gov
+      rss_url: http://www.coons.senate.gov/rss/feeds/?type=all
+      contact_form: https://www.coons.senate.gov/contact
+      address: 218 Russell Senate Office Building Washington DC 20510
+      office: 218 Russell Senate Office Building
+      phone: 202-224-5042
+- id:
+    bioguide: B001230
+    thomas: '01558'
+    lis: S354
+    govtrack: 400013
+    opensecrets: N00004367
+    votesmart: 3470
+    fec:
+      - H8WI00018
+      - S2WI00219
+    cspan: 57884
+    wikipedia: Tammy Baldwin
+    house_history: 10361
+    ballotpedia: Tammy Baldwin
+    maplight: 136
+    icpsr: 29940
+    wikidata: Q40628
+    google_entity_id: kg:/m/024v02
+    pictorial: 13412
+  name:
+    first: Tammy
+    last: Baldwin
+    official_full: Tammy Baldwin
+  bio:
+    birthday: '1962-02-11'
+    gender: F
+  leadership_roles:
+    - title: Senate Democratic Conference Secretary
+      chamber: senate
+      start: '2021-01-03'
+      end: '2023-01-03'
+    - title: Senate Democratic Conference Secretary
+      chamber: senate
+      start: '2023-01-03'
+      end: '2025-01-03'
+    - title: Senate Democratic Conference Secretary
+      chamber: senate
+      start: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: WI
+      class: 1
+      party: Democrat
+      state_rank: junior
+      url: https://www.baldwin.senate.gov
+      rss_url: http://www.baldwin.senate.gov/rss/feeds/?type=all
+      contact_form: https://www.baldwin.senate.gov/feedback
+      address: 141 Hart Senate Office Building Washington DC 20510
+      office: 141 Hart Senate Office Building
+      phone: 202-224-5653
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: WI
+      class: 1
+      state_rank: junior
+      party: Democrat
+      url: https://www.baldwin.senate.gov
+      rss_url: http://www.baldwin.senate.gov/rss/feeds/?type=all
+      contact_form: https://www.baldwin.senate.gov/feedback
+      address: 141 Hart Senate Office Building Washington DC 20510
+      office: 141 Hart Senate Office Building
+      phone: 202-224-5653
+- id:
+    bioguide: B001267
+    thomas: '01965'
+    lis: S330
+    govtrack: 412330
+    opensecrets: N00030608
+    votesmart: 110942
+    fec:
+      - S0CO00211
+    cspan: 1031622
+    wikipedia: Michael Bennet
+    ballotpedia: Michael Bennet
+    maplight: 1092
+    icpsr: 40910
+    wikidata: Q554792
+    google_entity_id: kg:/m/05b60qf
+    pictorial: 13409
+  name:
+    first: Michael
+    middle: F.
+    last: Bennet
+    official_full: Michael F. Bennet
+  bio:
+    gender: M
+    birthday: '1964-11-28'
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: CO
+      class: 3
+      state_rank: senior
+      party: Democrat
+      url: https://www.bennet.senate.gov/public
+      rss_url: http://www.bennet.senate.gov/rss/feeds/?type=news
+      address: 261 Russell Senate Office Building Washington DC 20510
+      office: 261 Russell Senate Office Building
+      phone: 202-224-5852
+      contact_form: https://www.bennet.senate.gov/public/index.cfm/contact
+      fax: 202-228-5097
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: CO
+      class: 3
+      state_rank: senior
+      party: Democrat
+      url: https://www.bennet.senate.gov
+      rss_url: http://www.bennet.senate.gov/rss/feeds/?type=news
+      contact_form: https://www.bennet.senate.gov/public/index.cfm/contact
+      address: 261 Russell Senate Office Building Washington DC 20510
+      office: 261 Russell Senate Office Building
+      phone: 202-224-5852
+- id:
+    bioguide: B001243
+    thomas: '01748'
+    govtrack: 400032
+    opensecrets: N00003105
+    votesmart: 25186
+    fec:
+      - H2TN06030
+      - S8TN00337
+    cspan: 31226
+    wikipedia: Marsha Blackburn
+    house_history: 10385
+    ballotpedia: Marsha Blackburn
+    maplight: 151
+    icpsr: 20351
+    wikidata: Q458971
+    google_entity_id: kg:/m/01fnkt
+    lis: S396
+    pictorial: 13419
+  name:
+    first: Marsha
+    middle: W.
+    last: Blackburn
+    official_full: Marsha Blackburn
+  bio:
+    birthday: '1952-06-06'
+    gender: F
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: TN
+      class: 1
+      party: Republican
+      state_rank: senior
+      url: https://www.blackburn.senate.gov
+      address: 357 Dirksen Senate Office Building Washington DC 20510
+      office: 357 Dirksen Senate Office Building
+      phone: 202-224-3344
+      contact_form: https://www.blackburn.senate.gov/email-me
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: TN
+      class: 1
+      state_rank: senior
+      party: Republican
+      url: https://www.blackburn.senate.gov
+      contact_form: https://www.blackburn.senate.gov/email-me
+      address: 357 Dirksen Senate Office Building Washington DC 20510
+      office: 357 Dirksen Senate Office Building
+      phone: 202-224-3344
+- id:
+    bioguide: B001277
+    thomas: '02076'
+    lis: S341
+    govtrack: 412490
+    opensecrets: N00031685
+    votesmart: 1568
+    fec:
+      - S0CT00177
+    cspan: 21799
+    wikipedia: Richard Blumenthal
+    ballotpedia: Richard Blumenthal
+    maplight: 1495
+    icpsr: 41101
+    wikidata: Q2023708
+    google_entity_id: kg:/m/03tg8m
+    pictorial: 13417
+  name:
+    first: Richard
+    last: Blumenthal
+    official_full: Richard Blumenthal
+  bio:
+    birthday: '1946-02-13'
+    gender: M
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: CT
+      class: 3
+      state_rank: senior
+      party: Democrat
+      url: https://www.blumenthal.senate.gov
+      rss_url: http://www.blumenthal.senate.gov/rss/feeds/?type=all
+      address: 706 Hart Senate Office Building Washington DC 20510
+      office: 706 Hart Senate Office Building
+      phone: 202-224-2823
+      contact_form: https://www.blumenthal.senate.gov/contact/
+      fax: 202-224-9673
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: CT
+      class: 3
+      state_rank: senior
+      party: Democrat
+      url: https://www.blumenthal.senate.gov
+      rss_url: http://www.blumenthal.senate.gov/rss/feeds/?type=all
+      contact_form: https://www.blumenthal.senate.gov/contact/
+      address: 503 Hart Senate Office Building Washington DC 20510
+      office: 503 Hart Senate Office Building
+      phone: 202-224-2823
+- id:
+    bioguide: B001236
+    thomas: '01687'
+    lis: S343
+    govtrack: 400040
+    opensecrets: N00013873
+    votesmart: 27958
+    fec:
+      - H2AR03176
+      - S0AR00150
+    cspan: 92069
+    wikipedia: John Boozman
+    house_history: 10372
+    ballotpedia: John Boozman
+    maplight: 159
+    icpsr: 20101
+    wikidata: Q1344707
+    google_entity_id: kg:/m/024s3v
+    pictorial: 13420
+  name:
+    first: John
+    last: Boozman
+    official_full: John Boozman
+  bio:
+    birthday: '1950-12-10'
+    gender: M
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: AR
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.boozman.senate.gov/public
+      rss_url: http://www.boozman.senate.gov/public/index.cfm/rss/feed
+      address: 141 Hart Senate Office Building Washington DC 20510
+      office: 141 Hart Senate Office Building
+      phone: 202-224-4843
+      contact_form: https://www.boozman.senate.gov/public/index.cfm/contact
+      fax: 202-228-1371
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: AR
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.boozman.senate.gov/public
+      rss_url: http://www.boozman.senate.gov/public/index.cfm/rss/feed
+      contact_form: https://www.boozman.senate.gov/public/index.cfm/contact
+      address: 555 Dirksen Senate Office Building Washington DC 20510
+      office: 555 Dirksen Senate Office Building
+      phone: 202-224-4843
+- id:
+    bioguide: C001047
+    thomas: '01676'
+    govtrack: 400061
+    opensecrets: N00009771
+    votesmart: 11701
+    fec:
+      - H0WV02138
+      - S4WV00159
+    cspan: 83737
+    wikipedia: Shelley Moore Capito
+    house_history: 11762
+    ballotpedia: Shelley Moore Capito
+    maplight: 179
+    icpsr: 20146
+    lis: S372
+    wikidata: Q459618
+    google_entity_id: kg:/m/024pwq
+  name:
+    first: Shelley
+    middle: Moore
+    last: Capito
+    official_full: Shelley Moore Capito
+  bio:
+    birthday: '1953-11-26'
+    gender: F
+  leadership_roles:
+    - title: Senate Republican Conference Vice Chair
+      chamber: senate
+      start: '2023-01-03'
+      end: '2025-01-03'
+    - title: Senate Republican Policy Committee Chair
+      chamber: senate
+      start: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: WV
+      class: 2
+      state_rank: senior
+      party: Republican
+      url: https://www.capito.senate.gov
+      contact_form: https://www.capito.senate.gov/contact/contact-shelley
+      address: 170 Russell Senate Office Building Washington DC 20510
+      office: 170 Russell Senate Office Building
+      phone: 202-224-6472
+  family:
+    - name: Arch Alfred Moore Jr.
+      relation: daughter
+- id:
+    bioguide: C001075
+    thomas: '01925'
+    govtrack: 412269
+    opensecrets: N00030245
+    votesmart: 69494
+    fec:
+      - H8LA00017
+      - S4LA00107
+    cspan: 1030546
+    wikipedia: Bill Cassidy
+    house_history: 11811
+    ballotpedia: Bill Cassidy
+    maplight: 751
+    icpsr: 20919
+    lis: S373
+    wikidata: Q861999
+    google_entity_id: kg:/m/0286t7r
+  name:
+    first: Bill
+    last: Cassidy
+    official_full: Bill Cassidy
+  bio:
+    gender: M
+    birthday: '1957-09-28'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: LA
+      class: 2
+      state_rank: senior
+      party: Republican
+      url: https://www.cassidy.senate.gov
+      contact_form: https://www.cassidy.senate.gov/contact
+      address: 455 Dirksen Senate Office Building Washington DC 20510
+      office: 455 Dirksen Senate Office Building
+      phone: 202-224-5824
+- id:
+    bioguide: C000880
+    thomas: '00250'
+    lis: S266
+    govtrack: 300030
+    opensecrets: N00006267
+    votesmart: 26830
+    fec:
+      - S8ID00027
+      - H2ID02034
+    cspan: 26440
+    wikipedia: Mike Crapo
+    house_history: 11556
+    ballotpedia: Mike Crapo
+    maplight: 556
+    icpsr: 29345
+    wikidata: Q734319
+    google_entity_id: kg:/m/021pgp
+    pictorial: 13406
+  name:
+    first: Michael
+    middle: D.
+    nickname: Mike
+    last: Crapo
+    official_full: Mike Crapo
+  bio:
+    birthday: '1951-05-20'
+    gender: M
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: ID
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.crapo.senate.gov
+      address: 239 Dirksen Senate Office Building Washington DC 20510
+      office: 239 Dirksen Senate Office Building
+      phone: 202-224-6142
+      contact_form: https://www.crapo.senate.gov/contact
+      fax: 202-228-1375
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: ID
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.crapo.senate.gov
+      contact_form: https://www.crapo.senate.gov/contact
+      address: 239 Dirksen Senate Office Building Washington DC 20510
+      office: 239 Dirksen Senate Office Building
+      phone: 202-224-6142
+- id:
+    bioguide: G000386
+    thomas: '00457'
+    lis: S153
+    govtrack: 300048
+    opensecrets: N00001758
+    votesmart: 53293
+    icpsr: 14226
+    fec:
+      - S0IA00028
+    cspan: 1167
+    wikipedia: Chuck Grassley
+    house_history: 14050
+    ballotpedia: Chuck Grassley
+    maplight: 570
+    wikidata: Q529294
+    google_entity_id: kg:/m/020ymy
+    pictorial: 13441
+  name:
+    first: Charles
+    middle: E.
+    last: Grassley
+    nickname: Chuck
+    official_full: Chuck Grassley
+  leadership_roles:
+    - title: President Pro Tempore of the Senate
+      chamber: senate
+      start: '2019-01-03'
+      end: '2021-01-03'
+    - title: President Pro Tempore of the Senate
+      chamber: senate
+      start: '2021-01-03'
+      end: '2021-01-20'
+    - title: President Pro Tempore of the Senate
+      chamber: senate
+      start: '2025-01-03'
+  bio:
+    birthday: '1933-09-17'
+    gender: M
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: IA
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.grassley.senate.gov
+      rss_url: http://grassley.senate.gov/customcf/rss_feed.cfm
+      address: 135 Hart Senate Office Building Washington DC 20510
+      office: 135 Hart Senate Office Building
+      phone: 202-224-3744
+      contact_form: https://www.grassley.senate.gov/contact
+      fax: 202-224-6020
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: IA
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.grassley.senate.gov
+      rss_url: http://grassley.senate.gov/customcf/rss_feed.cfm
+      contact_form: https://www.grassley.senate.gov/contact
+      address: 135 Hart Senate Office Building Washington DC 20510
+      office: 135 Hart Senate Office Building
+      phone: 202-224-3744
+- id:
+    bioguide: H001046
+    thomas: '01937'
+    lis: S359
+    govtrack: 412281
+    opensecrets: N00029835
+    votesmart: 74517
+    fec:
+      - H8NM01224
+      - S2NM00088
+    cspan: 1030686
+    wikipedia: Martin Heinrich
+    house_history: 15588
+    ballotpedia: Martin Heinrich
+    maplight: 763
+    icpsr: 20930
+    wikidata: Q565374
+    google_entity_id: kg:/m/02qkv0r
+    pictorial: 13428
+  name:
+    first: Martin
+    last: Heinrich
+    official_full: Martin Heinrich
+  bio:
+    gender: M
+    birthday: '1971-10-17'
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: NM
+      class: 1
+      party: Democrat
+      state_rank: senior
+      url: https://www.heinrich.senate.gov
+      contact_form: https://www.heinrich.senate.gov/contact
+      address: 709 Hart Senate Office Building Washington DC 20510
+      office: 709 Hart Senate Office Building
+      phone: 202-224-5521
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: NM
+      class: 1
+      state_rank: senior
+      party: Democrat
+      url: https://www.heinrich.senate.gov
+      contact_form: https://www.heinrich.senate.gov/contact
+      address: 709 Hart Senate Office Building Washington DC 20510
+      office: 709 Hart Senate Office Building
+      phone: 202-224-5521
+- id:
+    bioguide: H001042
+    thomas: '01844'
+    lis: S361
+    govtrack: 412200
+    opensecrets: N00028139
+    votesmart: 1677
+    fec:
+      - H6HI02251
+      - S2HI00106
+    cspan: 91216
+    wikipedia: Mazie Hirono
+    house_history: 15580
+    ballotpedia: Mazie K. Hirono
+    maplight: 687
+    icpsr: 20713
+    wikidata: Q16476
+    google_entity_id: kg:/m/0357cd
+    pictorial: 13423
+  name:
+    first: Mazie
+    middle: K.
+    last: Hirono
+    official_full: Mazie K. Hirono
+  bio:
+    gender: F
+    birthday: '1947-11-03'
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: HI
+      class: 1
+      party: Democrat
+      state_rank: junior
+      url: https://www.hirono.senate.gov
+      rss_url: http://www.hirono.senate.gov/rss/feeds/?type=all
+      contact_form: https://www.hirono.senate.gov/contact
+      address: 109 Hart Senate Office Building Washington DC 20510
+      office: 109 Hart Senate Office Building
+      phone: 202-224-6361
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: HI
+      class: 1
+      state_rank: junior
+      party: Democrat
+      url: https://www.hirono.senate.gov
+      rss_url: http://www.hirono.senate.gov/rss/feeds/?type=all
+      contact_form: https://www.hirono.senate.gov/contact
+      address: 109 Hart Senate Office Building Washington DC 20510
+      office: 109 Hart Senate Office Building
+      phone: 202-224-6361
+- id:
+    bioguide: H001061
+    thomas: '02079'
+    lis: S344
+    govtrack: 412494
+    opensecrets: N00031688
+    votesmart: 41788
+    fec:
+      - S0ND00093
+    cspan: 85233
+    wikipedia: John Hoeven
+    ballotpedia: John Hoeven
+    maplight: 1499
+    icpsr: 41107
+    wikidata: Q374762
+    google_entity_id: kg:/m/01qb45
+    pictorial: 13422
+  name:
+    first: John
+    last: Hoeven
+    official_full: John Hoeven
+  bio:
+    birthday: '1957-03-13'
+    gender: M
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: ND
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.hoeven.senate.gov
+      rss_url: http://www.hoeven.senate.gov/public/index.cfm/rss/feed
+      address: 338 Russell Senate Office Building Washington DC 20510
+      office: 338 Russell Senate Office Building
+      phone: 202-224-2551
+      contact_form: https://www.hoeven.senate.gov/public/index.cfm/email-the-senator
+      fax: 202-224-7999
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: ND
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.hoeven.senate.gov
+      rss_url: http://www.hoeven.senate.gov/public/index.cfm/rss/feed
+      contact_form: https://www.hoeven.senate.gov/contact/contact-the-senator
+      address: 338 Russell Senate Office Building Washington DC 20510
+      office: 338 Russell Senate Office Building
+      phone: 202-224-2551
+- id:
+    bioguide: J000293
+    thomas: '02086'
+    lis: S345
+    govtrack: 412496
+    opensecrets: N00032546
+    votesmart: 126217
+    fec:
+      - S0WI00197
+    cspan: 62835
+    wikipedia: Ron Johnson
+    ballotpedia: Ron Johnson (Wisconsin)
+    maplight: 1501
+    icpsr: 41111
+    wikidata: Q970272
+    google_entity_id: kg:/m/0cmdpzc
+    pictorial: 13435
+  name:
+    first: Ron
+    last: Johnson
+    official_full: Ron Johnson
+  bio:
+    birthday: '1955-04-08'
+    gender: M
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: WI
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.ronjohnson.senate.gov
+      rss_url: http://www.ronjohnson.senate.gov/public/index.cfm/rss/feed
+      address: 328 Hart Senate Office Building Washington DC 20510
+      office: 328 Hart Senate Office Building
+      phone: 202-224-5323
+      contact_form: https://www.ronjohnson.senate.gov/public/index.cfm/email-the-senator
+      fax: 920-230-7262
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: WI
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.ronjohnson.senate.gov
+      rss_url: http://www.ronjohnson.senate.gov/public/index.cfm/rss/feed
+      contact_form: https://www.ronjohnson.senate.gov/public/index.cfm/email-the-senator
+      address: 328 Hart Senate Office Building Washington DC 20510
+      office: 328 Hart Senate Office Building
+      phone: 202-224-5323
+- id:
+    bioguide: L000575
+    thomas: '02050'
+    govtrack: 412464
+    opensecrets: N00031129
+    votesmart: 124938
+    fec:
+      - H0OK05114
+      - S4OK00232
+    cspan: 1033847
+    wikipedia: James Lankford
+    house_history: 17326
+    ballotpedia: James Lankford
+    maplight: 1470
+    icpsr: 21166
+    lis: S378
+    wikidata: Q45940
+    google_entity_id: kg:/m/0dgrrx6
+    pictorial: 13356
+  name:
+    first: James
+    last: Lankford
+    official_full: James Lankford
+  bio:
+    birthday: '1968-03-04'
+    gender: M
+  leadership_roles:
+    - title: Senate Republican Conference Vice Chair
+      chamber: senate
+      start: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: OK
+      class: 3
+      state_rank: junior
+      party: Republican
+      url: https://www.lankford.senate.gov
+      address: 316 Hart Senate Office Building Washington DC 20510
+      office: 316 Hart Senate Office Building
+      phone: 202-224-5754
+      contact_form: https://www.lankford.senate.gov/contact/email
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: OK
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.lankford.senate.gov
+      contact_form: https://www.lankford.senate.gov/contact/email
+      address: 731 Hart Senate Office Building Washington DC 20510
+      office: 731 Hart Senate Office Building
+      phone: 202-224-5754
+- id:
+    bioguide: L000577
+    thomas: '02080'
+    lis: S346
+    govtrack: 412495
+    opensecrets: N00031696
+    votesmart: 66395
+    fec:
+      - S0UT00165
+    cspan: 9267977
+    wikipedia: Mike Lee
+    ballotpedia: Mike Lee
+    maplight: 1500
+    icpsr: 41110
+    wikidata: Q627098
+    google_entity_id: kg:/m/09v5q9x
+    pictorial: 13353
+  name:
+    first: Mike
+    last: Lee
+    official_full: Mike Lee
+  bio:
+    birthday: '1971-06-04'
+    gender: M
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: UT
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.lee.senate.gov
+      rss_url: http://www.lee.senate.gov/public/index.cfm/rss/feed
+      address: 363 Russell Senate Office Building Washington DC 20510
+      office: 363 Russell Senate Office Building
+      phone: 202-224-5444
+      contact_form: https://www.lee.senate.gov/public/index.cfm/contact
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: UT
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.lee.senate.gov
+      rss_url: http://www.lee.senate.gov/public/index.cfm/rss/feed
+      contact_form: https://www.lee.senate.gov/public/index.cfm/contact
+      address: 363 Russell Senate Office Building Washington DC 20510
+      office: 363 Russell Senate Office Building
+      phone: 202-224-5444
+- id:
+    bioguide: L000570
+    thomas: '01939'
+    lis: S409
+    govtrack: 412293
+    opensecrets: N00029562
+    votesmart: 102842
+    fec:
+      - H8NM03196
+      - S0NM00058
+    cspan: 1031351
+    wikipedia: Ben Ray Luján
+    house_history: 17317
+    maplight: 775
+    icpsr: 20932
+    wikidata: Q324256
+    google_entity_id: kg:/m/0412qzq
+    ballotpedia: Ben Ray Luján
+  name:
+    first: Ben
+    middle: Ray
+    last: Luján
+    official_full: Ben Ray Luján
+  bio:
+    gender: M
+    birthday: '1972-06-07'
+  leadership_roles:
+    - title: Assistant Speaker of the House
+      chamber: house
+      start: '2019-01-03'
+      end: '2021-01-03'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: NM
+      class: 2
+      state_rank: junior
+      party: Democrat
+      url: https://www.lujan.senate.gov
+      contact_form: https://www.lujan.senate.gov/contact/
+      address: 498 Russell Senate Office Building Washington DC 20510
+      office: 498 Russell Senate Office Building
+      phone: 202-224-6621
+- id:
+    bioguide: M000133
+    thomas: '00735'
+    lis: S369
+    govtrack: 400253
+    opensecrets: N00000270
+    votesmart: 26900
+    icpsr: 14435
+    fec:
+      - H6MA07101
+      - S4MA00028
+    cspan: 260
+    wikipedia: Ed Markey
+    house_history: 17493
+    ballotpedia: Ed Markey
+    maplight: 351
+    wikidata: Q1282411
+    google_entity_id: kg:/m/028vr4
+    pictorial: 13363
+  name:
+    first: Edward
+    middle: J.
+    last: Markey
+    nickname: Ed
+    official_full: Edward J. Markey
+  bio:
+    birthday: '1946-07-11'
+    gender: M
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: MA
+      class: 2
+      state_rank: junior
+      party: Democrat
+      url: https://www.markey.senate.gov
+      contact_form: https://www.markey.senate.gov/contact
+      address: 255 Dirksen Senate Office Building Washington DC 20510
+      office: 255 Dirksen Senate Office Building
+      phone: 202-224-2742
+      fax: 202-228-0769
+- id:
+    bioguide: M000934
+    thomas: '01507'
+    lis: S347
+    govtrack: 400284
+    opensecrets: N00005282
+    votesmart: 542
+    fec:
+      - H6KS01096
+      - S0KS00091
+    cspan: 45469
+    wikipedia: Jerry Moran
+    house_history: 18505
+    ballotpedia: Jerry Moran
+    maplight: 379
+    icpsr: 29722
+    wikidata: Q1365787
+    google_entity_id: kg:/m/024s8t
+    pictorial: 13347
+  name:
+    first: Jerry
+    last: Moran
+    official_full: Jerry Moran
+  bio:
+    birthday: '1954-05-29'
+    gender: M
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: KS
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.moran.senate.gov
+      rss_url: http://www.moran.senate.gov/public/index.cfm/rss/feed/
+      address: 521 Dirksen Senate Office Building Washington DC 20510
+      office: 521 Dirksen Senate Office Building
+      phone: 202-224-6521
+      contact_form: https://www.moran.senate.gov/public/index.cfm/e-mail-jerry
+      fax: 202-228-6966
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: KS
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.moran.senate.gov
+      rss_url: http://www.moran.senate.gov/public/index.cfm/rss/feed/
+      contact_form: https://www.moran.senate.gov/public/index.cfm/e-mail-jerry
+      address: 521 Dirksen Senate Office Building Washington DC 20510
+      office: 521 Dirksen Senate Office Building
+      phone: 202-224-6521
+- id:
+    bioguide: M001153
+    thomas: '01694'
+    lis: S288
+    govtrack: 300075
+    opensecrets: N00026050
+    votesmart: 15841
+    fec:
+      - S4AK00099
+    cspan: 1004138
+    wikipedia: Lisa Murkowski
+    house_history: 18778
+    ballotpedia: Lisa Murkowski
+    maplight: 595
+    icpsr: 40300
+    wikidata: Q22360
+    google_entity_id: kg:/m/0202kt
+    pictorial: 13345
+  name:
+    first: Lisa
+    middle: A.
+    last: Murkowski
+    official_full: Lisa Murkowski
+  bio:
+    birthday: '1957-05-22'
+    gender: F
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: AK
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.murkowski.senate.gov
+      rss_url: http://www.murkowski.senate.gov/public/?a=rss.feed
+      address: 522 Hart Senate Office Building Washington DC 20510
+      office: 522 Hart Senate Office Building
+      phone: 202-224-6665
+      contact_form: https://www.murkowski.senate.gov/public/index.cfm/contact
+      fax: 202-224-5301
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: AK
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.murkowski.senate.gov
+      rss_url: http://www.murkowski.senate.gov/public/?a=rss.feed
+      contact_form: https://www.murkowski.senate.gov/public/index.cfm/contact
+      address: 522 Hart Senate Office Building Washington DC 20510
+      office: 522 Hart Senate Office Building
+      phone: 202-224-6665
+  family:
+    - name: Frank Hughes Murkowski
+      relation: daughter
+- id:
+    bioguide: M001169
+    thomas: '01837'
+    lis: S364
+    govtrack: 412194
+    opensecrets: N00027566
+    votesmart: 17189
+    fec:
+      - H6CT05124
+      - S2CT00132
+    cspan: 1021270
+    wikipedia: Chris Murphy
+    house_history: 18809
+    ballotpedia: Chris Murphy (Connecticut)
+    maplight: 681
+    icpsr: 20707
+    wikidata: Q1077594
+    google_entity_id: kg:/m/0cy_dh
+    pictorial: 13344
+  name:
+    first: Christopher
+    middle: S.
+    last: Murphy
+    official_full: Christopher Murphy
+  bio:
+    birthday: '1973-08-03'
+    gender: M
+  leadership_roles:
+    - title: Senate Democratic Conference Deputy Secretary
+      chamber: senate
+      start: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: CT
+      class: 1
+      party: Democrat
+      state_rank: junior
+      url: https://www.murphy.senate.gov
+      rss_url: http://www.theday.com/article/20121216/nws12/312169935/1069/rss
+      contact_form: https://www.murphy.senate.gov/contact
+      address: 136 Hart Senate Office Building Washington DC 20510
+      office: 136 Hart Senate Office Building
+      phone: 202-224-4041
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: CT
+      class: 1
+      state_rank: junior
+      party: Democrat
+      url: https://www.murphy.senate.gov
+      rss_url: http://www.theday.com/article/20121216/nws12/312169935/1069/rss
+      contact_form: https://www.murphy.senate.gov/contact
+      address: 136 Hart Senate Office Building Washington DC 20510
+      office: 136 Hart Senate Office Building
+      phone: 202-224-4041
+- id:
+    bioguide: M001111
+    thomas: '01409'
+    lis: S229
+    govtrack: 300076
+    opensecrets: N00007876
+    votesmart: 53358
+    fec:
+      - S2WA00189
+    cspan: 25277
+    wikipedia: Patty Murray
+    house_history: 18715
+    ballotpedia: Patty Murray
+    maplight: 596
+    icpsr: 49308
+    wikidata: Q258825
+    google_entity_id: kg:/m/018qx5
+    pictorial: 13346
+  name:
+    first: Patty
+    last: Murray
+    official_full: Patty Murray
+  bio:
+    birthday: '1950-10-11'
+    gender: F
+  leadership_roles:
+    - title: Assistant Senate Minority Leader
+      chamber: senate
+      start: '2019-01-03'
+      end: '2021-01-03'
+    - title: Assistant Senate Minority Leader
+      chamber: senate
+      start: '2021-01-03'
+      end: '2021-01-20'
+    - title: Assistant Senate Majority Leader
+      chamber: senate
+      start: '2021-01-20'
+      end: '2023-01-03'
+    - title: President Pro Tempore of the Senate
+      chamber: senate
+      start: '2021-01-03'
+      end: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: WA
+      class: 3
+      state_rank: senior
+      party: Democrat
+      url: https://www.murray.senate.gov
+      rss_url: http://www.murray.senate.gov/public/?a=rss.feed
+      address: 154 Russell Senate Office Building Washington DC 20510
+      office: 154 Russell Senate Office Building
+      phone: 202-224-2621
+      contact_form: https://www.murray.senate.gov/write-to-patty/
+      fax: 202-224-0238
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: WA
+      class: 3
+      state_rank: senior
+      party: Democrat
+      url: https://www.murray.senate.gov
+      rss_url: http://www.murray.senate.gov/public/?a=rss.feed
+      contact_form: https://www.murray.senate.gov/write-to-patty/
+      address: 154 Russell Senate Office Building Washington DC 20510
+      office: 154 Russell Senate Office Building
+      phone: 202-224-2621
+- id:
+    bioguide: N000147
+    thomas: '00868'
+    govtrack: 400295
+    opensecrets: N00001692
+    votesmart: 775
+    fec:
+      - H0DC00058
+    cspan: 882
+    wikipedia: Eleanor Holmes Norton
+    house_history: 19016
+    maplight: 390
+    wikidata: Q461649
+    google_entity_id: kg:/m/01s_vp
+    pictorial: 12980
+    ballotpedia: Eleanor Holmes Norton
+  name:
+    first: Eleanor
+    middle: Holmes
+    last: Norton
+    official_full: Eleanor Holmes Norton
+  bio:
+    birthday: '1937-06-13'
+    gender: F
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: DC
+      district: 0
+      party: Democrat
+      url: https://norton.house.gov
+      rss_url: http://norton.house.gov/index.php?format=feed&amp;type=rss
+      address: 2136 Rayburn House Office Building Washington DC 20515-5101
+      office: 2136 Rayburn House Office Building
+      phone: 202-225-8050
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: DC
+      district: 0
+      party: Democrat
+      url: https://norton.house.gov
+      rss_url: http://norton.house.gov/index.php?format=feed&amp;type=rss
+      address: 2136 Rayburn House Office Building Washington DC 20515-5101
+      office: 2136 Rayburn House Office Building
+      phone: 202-225-8050
+    - type: rep
+      start: '2025-01-03'
+      end: '2027-01-03'
+      state: DC
+      district: 0
+      party: Democrat
+      url: https://norton.house.gov
+      rss_url: http://norton.house.gov/index.php?format=feed&amp;type=rss
+      address: 2136 Rayburn House Office Building Washington DC 20515-5101
+      office: 2136 Rayburn House Office Building
+      phone: 202-225-8050
+- id:
+    bioguide: P000603
+    thomas: '02082'
+    lis: S348
+    govtrack: 412492
+    opensecrets: N00030836
+    votesmart: 117285
+    fec:
+      - S0KY00156
+    cspan: 9265241
+    wikipedia: Rand Paul
+    ballotpedia: Rand Paul
+    maplight: 1497
+    icpsr: 41104
+    wikidata: Q463557
+    google_entity_id: kg:/m/05pdb7q
+    pictorial: 13350
+  name:
+    first: Rand
+    last: Paul
+    official_full: Rand Paul
+  bio:
+    birthday: '1963-01-07'
+    gender: M
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: KY
+      class: 3
+      state_rank: junior
+      party: Republican
+      url: https://www.paul.senate.gov
+      rss_url: http://paul.senate.gov/rss/?p=news
+      address: 167 Russell Senate Office Building Washington DC 20510
+      office: 167 Russell Senate Office Building
+      phone: 202-224-4343
+      contact_form: https://www.paul.senate.gov/connect/email-rand
+      fax: 202-228-1373
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: KY
+      class: 3
+      state_rank: junior
+      party: Republican
+      url: https://www.paul.senate.gov
+      rss_url: http://paul.senate.gov/rss/?p=news
+      contact_form: https://www.paul.senate.gov/connect/email-rand
+      address: 295 Russell Senate Office Building Washington DC 20510
+      office: 295 Russell Senate Office Building
+      phone: 202-224-4343
+  family:
+    - name: Ronald Ernest Paul
+      relation: son
+- id:
+    bioguide: P000595
+    thomas: '01929'
+    govtrack: 412305
+    opensecrets: N00029277
+    votesmart: 8749
+    fec:
+      - H8MI09068
+      - S4MI00355
+    cspan: 50199
+    wikipedia: Gary Peters
+    house_history: 20028
+    ballotpedia: Gary Peters
+    maplight: 787
+    icpsr: 20923
+    lis: S380
+    wikidata: Q1494930
+    google_entity_id: kg:/m/02x0lnt
+    pictorial: 13351
+  name:
+    first: Gary
+    middle: C.
+    last: Peters
+    official_full: Gary C. Peters
+  bio:
+    gender: M
+    birthday: '1958-12-01'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: MI
+      class: 2
+      state_rank: senior
+      party: Democrat
+      url: https://www.peters.senate.gov
+      contact_form: https://www.peters.senate.gov/contact/email-gary
+      address: 724 Hart Senate Office Building Washington DC 20510
+      office: 724 Hart Senate Office Building
+      phone: 202-224-6221
+- id:
+    bioguide: S001150
+    lis: S427
+    thomas: '01635'
+    govtrack: 400361
+    opensecrets: N00009585
+    votesmart: 9489
+    fec:
+      - H0CA27085
+      - S4CA00555
+    cspan: 90167
+    wikipedia: Adam Schiff
+    ballotpedia: Adam Schiff
+    maplight: 453
+    icpsr: 20104
+    house_history: 22560
+    wikidata: Q350843
+    google_entity_id: kg:/m/024tls
+    pictorial: 12944
+  name:
+    first: Adam
+    middle: B.
+    last: Schiff
+    official_full: Adam B. Schiff
+  bio:
+    birthday: '1960-06-22'
+    gender: M
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: CA
+      district: 28
+      party: Democrat
+      url: https://schiff.house.gov
+      rss_url: http://schiff.house.gov/common/rss/?rss=49
+      address: 2309 Rayburn House Office Building Washington DC 20515-0528
+      office: 2309 Rayburn House Office Building
+      phone: 202-225-4176
+    - type: rep
+      start: '2023-01-03'
+      end: '2024-12-08'
+      state: CA
+      district: 30
+      party: Democrat
+      url: https://schiff.house.gov
+      rss_url: http://schiff.house.gov/common/rss/?rss=49
+      address: 2309 Rayburn House Office Building Washington DC 20515-0530
+      office: 2309 Rayburn House Office Building
+      phone: 202-225-4176
+    - type: sen
+      start: '2024-12-09'
+      end: '2025-01-03'
+      how: special-election
+      state: CA
+      party: Democrat
+      class: 1
+      state_rank: junior
+      url: https://www.schiff.senate.gov
+      contact_form: https://www.schiff.senate.gov
+      address: B40B Dirksen Senate Office Building Washington DC 20510
+      office: B40b Dirksen Senate Office Building
+      phone: 202-224-3841
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: CA
+      class: 1
+      state_rank: junior
+      party: Democrat
+      url: https://www.schiff.senate.gov
+      address: 112 Hart Senate Office Building Washington DC 20510
+      office: 112 Hart Senate Office Building
+      phone: 202-224-3841
+      fax: 202-228-0026
+      contact_form: https://www.schiff.senate.gov/contact/
+- id:
+    bioguide: S000148
+    thomas: '01036'
+    lis: S270
+    govtrack: 300087
+    opensecrets: N00001093
+    votesmart: 26976
+    icpsr: 14858
+    fec:
+      - S8NY00082
+      - H0NY16010
+    cspan: 5929
+    wikipedia: Chuck Schumer
+    ballotpedia: Chuck Schumer
+    maplight: 606
+    house_history: 21322
+    wikidata: Q380900
+    google_entity_id: kg:/m/01w74d
+    pictorial: 13392
+  name:
+    first: Charles
+    middle: E.
+    nickname: Chuck
+    last: Schumer
+    official_full: Charles E. Schumer
+  bio:
+    birthday: '1950-11-23'
+    gender: M
+  leadership_roles:
+    - title: Senate Minority Leader
+      chamber: senate
+      start: '2017-01-03'
+      end: '2019-01-03'
+    - title: Senate Minority Leader
+      chamber: senate
+      start: '2019-01-03'
+      end: '2021-01-03'
+    - title: Senate Minority Leader
+      chamber: senate
+      start: '2021-01-03'
+      end: '2021-01-20'
+    - title: Senate Majority Leader
+      chamber: senate
+      start: '2021-01-20'
+      end: '2023-01-03'
+    - title: Senate Majority Leader
+      chamber: senate
+      start: '2023-01-03'
+      end: '2025-01-03'
+    - title: Senate Minority Leader
+      chamber: senate
+      start: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: NY
+      class: 3
+      state_rank: senior
+      party: Democrat
+      url: https://www.schumer.senate.gov
+      address: 322 Hart Senate Office Building Washington DC 20510
+      office: 322 Hart Senate Office Building
+      phone: 202-224-6542
+      contact_form: https://www.schumer.senate.gov/contact/email-chuck
+      fax: 202-228-3027
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: NY
+      class: 3
+      state_rank: senior
+      party: Democrat
+      url: https://www.schumer.senate.gov
+      contact_form: https://www.schumer.senate.gov/contact/email-chuck
+      address: 322 Hart Senate Office Building Washington DC 20510
+      office: 322 Hart Senate Office Building
+      phone: 202-224-6542
+- id:
+    bioguide: S001184
+    thomas: '02056'
+    lis: S365
+    govtrack: 412471
+    opensecrets: N00031782
+    votesmart: 11940
+    fec:
+      - H0SC01279
+      - S4SC00240
+    cspan: 623506
+    wikipedia: Tim Scott
+    ballotpedia: Tim Scott
+    maplight: 1476
+    icpsr: 21173
+    house_history: 22623
+    wikidata: Q561315
+    google_entity_id: kg:/m/0c407g6
+    pictorial: 13390
+  name:
+    first: Tim
+    last: Scott
+    official_full: Tim Scott
+  bio:
+    birthday: '1965-09-19'
+    gender: M
+  leadership_roles:
+    - title: Senate Republican Committee Chair
+      chamber: senate
+      start: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: SC
+      class: 3
+      state_rank: junior
+      party: Republican
+      url: https://www.scott.senate.gov
+      rss_url: http://www.scott.senate.gov/rss.xml
+      address: 104 Hart Senate Office Building Washington DC 20510
+      office: 104 Hart Senate Office Building
+      phone: 202-224-6121
+      contact_form: https://www.scott.senate.gov/contact/email-me
+      fax: 202-225-3407
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: SC
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.scott.senate.gov
+      rss_url: http://www.scott.senate.gov/rss.xml
+      contact_form: https://www.scott.senate.gov/contact/email-me
+      address: 104 Hart Senate Office Building Washington DC 20510
+      office: 104 Hart Senate Office Building
+      phone: 202-224-6121
+- id:
+    bioguide: T000250
+    thomas: '01534'
+    lis: S303
+    govtrack: 400546
+    opensecrets: N00004572
+    votesmart: 398
+    fec:
+      - S2SD00068
+      - H6SD00085
+    cspan: 45552
+    wikipedia: John Thune
+    ballotpedia: John Thune
+    maplight: 621
+    icpsr: 29754
+    house_history: 22937
+    wikidata: Q462981
+    google_entity_id: kg:/m/03ybyn
+    pictorial: 13370
+  name:
+    first: John
+    last: Thune
+    official_full: John Thune
+  bio:
+    birthday: '1961-01-07'
+    gender: M
+  leadership_roles:
+    - title: Assistant Senate Majority Leader
+      chamber: senate
+      start: '2019-01-03'
+      end: '2021-01-03'
+    - title: Senate Majority Whip
+      chamber: senate
+      start: '2021-01-03'
+      end: '2021-01-20'
+    - title: Senate Minority Whip
+      chamber: senate
+      start: '2021-01-20'
+      end: '2023-01-03'
+    - title: Senate Minority Whip
+      chamber: senate
+      start: '2023-01-03'
+      end: '2025-01-03'
+    - title: Senate Majority Leader
+      chamber: senate
+      start: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: SD
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.thune.senate.gov
+      rss_url: http://www.thune.senate.gov/public/index.cfm/rss/feed
+      address: 511 Dirksen Senate Office Building Washington DC 20510
+      office: 511 Dirksen Senate Office Building
+      phone: 202-224-2321
+      contact_form: https://www.thune.senate.gov/public/index.cfm/contact
+      fax: 202-228-5429
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: SD
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.thune.senate.gov
+      rss_url: http://www.thune.senate.gov/public/index.cfm/rss/feed
+      contact_form: https://www.thune.senate.gov/public/index.cfm/contact
+      address: 511 Dirksen Senate Office Building Washington DC 20510
+      office: 511 Dirksen Senate Office Building
+      phone: 202-224-2321
+- id:
+    bioguide: V000128
+    thomas: '01729'
+    govtrack: 400415
+    opensecrets: N00013820
+    votesmart: 6098
+    fec:
+      - H2MD08126
+      - S6MD03441
+    cspan: 20756
+    house_history: 21032
+    wikipedia: Chris Van Hollen
+    maplight: 500
+    icpsr: 20330
+    wikidata: Q1077819
+    google_entity_id: kg:/m/025kb5
+    lis: S390
+    ballotpedia: Chris Van Hollen
+    pictorial: 13367
+  name:
+    first: Chris
+    last: Van Hollen
+    official_full: Chris Van Hollen
+  bio:
+    birthday: '1959-01-10'
+    gender: M
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: MD
+      class: 3
+      state_rank: junior
+      party: Democrat
+      address: 110 Hart Senate Office Building Washington DC 20510
+      office: 110 Hart Senate Office Building
+      phone: 202-224-4654
+      url: https://www.vanhollen.senate.gov
+      contact_form: https://www.vanhollen.senate.gov/contact/email
+      fax: 202-225-0375
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: MD
+      class: 3
+      state_rank: senior
+      party: Democrat
+      url: https://www.vanhollen.senate.gov
+      contact_form: https://www.vanhollen.senate.gov/contact/email
+      address: 730 Hart Senate Office Building Washington DC 20510
+      office: 730 Hart Senate Office Building
+      phone: 202-224-4654
+- id:
+    bioguide: W000800
+    thomas: '01879'
+    lis: S422
+    govtrack: 412239
+    opensecrets: N00000515
+    votesmart: 51272
+    fec:
+      - H6VT00160
+      - H8VT00034
+      - S2VT00235
+    cspan: 1019990
+    wikipedia: Peter Welch
+    ballotpedia: Peter Welch
+    maplight: 722
+    icpsr: 20750
+    house_history: 24183
+    wikidata: Q1112656
+    google_entity_id: kg:/m/0db4gl
+    pictorial: 13355
+  name:
+    first: Peter
+    last: Welch
+    official_full: Peter Welch
+  bio:
+    gender: M
+    birthday: '1947-05-02'
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: VT
+      district: 0
+      party: Democrat
+      url: https://welch.house.gov
+      rss_url: http://www.welch.house.gov/index.php?format=feed&amp;type=rss
+      address: 2187 Rayburn House Office Building Washington DC 20515-4500
+      office: 2187 Rayburn House Office Building
+      phone: 202-225-4115
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: VT
+      class: 3
+      state_rank: junior
+      party: Democrat
+      url: https://www.welch.senate.gov
+      contact_form: https://www.welch.senate.gov/email-peter/
+      address: 115 Russell Senate Office Building Washington DC 20510
+      office: 115 Russell Senate Office Building
+      phone: 202-224-4242
+- id:
+    bioguide: W000779
+    thomas: '01247'
+    lis: S247
+    govtrack: 300100
+    opensecrets: N00007724
+    votesmart: 27036
+    icpsr: 14871
+    fec:
+      - S6OR00110
+      - H0OR03026
+    cspan: 1962
+    wikipedia: Ron Wyden
+    ballotpedia: Ron Wyden
+    maplight: 619
+    house_history: 24150
+    wikidata: Q529344
+    google_entity_id: kg:/m/0178p9
+    pictorial: 13375
+  name:
+    first: Ron
+    last: Wyden
+    official_full: Ron Wyden
+  bio:
+    birthday: '1949-05-03'
+    gender: M
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: OR
+      class: 3
+      state_rank: senior
+      party: Democrat
+      url: https://www.wyden.senate.gov
+      rss_url: http://www.wyden.senate.gov/rss/feeds/?type=all&amp;
+      address: 221 Dirksen Senate Office Building Washington DC 20510
+      office: 221 Dirksen Senate Office Building
+      phone: 202-224-5244
+      contact_form: https://www.wyden.senate.gov/contact/
+      fax: 202-228-2717
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: OR
+      class: 3
+      state_rank: senior
+      party: Democrat
+      url: https://www.wyden.senate.gov
+      rss_url: http://www.wyden.senate.gov/rss/feeds/?type=all&amp;
+      contact_form: https://www.wyden.senate.gov/contact/
+      address: 221 Dirksen Senate Office Building Washington DC 20510
+      office: 221 Dirksen Senate Office Building
+      phone: 202-224-5244
+- id:
+    bioguide: Y000064
+    thomas: '02019'
+    govtrack: 412428
+    opensecrets: N00030670
+    votesmart: 120345
+    fec:
+      - H0IN09070
+      - S6IN00191
+    cspan: 1033743
+    wikipedia: Todd Young
+    house_history: 21109
+    ballotpedia: Todd Young
+    maplight: 1439
+    icpsr: 21133
+    wikidata: Q25483
+    google_entity_id: kg:/m/0ds030m
+    lis: S391
+    pictorial: 13374
+  name:
+    first: Todd
+    middle: C.
+    last: Young
+    official_full: Todd Young
+  bio:
+    birthday: '1972-08-24'
+    gender: M
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: IN
+      class: 3
+      state_rank: senior
+      party: Republican
+      address: 185 Dirksen Senate Office Building Washington DC 20510
+      office: 185 Dirksen Senate Office Building
+      phone: 202-224-5623
+      url: https://www.young.senate.gov
+      contact_form: https://www.young.senate.gov/contact
+      fax: 202-226-6866
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: IN
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.young.senate.gov
+      contact_form: https://www.young.senate.gov/contact
+      address: 185 Dirksen Senate Office Building Washington DC 20510
+      office: 185 Dirksen Senate Office Building
+      phone: 202-224-5623
+- id:
+    lis: S353
+    thomas: '02173'
+    opensecrets: N00028138
+    votesmart: 17852
+    bioguide: S001194
+    govtrack: 412507
+    cspan: 87784
+    wikipedia: Brian Schatz
+    fec:
+      - S4HI00136
+      - H6HI02244
+    ballotpedia: Brian E. Schatz
+    maplight: 1728
+    icpsr: 41112
+    wikidata: Q1827902
+    google_entity_id: kg:/m/0dd109
+    pictorial: 13380
+  name:
+    first: Brian
+    middle: Emanuel
+    last: Schatz
+    official_full: Brian Schatz
+  bio:
+    birthday: '1972-10-20'
+    gender: M
+  leadership_roles:
+    - title: Senate Democratic Conference Deputy Secretary
+      chamber: senate
+      start: '2023-01-03'
+      end: '2025-01-03'
+    - title: Senate Democratic Conference Deputy Secretary
+      chamber: senate
+      start: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: HI
+      class: 3
+      state_rank: senior
+      party: Democrat
+      url: https://www.schatz.senate.gov
+      address: 722 Hart Senate Office Building Washington DC 20510
+      office: 722 Hart Senate Office Building
+      phone: 202-224-3934
+      contact_form: https://www.schatz.senate.gov/contact
+      fax: 202-228-1153
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: HI
+      class: 3
+      state_rank: senior
+      party: Democrat
+      url: https://www.schatz.senate.gov
+      contact_form: https://www.schatz.senate.gov/contact
+      address: 722 Hart Senate Office Building Washington DC 20510
+      office: 722 Hart Senate Office Building
+      phone: 202-224-3934
+- id:
+    govtrack: 412508
+    bioguide: C001095
+    thomas: '02098'
+    cspan: 63928
+    votesmart: 135651
+    wikipedia: Tom Cotton
+    fec:
+      - H2AR04083
+      - S4AR00103
+    opensecrets: N00033363
+    ballotpedia: Tom Cotton
+    maplight: 1732
+    icpsr: 21301
+    lis: S374
+    wikidata: Q3090307
+    google_entity_id: kg:/m/02g3ds
+    pictorial: 13407
+  name:
+    first: Tom
+    last: Cotton
+    official_full: Tom Cotton
+  bio:
+    gender: M
+    birthday: '1977-05-13'
+  leadership_roles:
+    - title: Senate Republican Conference Chair
+      chamber: senate
+      start: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: AR
+      class: 2
+      state_rank: junior
+      party: Republican
+      url: https://www.cotton.senate.gov
+      contact_form: https://www.cotton.senate.gov/contact/contact-tom
+      address: 326 Russell Senate Office Building Washington DC 20510
+      office: 326 Russell Senate Office Building
+      phone: 202-224-2353
+- id:
+    govtrack: 412533
+    bioguide: D000622
+    thomas: '02123'
+    cspan: 94484
+    opensecrets: N00027860
+    votesmart: 57442
+    wikipedia: Tammy Duckworth
+    fec:
+      - H6IL06141
+      - S6IL00292
+    ballotpedia: Tammy Duckworth
+    maplight: 1757
+    icpsr: 21325
+    house_history: 15032387037
+    wikidata: Q3036410
+    google_entity_id: kg:/m/09vqjr
+    lis: S386
+    pictorial: 13439
+  name:
+    first: Tammy
+    last: Duckworth
+    official_full: Tammy Duckworth
+  bio:
+    gender: F
+    birthday: '1968-03-12'
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: IL
+      class: 3
+      state_rank: junior
+      party: Democrat
+      address: 524 Hart Senate Office Building Washington DC 20510
+      office: 524 Hart Senate Office Building
+      phone: 202-224-2854
+      url: https://www.duckworth.senate.gov
+      contact_form: https://www.duckworth.senate.gov/content/contact-senator
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: IL
+      class: 3
+      state_rank: junior
+      party: Democrat
+      url: https://www.duckworth.senate.gov
+      contact_form: https://www.duckworth.senate.gov/content/contact-senator
+      address: 524 Hart Senate Office Building Washington DC 20510
+      office: 524 Hart Senate Office Building
+      phone: 202-224-2854
+- id:
+    bioguide: W000817
+    thomas: '02182'
+    lis: S366
+    govtrack: 412542
+    cspan: 1023023
+    wikipedia: Elizabeth Warren
+    votesmart: 141272
+    opensecrets: N00033492
+    fec:
+      - S2MA00170
+    ballotpedia: Elizabeth Warren
+    maplight: 1766
+    icpsr: 41301
+    house_history: 15032390639
+    wikidata: Q434706
+    google_entity_id: kg:/m/01qh39
+    pictorial: 13378
+  name:
+    first: Elizabeth
+    last: Warren
+    official_full: Elizabeth Warren
+  bio:
+    gender: F
+    birthday: '1949-06-22'
+  leadership_roles:
+    - title: Senate Democratic Conference Vice Chair
+      chamber: senate
+      start: '2023-01-03'
+      end: '2025-01-03'
+    - title: Senate Democratic Conference Vice Chair
+      chamber: senate
+      start: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: MA
+      class: 1
+      party: Democrat
+      state_rank: senior
+      url: https://www.warren.senate.gov
+      rss_url: http://www.warren.senate.gov/rss/?p=hot_topic
+      contact_form: https://www.warren.senate.gov/?p=email_senator
+      address: 309 Hart Senate Office Building Washington DC 20510
+      office: 309 Hart Senate Office Building
+      phone: 202-224-4543
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: MA
+      class: 1
+      state_rank: senior
+      party: Democrat
+      url: https://www.warren.senate.gov
+      rss_url: http://www.warren.senate.gov/rss/?p=hot_topic
+      contact_form: https://www.warren.senate.gov/contact/
+      address: 311 Hart Senate Office Building Washington DC 20510
+      office: 311 Hart Senate Office Building
+      phone: 202-224-4543
+- id:
+    bioguide: K000383
+    thomas: '02185'
+    lis: S363
+    govtrack: 412545
+    cspan: 37413
+    wikipedia: Angus King
+    opensecrets: N00034580
+    votesmart: 22381
+    fec:
+      - S2ME00109
+    ballotpedia: Angus King
+    maplight: 1769
+    icpsr: 41300
+    wikidata: Q544464
+    google_entity_id: kg:/m/02hfx0
+    pictorial: 13432
+  name:
+    first: Angus
+    middle: S.
+    last: King
+    suffix: Jr.
+    official_full: Angus S. King, Jr.
+  bio:
+    gender: M
+    birthday: '1944-03-31'
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: ME
+      class: 1
+      party: Independent
+      caucus: Democrat
+      state_rank: junior
+      url: https://www.king.senate.gov
+      rss_url: http://www.king.senate.gov/rss/feeds/?type=all
+      contact_form: https://www.king.senate.gov/contact
+      address: 133 Hart Senate Office Building Washington DC 20510
+      office: 133 Hart Senate Office Building
+      phone: 202-224-5344
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: ME
+      class: 1
+      state_rank: junior
+      party: Independent
+      caucus: Democrat
+      url: https://www.king.senate.gov
+      rss_url: http://www.king.senate.gov/rss/feeds/?type=all
+      contact_form: https://www.king.senate.gov/contact
+      address: 133 Hart Senate Office Building Washington DC 20510
+      office: 133 Hart Senate Office Building
+      phone: 202-224-5344
+- id:
+    govtrack: 412549
+    bioguide: D000618
+    thomas: '02138'
+    cspan: 1034037
+    votesmart: 135720
+    wikipedia: Steve Daines
+    fec:
+      - H2MT01060
+      - S2MT00096
+    opensecrets: N00033054
+    ballotpedia: Steve Daines
+    maplight: 1773
+    icpsr: 21338
+    lis: S375
+    wikidata: Q3200900
+    google_entity_id: kg:/m/03qlc5t
+    pictorial: 13401
+  name:
+    first: Steve
+    last: Daines
+    official_full: Steve Daines
+  bio:
+    gender: M
+    birthday: '1962-08-20'
+  leadership_roles:
+    - title: Senate Republican Committee Chair
+      chamber: house
+      start: '2023-01-03'
+      end: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: MT
+      class: 2
+      state_rank: senior
+      party: Republican
+      url: https://www.daines.senate.gov
+      contact_form: https://www.daines.senate.gov/connect/email-steve
+      address: 320 Hart Senate Office Building Washington DC 20510
+      office: 320 Hart Senate Office Building
+      phone: 202-224-2651
+- id:
+    govtrack: 412555
+    bioguide: C001096
+    thomas: '02144'
+    cspan: 7600
+    votesmart: 444
+    wikipedia: Kevin Cramer
+    fec:
+      - H0ND01026
+      - H6ND00074
+      - S8ND00120
+    opensecrets: N00004614
+    ballotpedia: Kevin Cramer
+    maplight: 1779
+    icpsr: 21350
+    wikidata: Q3957020
+    google_entity_id: kg:/m/02rhrnw
+    lis: S398
+    pictorial: 13408
+  name:
+    first: Kevin
+    last: Cramer
+    official_full: Kevin Cramer
+  bio:
+    gender: M
+    birthday: '1961-01-21'
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: ND
+      class: 1
+      party: Republican
+      state_rank: junior
+      url: https://www.cramer.senate.gov
+      address: 313 Hart Senate Office Building Washington DC 20510
+      office: 313 Hart Senate Office Building
+      phone: 202-224-2043
+      contact_form: https://www.cramer.senate.gov/contact/contact-kevin
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: ND
+      class: 1
+      state_rank: junior
+      party: Republican
+      url: https://www.cramer.senate.gov
+      contact_form: https://www.cramer.senate.gov/contact/contact-kevin
+      address: 313 Hart Senate Office Building Washington DC 20510
+      office: 313 Hart Senate Office Building
+      phone: 202-224-2043
+- id:
+    bioguide: F000463
+    thomas: '02179'
+    lis: S357
+    govtrack: 412556
+    cspan: 1034067
+    wikipedia: Deb Fischer
+    votesmart: 41963
+    opensecrets: N00033443
+    fec:
+      - S2NE00094
+    ballotpedia: Deb Fischer
+    maplight: 1780
+    icpsr: 41302
+    house_history: 15032390640
+    wikidata: Q2580649
+    google_entity_id: kg:/m/0c4cp0
+    pictorial: 13438
+  name:
+    first: Deb
+    last: Fischer
+    official_full: Deb Fischer
+  bio:
+    gender: F
+    birthday: '1951-03-01'
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: NE
+      class: 1
+      party: Republican
+      state_rank: senior
+      url: https://www.fischer.senate.gov
+      rss_url: http://www.fischer.senate.gov/public/index.cfm/rss/feed
+      contact_form: https://www.fischer.senate.gov/public/index.cfm/contact
+      address: 448 Russell Senate Office Building Washington DC 20510
+      office: 448 Russell Senate Office Building
+      phone: 202-224-6551
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: NE
+      class: 1
+      state_rank: senior
+      party: Republican
+      url: https://www.fischer.senate.gov
+      rss_url: http://www.fischer.senate.gov/public/index.cfm/rss/feed
+      contact_form: https://www.fischer.senate.gov/public/index.cfm/contact
+      address: 448 Russell Senate Office Building Washington DC 20510
+      office: 448 Russell Senate Office Building
+      phone: 202-224-6551
+- id:
+    bioguide: C001098
+    thomas: '02175'
+    lis: S355
+    govtrack: 412573
+    cspan: 1019953
+    wikipedia: Ted Cruz
+    votesmart: 135705
+    opensecrets: N00033085
+    fec:
+      - S2TX00312
+    ballotpedia: Ted Cruz
+    maplight: 1797
+    icpsr: 41304
+    wikidata: Q2036942
+    google_entity_id: kg:/m/07j6ty
+    pictorial: 13402
+  name:
+    first: Ted
+    last: Cruz
+    official_full: Ted Cruz
+  bio:
+    gender: M
+    birthday: '1970-12-22'
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: TX
+      class: 1
+      party: Republican
+      state_rank: junior
+      url: https://www.cruz.senate.gov
+      contact_form: https://www.cruz.senate.gov/?p=form&id=16
+      address: 167 Russell Senate Office Building Washington DC 20510
+      office: 167 Russell Senate Office Building
+      phone: 202-224-5922
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: TX
+      class: 1
+      state_rank: junior
+      party: Republican
+      url: https://www.cruz.senate.gov
+      contact_form: https://www.cruz.senate.gov/?p=form&id=16
+      address: 167 Russell Senate Office Building Washington DC 20510
+      office: 167 Russell Senate Office Building
+      phone: 202-224-5922
+- id:
+    bioguide: K000384
+    thomas: '02176'
+    lis: S362
+    govtrack: 412582
+    cspan: 49219
+    wikipedia: Tim Kaine
+    votesmart: 50772
+    opensecrets: N00033177
+    fec:
+      - S2VA00142
+    ballotpedia: Tim Kaine
+    maplight: 1806
+    icpsr: 41305
+    wikidata: Q359888
+    google_entity_id: kg:/m/053f8h
+    pictorial: 13434
+  name:
+    first: Timothy
+    nickname: Tim
+    last: Kaine
+    official_full: Tim Kaine
+  bio:
+    gender: M
+    birthday: '1958-02-26'
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: VA
+      class: 1
+      party: Democrat
+      state_rank: junior
+      url: https://www.kaine.senate.gov
+      rss_url: http://www.kaine.senate.gov/rss/feeds/?type=all
+      contact_form: https://www.kaine.senate.gov/contact
+      address: 231 Russell Senate Office Building Washington DC 20510
+      office: 231 Russell Senate Office Building
+      phone: 202-224-4024
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: VA
+      class: 1
+      state_rank: junior
+      party: Democrat
+      url: https://www.kaine.senate.gov
+      rss_url: http://www.kaine.senate.gov/rss/feeds/?type=all
+      contact_form: https://www.kaine.senate.gov/contact
+      address: 231 Russell Senate Office Building Washington DC 20510
+      office: 231 Russell Senate Office Building
+      phone: 202-224-4024
+- id:
+    bioguide: B001288
+    lis: S370
+    thomas: '02194'
+    govtrack: 412598
+    opensecrets: N00035267
+    votesmart: 76151
+    wikipedia: Cory Booker
+    ballotpedia: Cory Booker
+    fec:
+      - S4NJ00185
+    cspan: 84679
+    maplight: 2051
+    wikidata: Q1135767
+    google_entity_id: kg:/m/06p430
+    icpsr: 41308
+    pictorial: 13421
+  name:
+    first: Cory
+    middle: Anthony
+    last: Booker
+    official_full: Cory A. Booker
+  bio:
+    birthday: '1969-04-27'
+    gender: M
+  leadership_roles:
+    - title: Senate Democratic Policy & Communications Committee Vice Chair
+      chamber: senate
+      start: '2023-01-03'
+      end: '2025-01-03'
+    - title: Senate Democratic Strategic Communications Committee Chair
+      chamber: senate
+      start: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: NJ
+      class: 2
+      state_rank: senior
+      party: Democrat
+      url: https://www.booker.senate.gov
+      contact_form: https://www.booker.senate.gov/?p=contact
+      address: 306 Hart Senate Office Building Washington DC 20510
+      office: 306 Hart Senate Office Building
+      phone: 202-224-3224
+- id:
+    bioguide: G000574
+    lis: S432
+    fec:
+      - H4AZ07043
+      - S4AZ00139
+    govtrack: 412612
+    opensecrets: N00036097
+    thomas: '02226'
+    maplight: 2068
+    wikidata: Q16218474
+    wikipedia: Ruben Gallego
+    google_entity_id: kg:/m/0wy0mz5
+    cspan: 77233
+    icpsr: 21502
+    votesmart: 123732
+    ballotpedia: Ruben Gallego
+    pictorial: 12908
+  name:
+    first: Ruben
+    last: Gallego
+    official_full: Ruben Gallego
+  bio:
+    gender: M
+    birthday: '1979-11-20'
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: AZ
+      district: 7
+      party: Democrat
+      url: https://rubengallego.house.gov
+      address: 1131 Longworth House Office Building Washington DC 20515-0307
+      office: 1131 Longworth House Office Building
+      phone: 202-225-4065
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: AZ
+      district: 3
+      party: Democrat
+      url: https://rubengallego.house.gov
+      address: 1114 Longworth House Office Building Washington DC 20515-0303
+      office: 1114 Longworth House Office Building
+      phone: 202-225-4065
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: AZ
+      class: 1
+      state_rank: junior
+      party: Democrat
+      url: https://www.gallego.senate.gov
+      address: 302 Hart Senate Office Building Washington DC 20510
+      office: 302 Hart Senate Office Building
+      phone: 202-224-4521
+      contact_form: https://www.gallego.senate.gov/connect/
+- id:
+    bioguide: P000610
+    fec:
+      - H2VI00082
+    govtrack: 412659
+    opensecrets: N00035000
+    thomas: '02274'
+    house_history: 15032410230
+    maplight: 2115
+    wikidata: Q18739104
+    wikipedia: Stacey Plaskett
+    google_entity_id: kg:/m/012844_c
+    cspan: 79090
+    votesmart: 155929
+    pictorial: 13310
+    ballotpedia: Stacey Plaskett
+  name:
+    first: Stacey
+    middle: E.
+    last: Plaskett
+    official_full: Stacey E. Plaskett
+  bio:
+    gender: F
+    birthday: '1966-05-13'
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: VI
+      district: 0
+      party: Democrat
+      url: https://plaskett.house.gov
+      address: 2404 Rayburn House Office Building Washington DC 20515-5500
+      office: 2404 Rayburn House Office Building
+      phone: 202-225-1790
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: VI
+      district: 0
+      party: Democrat
+      url: https://plaskett.house.gov
+      address: 2059 Rayburn House Office Building Washington DC 20515-5500
+      office: 2059 Rayburn House Office Building
+      phone: 202-225-1790
+    - type: rep
+      start: '2025-01-03'
+      end: '2027-01-03'
+      state: VI
+      district: 0
+      party: Democrat
+      url: https://plaskett.house.gov
+      address: 2059 Rayburn House Office Building Washington DC 20515-5500
+      office: 2059 Rayburn House Office Building
+      phone: 202-225-1790
+- id:
+    bioguide: S001198
+    thomas: '02290'
+    fec:
+      - S4AK00214
+    govtrack: 412665
+    opensecrets: N00035774
+    lis: S383
+    maplight: 2121
+    wikidata: Q5218668
+    wikipedia: Dan Sullivan (U.S. senator)
+    google_entity_id: kg:/m/07s4r4q
+    votesmart: 114964
+    cspan: 1023262
+    icpsr: 41500
+    ballotpedia: Daniel S. Sullivan
+    pictorial: 13368
+  name:
+    first: Dan
+    last: Sullivan
+    official_full: Dan Sullivan
+  bio:
+    gender: M
+    birthday: '1964-11-13'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: AK
+      class: 2
+      state_rank: junior
+      party: Republican
+      url: https://www.sullivan.senate.gov
+      contact_form: https://www.sullivan.senate.gov/contact/email
+      address: 706 Hart Senate Office Building Washington DC 20510
+      office: 706 Hart Senate Office Building
+      phone: 202-224-3004
+- id:
+    bioguide: E000295
+    thomas: '02283'
+    fec:
+      - S4IA00129
+    govtrack: 412667
+    opensecrets: N00035483
+    lis: S376
+    house_history: 15032414877
+    maplight: 2123
+    wikidata: Q13475242
+    wikipedia: Joni Ernst
+    google_entity_id: kg:/m/0gg4wkg
+    votesmart: 128583
+    cspan: 75342
+    icpsr: 41502
+    ballotpedia: Joni Ernst
+    pictorial: 13437
+  name:
+    first: Joni
+    last: Ernst
+    official_full: Joni Ernst
+  bio:
+    gender: F
+    birthday: '1970-07-01'
+  leadership_roles:
+    - title: Senate Republican Conference Vice Chair
+      chamber: senate
+      start: '2019-01-03'
+      end: '2021-01-03'
+    - title: Senate Republican Conference Vice Chair
+      chamber: senate
+      start: '2021-01-03'
+      end: '2023-01-03'
+    - title: Senate Republican Policy Committee Chair
+      chamber: senate
+      start: '2023-01-03'
+      end: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: IA
+      class: 2
+      state_rank: junior
+      party: Republican
+      url: https://www.ernst.senate.gov
+      contact_form: https://www.ernst.senate.gov/public/index.cfm/contact
+      address: 260 Russell Senate Office Building Washington DC 20510
+      office: 260 Russell Senate Office Building
+      phone: 202-224-3254
+- id:
+    bioguide: T000476
+    thomas: '02291'
+    fec:
+      - S4NC00162
+    govtrack: 412668
+    opensecrets: N00035492
+    lis: S384
+    maplight: 2124
+    wikidata: Q7786750
+    wikipedia: Thom Tillis
+    google_entity_id: kg:/m/0fq0395
+    votesmart: 57717
+    cspan: 77055
+    icpsr: 41504
+    ballotpedia: Thom Tillis (North Carolina)
+    pictorial: 13369
+  name:
+    first: Thom
+    last: Tillis
+    official_full: Thom Tillis
+  bio:
+    gender: M
+    birthday: '1960-08-30'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: NC
+      class: 2
+      state_rank: senior
+      party: Republican
+      url: https://www.tillis.senate.gov
+      contact_form: https://www.tillis.senate.gov/public/index.cfm/email-me
+      address: 113 Dirksen Senate Office Building Washington DC 20510
+      office: 113 Dirksen Senate Office Building
+      phone: 202-224-6342
+      fax: 202-228-2563
+- id:
+    bioguide: R000605
+    thomas: '02288'
+    fec:
+      - S4SD00049
+    govtrack: 412669
+    opensecrets: N00035187
+    lis: S381
+    maplight: 2125
+    wikidata: Q722503
+    wikipedia: Mike Rounds
+    google_entity_id: kg:/m/020z2p
+    votesmart: 7455
+    cspan: 78317
+    icpsr: 41505
+    ballotpedia: Mike Rounds
+    pictorial: 13384
+  name:
+    first: Mike
+    last: Rounds
+    official_full: Mike Rounds
+  bio:
+    gender: M
+    birthday: '1954-10-24'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: SD
+      class: 2
+      state_rank: junior
+      party: Republican
+      url: https://www.rounds.senate.gov
+      contact_form: https://www.rounds.senate.gov/contact/email-mike
+      address: 716 Hart Senate Office Building Washington DC 20510
+      office: 716 Hart Senate Office Building
+      phone: 202-224-5842
+- id:
+    bioguide: K000393
+    fec:
+      - S4LA00065
+    govtrack: 412679
+    votesmart: 35496
+    wikipedia: John Kennedy (Louisiana politician)
+    ballotpedia: John Neely Kennedy
+    lis: S389
+    wikidata: Q6250211
+    opensecrets: N00026823
+    maplight: 2191
+    google_entity_id: kg:/m/0fl2sv
+    cspan: 1011723
+    icpsr: 41703
+    pictorial: 13429
+  name:
+    first: John
+    middle: Neely
+    last: Kennedy
+    official_full: John Kennedy
+  bio:
+    gender: M
+    birthday: '1951-11-21'
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: LA
+      class: 3
+      state_rank: junior
+      party: Republican
+      address: 416 Russell Senate Office Building Washington DC 20510
+      office: 416 Russell Senate Office Building
+      phone: 202-224-4623
+      url: https://www.kennedy.senate.gov/public
+      contact_form: https://www.kennedy.senate.gov/public/email-me
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: LA
+      class: 3
+      state_rank: junior
+      party: Republican
+      url: https://www.kennedy.senate.gov
+      contact_form: https://www.kennedy.senate.gov/public/email-me
+      address: 437 Russell Senate Office Building Washington DC 20510
+      office: 437 Russell Senate Office Building
+      phone: 202-224-4623
+- id:
+    bioguide: H001076
+    fec:
+      - S6NH00091
+    govtrack: 412680
+    votesmart: 42552
+    wikipedia: Maggie Hassan
+    ballotpedia: Maggie Hassan
+    lis: S388
+    wikidata: Q24053
+    google_entity_id: kg:/m/03c3zch
+    opensecrets: N00038397
+    maplight: 2192
+    cspan: 67481
+    icpsr: 41702
+    pictorial: 13426
+  name:
+    first: Margaret
+    middle: Wood
+    nickname: Maggie
+    last: Hassan
+    official_full: Margaret Wood Hassan
+  bio:
+    gender: F
+    birthday: '1958-02-27'
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: NH
+      class: 3
+      state_rank: junior
+      party: Democrat
+      address: 324 Hart Senate Office Building Washington DC 20510
+      office: 324 Hart Senate Office Building
+      phone: 202-224-3324
+      url: https://www.hassan.senate.gov
+      contact_form: https://www.hassan.senate.gov/content/contact-senator
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: NH
+      class: 3
+      state_rank: junior
+      party: Democrat
+      url: https://www.hassan.senate.gov
+      contact_form: https://www.hassan.senate.gov/content/contact-senator
+      address: 324 Hart Senate Office Building Washington DC 20510
+      office: 324 Hart Senate Office Building
+      phone: 202-224-3324
+- id:
+    bioguide: C001113
+    fec:
+      - S6NV00200
+    govtrack: 412681
+    votesmart: 69579
+    wikipedia: Catherine Cortez Masto
+    ballotpedia: Catherine Cortez Masto
+    lis: S385
+    wikidata: Q5052604
+    google_entity_id: kg:/m/02rtp9t
+    opensecrets: N00037161
+    maplight: 2193
+    cspan: 105698
+    icpsr: 41700
+    pictorial: 13404
+  name:
+    first: Catherine
+    last: Cortez Masto
+    official_full: Catherine Cortez Masto
+  bio:
+    gender: F
+    birthday: '1964-03-29'
+  leadership_roles:
+    - title: Senate Democratic Outreach Vice Chair
+      chamber: senate
+      start: '2023-01-03'
+      end: '2025-01-03'
+    - title: Senate Democratic Outreach Vice Chair
+      chamber: senate
+      start: '2025-01-03'
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: NV
+      class: 3
+      state_rank: senior
+      party: Democrat
+      address: 313 Hart Senate Office Building Washington DC 20510
+      office: 313 Hart Senate Office Building
+      phone: 202-224-3542
+      url: https://www.cortezmasto.senate.gov
+      contact_form: https://www.cortezmasto.senate.gov/contact
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: NV
+      class: 3
+      state_rank: senior
+      party: Democrat
+      url: https://www.cortezmasto.senate.gov
+      contact_form: https://www.cortezmasto.senate.gov/contact
+      address: 309 Hart Senate Office Building Washington DC 20510
+      office: 309 Hart Senate Office Building
+      phone: 202-224-3542
+- id:
+    bioguide: B001303
+    lis: S430
+    govtrack: 412689
+    wikipedia: Lisa Blunt Rochester
+    wikidata: Q26899141
+    votesmart: 173249
+    fec:
+      - H6DE00206
+      - S4DE00060
+    opensecrets: N00038414
+    maplight: 2201
+    google_entity_id: kg:/g/11c328y56v
+    cspan: 104772
+    icpsr: 21706
+    ballotpedia: Lisa Blunt Rochester
+    pictorial: 12981
+  name:
+    first: Lisa
+    last: Blunt Rochester
+    official_full: Lisa Blunt Rochester
+  bio:
+    gender: F
+    birthday: '1962-02-10'
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: DE
+      district: 0
+      party: Democrat
+      url: https://bluntrochester.house.gov
+      address: 1724 Longworth House Office Building Washington DC 20515-0800
+      office: 1724 Longworth House Office Building
+      phone: 202-225-4165
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: DE
+      district: 0
+      party: Democrat
+      url: https://bluntrochester.house.gov
+      address: 1724 Longworth House Office Building Washington DC 20515-0800
+      office: 1724 Longworth House Office Building
+      phone: 202-225-4165
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: DE
+      class: 1
+      state_rank: junior
+      party: Democrat
+      url: https://www.bluntrochester.senate.gov
+      address: 513 Hart Senate Office Building Washington DC 20510
+      office: 513 Hart Senate Office Building
+      phone: 202-224-2441
+      contact_form: https://www.bluntrochester.senate.gov/contact/
+- id:
+    bioguide: B001299
+    lis: S429
+    govtrack: 412702
+    wikipedia: Jim Banks
+    wikidata: Q16146788
+    votesmart: 116801
+    fec:
+      - H6IN03229
+      - S4IN00196
+    opensecrets: N00037185
+    maplight: 2214
+    google_entity_id: kg:/m/0j621nj
+    ballotpedia: Jim Banks
+    cspan: 89806
+    icpsr: 21702
+    pictorial: 13052
+  name:
+    first: Jim
+    last: Banks
+    official_full: Jim Banks
+  bio:
+    gender: M
+    birthday: '1979-07-16'
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: IN
+      district: 3
+      party: Republican
+      url: https://banks.house.gov
+      address: 1713 Longworth House Office Building Washington DC 20515-1403
+      office: 1713 Longworth House Office Building
+      phone: 202-225-4436
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: IN
+      district: 3
+      party: Republican
+      url: https://banks.house.gov
+      address: 2418 Rayburn House Office Building Washington DC 20515-1403
+      office: 2418 Rayburn House Office Building
+      phone: 202-225-4436
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: IN
+      class: 1
+      state_rank: junior
+      party: Republican
+      url: https://www.banks.senate.gov
+      address: 303 Hart Senate Office Building Washington DC 20510
+      office: 303 Hart Senate Office Building
+      phone: 202-224-4814
+      contact_form: https://www.banks.senate.gov/contact/
+- id:
+    bioguide: M001198
+    lis: S411
+    govtrack: 412704
+    wikipedia: Roger Marshall
+    wikidata: Q27923290
+    votesmart: 172080
+    fec:
+      - H6KS01179
+      - S0KS00315
+    opensecrets: N00037034
+    maplight: 2216
+    google_entity_id: kg:/g/11c4btdtm1
+    cspan: 103425
+    icpsr: 21734
+    ballotpedia: Roger Marshall
+  name:
+    first: Roger
+    last: Marshall
+    official_full: Roger Marshall
+  bio:
+    gender: M
+    birthday: '1960-08-09'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: KS
+      class: 2
+      state_rank: junior
+      party: Republican
+      url: https://www.marshall.senate.gov
+      contact_form: https://www.marshall.senate.gov/contact/
+      address: 479A Russell Senate Office Building Washington DC 20510
+      office: 479a Russell Senate Office Building
+      phone: 202-224-4774
+- id:
+    bioguide: B001305
+    lis: S417
+    govtrack: 412712
+    wikipedia: Ted Budd
+    wikidata: Q27733792
+    votesmart: 171489
+    fec:
+      - H6NC13129
+      - S2NC00505
+    opensecrets: N00039551
+    maplight: 2224
+    google_entity_id: kg:/g/11c2nmnsj0
+    cspan: 103513
+    icpsr: 21708
+    ballotpedia: Ted Budd
+    pictorial: 13415
+  name:
+    first: Ted
+    last: Budd
+    official_full: Ted Budd
+  bio:
+    gender: M
+    birthday: '1971-10-21'
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: NC
+      district: 13
+      party: Republican
+      url: https://budd.house.gov
+      address: 103 Cannon House Office Building Washington DC 20515-3313
+      office: 103 Cannon House Office Building
+      phone: 202-225-4531
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: NC
+      class: 3
+      state_rank: junior
+      party: Republican
+      url: https://www.budd.senate.gov
+      contact_form: https://www.budd.senate.gov/contact/
+      address: 354 Russell Senate Office Building Washington DC 20510
+      office: 354 Russell Senate Office Building
+      phone: 202-224-3154
+- id:
+    bioguide: R000608
+    lis: S402
+    govtrack: 412715
+    wikipedia: Jacky Rosen
+    wikidata: Q27825033
+    votesmart: 169471
+    fec:
+      - H6NV03139
+      - S8NV00156
+    opensecrets: N00038734
+    maplight: 2227
+    google_entity_id: kg:/g/11c5qshznp
+    cspan: 104738
+    icpsr: 21743
+    pictorial: 13386
+    ballotpedia: Jacky Rosen
+  name:
+    first: Jacky
+    last: Rosen
+    official_full: Jacky Rosen
+  bio:
+    gender: F
+    birthday: '1957-08-02'
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: NV
+      class: 1
+      party: Democrat
+      state_rank: junior
+      url: https://www.rosen.senate.gov
+      address: 713 Hart Senate Office Building Washington DC 20510
+      office: 713 Hart Senate Office Building
+      phone: 202-224-6244
+      contact_form: https://www.rosen.senate.gov/contact_jacky
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: NV
+      class: 1
+      state_rank: junior
+      party: Democrat
+      url: https://www.rosen.senate.gov
+      contact_form: https://www.rosen.senate.gov/contact_jacky
+      address: 713 Hart Senate Office Building Washington DC 20510
+      office: 713 Hart Senate Office Building
+      phone: 202-224-6244
+- id:
+    bioguide: C001114
+    lis: S431
+    fec:
+      - H8UT03238
+      - S4UT00282
+    govtrack: 412740
+    opensecrets: N00041221
+    votesmart: 123390
+    wikipedia: John Curtis
+    wikidata: Q6253810
+    ballotpedia: John Curtis (Utah)
+    google_entity_id: kg:/m/0bmdhtb
+    maplight: 2251
+    icpsr: 21755
+    pictorial: 13298
+  name:
+    first: John
+    middle: R.
+    last: Curtis
+    official_full: John R. Curtis
+  bio:
+    birthday: '1960-05-10'
+    gender: M
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: UT
+      district: 3
+      party: Republican
+      url: https://curtis.house.gov
+      address: 2400 Rayburn House Office Building Washington DC 20515-4403
+      office: 2400 Rayburn House Office Building
+      phone: 202-225-7751
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: UT
+      district: 3
+      party: Republican
+      url: https://curtis.house.gov
+      address: 2323 Rayburn House Office Building Washington DC 20515-4403
+      office: 2323 Rayburn House Office Building
+      phone: 202-225-7751
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: UT
+      class: 1
+      state_rank: junior
+      party: Republican
+      url: https://www.curtis.senate.gov
+      address: 502 Hart Senate Office Building Washington DC 20510
+      office: 502 Hart Senate Office Building
+      phone: 202-224-5251
+      contact_form: https://www.curtis.senate.gov/contact/
+- id:
+    bioguide: S001203
+    lis: S394
+    govtrack: 412742
+    votesmart: 152968
+    fec:
+      - S8MN00578
+    cspan: 111313
+    icpsr: 41706
+    wikipedia: Tina Smith
+    ballotpedia: Tina Smith
+    wikidata: Q18631509
+    google_entity_id: kg:/m/0127xvy3
+    maplight: 2253
+    opensecrets: N00042353
+    pictorial: 13389
+  name:
+    first: Tina
+    middle: Flint
+    last: Smith
+    official_full: Tina Smith
+  bio:
+    birthday: '1958-03-04'
+    gender: F
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: MN
+      class: 2
+      state_rank: junior
+      party: Democrat
+      url: https://www.smith.senate.gov
+      contact_form: https://www.smith.senate.gov/share-your-opinion/
+      address: 720 Hart Senate Office Building Washington DC 20510
+      office: 720 Hart Senate Office Building
+      phone: 202-224-5641
+- id:
+    bioguide: H001079
+    lis: S395
+    govtrack: 412743
+    votesmart: 20784
+    fec:
+      - S8MS00261
+    cspan: 113208
+    wikipedia: Cindy Hyde-Smith
+    ballotpedia: Cindy Hyde-Smith
+    wikidata: Q5120540
+    icpsr: 41707
+    google_entity_id: kg:/m/03wc2px
+    opensecrets: N00043298
+    pictorial: 13424
+  name:
+    first: Cindy
+    last: Hyde-Smith
+    official_full: Cindy Hyde-Smith
+  bio:
+    gender: F
+    birthday: '1959-05-10'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: MS
+      class: 2
+      state_rank: junior
+      party: Republican
+      url: https://www.hydesmith.senate.gov
+      contact_form: https://www.hydesmith.senate.gov/contact-senator
+      address: 528 Hart Senate Office Building Washington DC 20510
+      office: 528 Hart Senate Office Building
+      phone: 202-224-5054
+- id:
+    bioguide: H001082
+    lis: S442
+    fec:
+      - H8OK01157
+      - S6OK04247
+    govtrack: 412748
+    wikipedia: Kevin Hern
+    wikidata: Q58333614
+    opensecrets: N00040829
+    ballotpedia: Kevin Hern
+    votesmart: 180004
+    icpsr: 21760
+    google_entity_id: kg:/g/11gzqw48lf
+    pictorial: 13210
+  name:
+    first: Kevin
+    middle: R.
+    last: Hern
+    official_full: Kevin Hern
+  bio:
+    gender: M
+    birthday: '1961-12-04'
+  leadership_roles:
+    - title: House Republican Policy Committee Chair
+      chamber: house
+      start: '2025-01-03'
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: OK
+      district: 1
+      party: Republican
+      url: https://hern.house.gov
+      address: 1019 Longworth House Office Building Washington DC 20515-3601
+      office: 1019 Longworth House Office Building
+      phone: 202-225-2211
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: OK
+      district: 1
+      party: Republican
+      url: https://hern.house.gov
+      address: 1019 Longworth House Office Building Washington DC 20515-3601
+      office: 1019 Longworth House Office Building
+      phone: 202-225-2211
+    - type: rep
+      start: '2025-01-03'
+      end: '2026-11-30'
+      state: OK
+      district: 1
+      party: Republican
+      url: https://hern.house.gov
+      address: 171 Cannon House Office Building Washington DC 20515-3601
+      office: 171 Cannon House Office Building
+      phone: 202-225-2211
+    - type: sen
+      start: '2026-11-30'
+      end: '2027-01-03'
+      how: special-election
+      state: OK
+      class: 2
+      party: Republican
+      state_rank: junior
+      url: https://www.hern.senate.gov
+      address: 142 Hart Senate Office Building Washington DC 20510
+      office: 142 Hart Senate Office Building
+      phone: 202-224-4721
+- id:
+    bioguide: S001208
+    lis: S436
+    fec:
+      - H8MI08102
+      - S4MI00470
+    govtrack: 412784
+    wikipedia: Elissa Slotkin
+    wikidata: Q30323721
+    opensecrets: N00041357
+    votesmart: 181080
+    ballotpedia: Elissa Slotkin
+    icpsr: 21965
+    google_entity_id: kg:/g/11dfr3z7r1
+    pictorial: 13100
+  name:
+    first: Elissa
+    last: Slotkin
+    official_full: Elissa Slotkin
+  bio:
+    gender: F
+    birthday: '1976-07-10'
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: MI
+      district: 8
+      party: Democrat
+      url: https://slotkin.house.gov
+      address: 1210 Longworth House Office Building Washington DC 20515-2208
+      office: 1210 Longworth House Office Building
+      phone: 202-225-4872
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: MI
+      district: 7
+      party: Democrat
+      url: https://slotkin.house.gov
+      address: 2245 Rayburn House Office Building Washington DC 20515-2207
+      office: 2245 Rayburn House Office Building
+      phone: 202-225-4872
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: MI
+      class: 1
+      state_rank: junior
+      party: Democrat
+      url: https://www.slotkin.senate.gov
+      address: 291 Russell Senate Office Building Washington DC 20510
+      office: 291 Russell Senate Office Building
+      phone: 202-224-4822
+      contact_form: https://www.slotkin.senate.gov/contact/
+- id:
+    bioguide: K000394
+    lis: S426
+    fec:
+      - H8NJ03206
+      - S4NJ00466
+    govtrack: 412797
+    wikipedia: Andy Kim
+    wikidata: Q55639180
+    opensecrets: N00041370
+    icpsr: 21937
+    google_entity_id: kg:/g/11f730yxds
+    ballotpedia: Andrew Kim (New Jersey)
+    votesmart: 179640
+    pictorial: 13152
+  name:
+    first: Andy
+    last: Kim
+    official_full: Andy Kim
+  bio:
+    gender: M
+    birthday: '1982-07-12'
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: NJ
+      district: 3
+      party: Democrat
+      url: https://kim.house.gov
+      address: 2444 Rayburn House Office Building Washington DC 20515-3003
+      office: 2444 Rayburn House Office Building
+      phone: 202-225-4765
+    - type: rep
+      start: '2023-01-03'
+      end: '2024-12-08'
+      state: NJ
+      district: 3
+      party: Democrat
+      url: https://kim.house.gov
+      address: 2444 Rayburn House Office Building Washington DC 20515-3003
+      office: 2444 Rayburn House Office Building
+      phone: 202-225-4765
+    - type: sen
+      start: '2024-12-09'
+      end: '2025-01-03'
+      state: NJ
+      class: 1
+      state_rank: junior
+      party: Democrat
+      url: https://www.kim.senate.gov
+      contact_form: https://www.kim.senate.gov/
+      address: B40D Dirksen Senate Office Building Washington DC 20510
+      office: B40d Dirksen Senate Office Building
+      phone: 202-224-4744
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: NJ
+      class: 1
+      state_rank: junior
+      party: Democrat
+      url: https://www.kim.senate.gov
+      address: 520 Hart Senate Office Building Washington DC 20510
+      office: 520 Hart Senate Office Building
+      phone: 202-224-4744
+      contact_form: https://www.kim.senate.gov/contact/
+- id:
+    bioguide: S001217
+    lis: S404
+    fec:
+      - S8FL00273
+    govtrack: 412838
+    opensecrets: N00043290
+    wikipedia: Rick Scott
+    wikidata: Q439729
+    ballotpedia: Rick Scott
+    google_entity_id: kg:/m/0btx2g
+    votesmart: 124204
+    icpsr: 41903
+    pictorial: 13391
+  name:
+    first: Rick
+    last: Scott
+    official_full: Rick Scott
+  bio:
+    gender: M
+    birthday: '1952-12-01'
+  terms:
+    - type: sen
+      start: '2019-01-08'
+      end: '2025-01-03'
+      state: FL
+      class: 1
+      party: Republican
+      state_rank: junior
+      url: https://www.rickscott.senate.gov
+      address: 110 Hart Senate Office Building Washington DC 20510
+      office: 110 Hart Senate Office Building
+      phone: 202-224-5274
+      contact_form: https://www.rickscott.senate.gov/contact/contact
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: FL
+      class: 1
+      state_rank: senior
+      party: Republican
+      url: https://www.rickscott.senate.gov
+      contact_form: https://www.rickscott.senate.gov/contact/contact
+      address: 110 Hart Senate Office Building Washington DC 20510
+      office: 110 Hart Senate Office Building
+      phone: 202-224-5274
+      fax: 202-228-4535
+- id:
+    bioguide: H001089
+    fec:
+      - S8MO00160
+    govtrack: 412840
+    opensecrets: N00041620
+    wikipedia: Josh Hawley
+    wikidata: Q23020745
+    ballotpedia: Josh Hawley
+    lis: S399
+    google_entity_id: kg:/g/11bwy_95zy
+    votesmart: 169716
+    icpsr: 41901
+    pictorial: 13427
+  name:
+    first: Joshua
+    nickname: Josh
+    last: Hawley
+    official_full: Josh Hawley
+  bio:
+    gender: M
+    birthday: '1979-12-31'
+  terms:
+    - type: sen
+      start: '2019-01-03'
+      end: '2025-01-03'
+      state: MO
+      class: 1
+      party: Republican
+      state_rank: senior
+      url: https://www.hawley.senate.gov
+      address: 115 Russell Senate Office Building Washington DC 20510
+      office: 115 Russell Senate Office Building
+      phone: 202-224-6154
+      contact_form: https://www.hawley.senate.gov/contact-senator-hawley
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: MO
+      class: 1
+      state_rank: senior
+      party: Republican
+      url: https://www.hawley.senate.gov
+      contact_form: https://www.hawley.senate.gov/contact-senator-hawley
+      address: 381 Russell Senate Office Building Washington DC 20510
+      office: 381 Russell Senate Office Building
+      phone: 202-224-6154
+- id:
+    bioguide: K000377
+    lis: S406
+    fec:
+      - S0AZ00350
+    govtrack: 456794
+    opensecrets: N00044223
+    wikipedia: Mark Kelly
+    wikidata: Q357510
+    ballotpedia: Mark Kelly
+    votesmart: 190594
+    pictorial: 13430
+  name:
+    first: Mark
+    last: Kelly
+    official_full: Mark Kelly
+  bio:
+    gender: M
+    birthday: '1964-02-21'
+  terms:
+    - type: sen
+      start: '2020-12-02'
+      end: '2023-01-03'
+      how: special-election
+      state: AZ
+      class: 3
+      party: Democrat
+      state_rank: junior
+      url: https://www.kelly.senate.gov
+      contact_form: https://www.kelly.senate.gov
+      address: 516 Hart Senate Office Building Washington DC 20510
+      office: 516 Hart Senate Office Building
+      phone: 202-224-2235
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: AZ
+      class: 3
+      state_rank: senior
+      party: Democrat
+      url: https://www.kelly.senate.gov
+      contact_form: https://www.kelly.senate.gov/contact/contact-form/
+      address: 516 Hart Senate Office Building Washington DC 20510
+      office: 516 Hart Senate Office Building
+      phone: 202-224-2235
+- id:
+    bioguide: L000571
+    lis: S410
+    thomas: '01960'
+    govtrack: 412294
+    opensecrets: N00029788
+    votesmart: 15546
+    fec:
+      - H8WY00148
+      - S0WY00137
+    cspan: 1031365
+    wikipedia: Cynthia Lummis
+    house_history: 17319
+    ballotpedia: Cynthia Lummis
+    maplight: 776
+    icpsr: 20953
+    wikidata: Q456064
+    google_entity_id: kg:/m/02qvjv3
+    pictorial: 13361
+  name:
+    first: Cynthia
+    middle: M.
+    last: Lummis
+    official_full: Cynthia M. Lummis
+  bio:
+    gender: F
+    birthday: '1954-09-10'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: WY
+      class: 2
+      state_rank: junior
+      party: Republican
+      url: https://www.lummis.senate.gov
+      contact_form: https://www.lummis.senate.gov/contact/contact-form/
+      address: 127A Russell Senate Office Building Washington DC 20510
+      office: 127a Russell Senate Office Building
+      phone: 202-224-3424
+- id:
+    bioguide: T000278
+    lis: S412
+    fec:
+      - S0AL00230
+    opensecrets: N00044434
+    govtrack: 456796
+    wikidata: Q7819948
+    wikipedia: Tommy Tuberville
+    google_entity_id: kg:/m/04tmr4
+    votesmart: 188306
+    ballotpedia: Tommy Tuberville
+    pictorial: 13365
+  name:
+    first: Tommy
+    middle: Hawley
+    last: Tuberville
+    official_full: Tommy Tuberville
+  bio:
+    gender: M
+    birthday: '1954-09-18'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: AL
+      class: 2
+      state_rank: senior
+      party: Republican
+      url: https://www.tuberville.senate.gov
+      contact_form: https://www.tuberville.senate.gov/contact/contact-form/
+      address: 455 Russell Senate Office Building Washington DC 20510
+      office: 455 Russell Senate Office Building
+      phone: 202-224-4124
+      fax: 202-225-0562
+- id:
+    bioguide: H000273
+    lis: S408
+    fec:
+      - S0CO00575
+    opensecrets: N00044206
+    govtrack: 456797
+    wikidata: Q430518
+    wikipedia: John Hickenlooper
+    google_entity_id: kg:/m/04g_1z
+    ballotpedia: John Hickenlooper
+    pictorial: 13433
+  name:
+    first: John
+    middle: Wright
+    last: Hickenlooper
+    official_full: John W. Hickenlooper
+  bio:
+    gender: M
+    birthday: '1952-02-07'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: CO
+      class: 2
+      state_rank: junior
+      party: Democrat
+      url: https://www.hickenlooper.senate.gov
+      contact_form: https://www.hickenlooper.senate.gov/contact/
+      address: 316 Hart Senate Office Building Washington DC 20510
+      office: 316 Hart Senate Office Building
+      phone: 202-224-5941
+      fax: 202-224-3115
+- id:
+    bioguide: H000601
+    lis: S407
+    fec:
+      - S0TN00169
+    opensecrets: N00045369
+    govtrack: 456798
+    wikidata: Q27734214
+    wikipedia: Bill Hagerty
+    google_entity_id: kg:/g/11c1xp6h9v
+    votesmart: 128466
+    ballotpedia: Bill Hagerty
+    pictorial: 13411
+  name:
+    first: Bill
+    middle: Francis
+    last: Hagerty
+    official_full: Bill Hagerty
+  bio:
+    gender: M
+    birthday: '1959-08-14'
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2027-01-03'
+      state: TN
+      class: 2
+      state_rank: junior
+      party: Republican
+      url: https://www.hagerty.senate.gov
+      contact_form: https://www.hagerty.senate.gov/email-me/
+      address: 251 Russell Senate Office Building Washington DC 20510
+      office: 251 Russell Senate Office Building
+      phone: 202-224-4944
+- id:
+    bioguide: P000145
+    lis: S413
+    fec:
+      - S2CA00955
+    opensecrets: N00047888
+    govtrack: 456856
+    wikipedia: Alex Padilla
+    wikidata: Q4717593
+    ballotpedia: Alex Padilla
+    votesmart: 59742
+    pictorial: 13341
+  name:
+    first: Alejandro
+    nickname: Alex
+    last: Padilla
+    official_full: Alex Padilla
+  bio:
+    gender: M
+    birthday: '1973-03-22'
+  terms:
+    - type: sen
+      start: '2022-12-22'
+      end: '2023-01-03'
+      how: special-election
+      state: CA
+      class: 3
+      party: Democrat
+      state_rank: junior
+      address: 112 Hart Senate Office Building Washington DC 20510
+      office: 112 Hart Senate Office Building
+      phone: 202-224-3553
+      url: https://www.padilla.senate.gov
+      contact_form: https://www.padilla.senate.gov/contact/
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: CA
+      class: 3
+      state_rank: senior
+      party: Democrat
+      url: https://www.padilla.senate.gov
+      contact_form: https://www.padilla.senate.gov/contact/
+      address: 331 Hart Senate Office Building Washington DC 20510
+      office: 331 Hart Senate Office Building
+      phone: 202-224-3553
+- id:
+    bioguide: O000174
+    lis: S414
+    fec:
+      - H8GA06195
+      - S8GA00180
+    opensecrets: N00040675
+    govtrack: 456857
+    wikipedia: Jon Ossoff
+    wikidata: Q28839536
+    ballotpedia: Jon Ossoff
+    votesmart: 176134
+    google_entity_id: kg:/g/11g6njlbw2
+    pictorial: 13342
+  name:
+    first: Jon
+    last: Ossoff
+    official_full: Jon Ossoff
+  bio:
+    gender: M
+    birthday: '1987-02-16'
+  terms:
+    - type: sen
+      start: '2021-01-20'
+      end: '2027-01-03'
+      state: GA
+      class: 2
+      party: Democrat
+      state_rank: senior
+      address: 317 Hart Senate Office Building Washington DC 20510
+      office: 317 Hart Senate Office Building
+      phone: 202-224-3521
+      url: https://www.ossoff.senate.gov
+      contact_form: https://www.ossoff.senate.gov/contact-us/
+- id:
+    bioguide: W000790
+    lis: S415
+    fec:
+      - S0GA00559
+    opensecrets: N00046489
+    govtrack: 456858
+    wikipedia: Raphael Warnock
+    wikidata: Q84146599
+    ballotpedia: Raphael Warnock
+    votesmart: 189794
+    google_entity_id: kg:/g/11b5lw9q73
+    pictorial: 13377
+  name:
+    first: Raphael
+    middle: Gamaliel
+    last: Warnock
+    official_full: Raphael G. Warnock
+  bio:
+    gender: M
+    birthday: '1969-07-23'
+  terms:
+    - type: sen
+      start: '2021-01-20'
+      end: '2023-01-03'
+      how: special-election
+      state: GA
+      class: 3
+      party: Democrat
+      state_rank: junior
+      address: 388 Russell Senate Office Building Washington DC 20510
+      office: 388 Russell Senate Office Building
+      phone: 202-224-3643
+      url: https://www.warnock.senate.gov
+      contact_form: https://www.warnock.senate.gov/contact/
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: GA
+      class: 3
+      state_rank: junior
+      party: Democrat
+      url: https://www.warnock.senate.gov
+      contact_form: https://www.warnock.senate.gov/contact/
+      address: 717 Hart Senate Office Building Washington DC 20510
+      office: 717 Hart Senate Office Building
+      phone: 202-224-3643
+      fax: 202-228-0724
+- id:
+    bioguide: B001319
+    lis: S416
+    fec:
+      - S2AL00145
+    govtrack: 456874
+    opensecrets: N00048812
+    wikidata: Q111285444
+    wikipedia: Katie Britt
+    google_entity_id: kg:/g/11rfpf26r8
+    ballotpedia: Katie Britt
+    votesmart: 201704
+    pictorial: 13393
+  name:
+    first: Katie
+    middle: Elizabeth
+    last: Britt
+    official_full: Katie Boyd Britt
+  bio:
+    gender: F
+    birthday: '1982-02-02'
+  terms:
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: AL
+      class: 3
+      state_rank: junior
+      party: Republican
+      url: https://www.britt.senate.gov
+      contact_form: https://www.britt.senate.gov/contact/
+      address: 416 Russell Senate Office Building Washington DC 20510
+      office: 416 Russell Senate Office Building
+      phone: 202-224-5744
+- id:
+    bioguide: S001227
+    lis: S420
+    fec:
+      - S2MO00544
+    govtrack: 456875
+    opensecrets: N00048414
+    wikidata: Q5387455
+    wikipedia: Eric Schmitt
+    ballotpedia: Eric Schmitt
+    votesmart: 104474
+    pictorial: 13416
+  name:
+    first: Eric
+    middle: Stephen
+    last: Schmitt
+    official_full: Eric Schmitt
+  bio:
+    gender: M
+    birthday: '1975-06-20'
+  terms:
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: MO
+      class: 3
+      state_rank: junior
+      party: Republican
+      url: https://www.schmitt.senate.gov
+      contact_form: https://www.schmitt.senate.gov/contact/
+      address: 404 Russell Senate Office Building Washington DC 20510
+      office: 404 Russell Senate Office Building
+      phone: 202-224-5721
+- id:
+    bioguide: F000479
+    lis: S418
+    fec:
+      - S6PA00274
+    govtrack: 456877
+    opensecrets: N00038201
+    wikidata: Q3181500
+    wikipedia: John Fetterman
+    votesmart: 166286
+    ballotpedia: John Fetterman
+    pictorial: 13366
+  name:
+    first: John
+    middle: Karl
+    last: Fetterman
+    official_full: John Fetterman
+  bio:
+    gender: M
+    birthday: '1969-08-15'
+  terms:
+    - type: sen
+      start: '2023-01-03'
+      end: '2029-01-03'
+      state: PA
+      class: 3
+      state_rank: senior
+      party: Democrat
+      url: https://www.fetterman.senate.gov
+      contact_form: https://www.fetterman.senate.gov/contact/
+      address: 142 Russell Senate Office Building Washington DC 20510
+      office: 142 Russell Senate Office Building
+      phone: 202-224-4254
+- id:
+    bioguide: K000401
+    fec:
+      - H2CA03157
+    govtrack: 456881
+    opensecrets: N00050259
+    wikidata: Q27987136
+    wikipedia: Kevin Kiley (politician)
+    google_entity_id: kg:/g/11c5qpst__
+    votesmart: 169303
+    ballotpedia: Kevin Kiley
+    pictorial: 12917
+  name:
+    first: Kevin
+    middle: Patrick
+    last: Kiley
+    official_full: Kevin Kiley
+  bio:
+    gender: M
+    birthday: '1985-01-30'
+  terms:
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: CA
+      district: 3
+      party: Republican
+      url: https://kiley.house.gov
+      address: 1032 Longworth House Office Building Washington DC 20515-0503
+      office: 1032 Longworth House Office Building
+      phone: 202-225-2523
+    - type: rep
+      start: '2025-01-03'
+      end: '2027-01-03'
+      state: CA
+      district: 3
+      party: Independent
+      caucus: Republican
+      party_affiliations:
+        - start: '2025-01-03'
+          end: '2026-03-08'
+          party: Republican
+        - start: '2026-03-09'
+          end: '2027-01-03'
+          party: Independent
+          caucus: Republican
+      url: https://kiley.house.gov
+      address: 2445 Rayburn House Office Building Washington DC 20515-0503
+      office: 2445 Rayburn House Office Building
+      phone: 202-225-2523
+- id:
+    bioguide: R000618
+    lis: S423
+    fec:
+      - S6NE00129
+    govtrack: 456952
+    opensecrets: N00027695
+    wikidata: Q6106781
+    wikipedia: Pete Ricketts
+    votesmart: 57777
+    cspan: 61233
+    ballotpedia: Pete Ricketts
+    pictorial: 13381
+  name:
+    first: Pete
+    last: Ricketts
+    official_full: Pete Ricketts
+  bio:
+    gender: M
+    birthday: '1964-08-19'
+  terms:
+    - type: sen
+      start: '2023-01-23'
+      end: '2024-11-05'
+      how: appointment
+      end-type: special-election
+      state: NE
+      class: 2
+      state_rank: junior
+      party: Republican
+      url: https://www.ricketts.senate.gov
+      address: 139 Russell Senate Office Building Washington DC 20510
+      office: 139 Russell Senate Office Building
+      phone: 202-224-4224
+      contact_form: https://www.ricketts.senate.gov/contact/
+    - type: sen
+      start: '2024-11-05'
+      end: '2027-01-03'
+      how: special-election
+      state: NE
+      class: 2
+      state_rank: junior
+      party: Republican
+      url: https://www.ricketts.senate.gov
+      address: 139 Russell Senate Office Building Washington DC 20510
+      office: 139 Russell Senate Office Building
+      phone: 202-224-4224
+      contact_form: https://www.ricketts.senate.gov/contact/
+- id:
+    bioguide: A000382
+    lis: S428
+    fec:
+      - S4MD00327
+    govtrack: 456965
+    opensecrets: N00053033
+    wikipedia: Angela Alsobrooks
+    wikidata: Q58755148
+    votesmart: 212637
+    ballotpedia: Angela Alsobrooks
+    google_entity_id: kg:/g/11fhksj8jt
+  name:
+    first: Angela
+    middle: Deneece
+    last: Alsobrooks
+    official_full: Angela D. Alsobrooks
+  bio:
+    gender: F
+    birthday: '1971-02-23'
+  terms:
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: MD
+      class: 1
+      state_rank: junior
+      party: Democrat
+      url: https://alsobrooks.senate.gov
+      contact_form: https://www.alsobrooks.senate.gov/contact/
+      address: 374 Russell Senate Office Building Washington DC 20510
+      office: 374 Russell Senate Office Building
+      phone: 202-224-4524
+- id:
+    bioguide: S001232
+    lis: S435
+    fec:
+      - S4MT00183
+    govtrack: 456966
+    opensecrets: N00053174
+    wikipedia: Tim Sheehy
+    wikidata: Q124433916
+    votesmart: 215303
+    ballotpedia: Tim Sheehy
+    google_entity_id: kg:/g/11f_jbs1jf
+  name:
+    first: Tim
+    middle: Patrick
+    last: Sheehy
+    official_full: Tim Sheehy
+  bio:
+    gender: M
+    birthday: '1985-11-18'
+  terms:
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: MT
+      class: 1
+      state_rank: junior
+      party: Republican
+      url: https://www.sheehy.senate.gov
+      address: 124 Russell Senate Office Building Washington DC 20510
+      office: 124 Russell Senate Office Building
+      phone: 202-224-2644
+      contact_form: https://www.sheehy.senate.gov/contact/
+- id:
+    bioguide: M001242
+    lis: S434
+    fec:
+      - S4OH00192
+    govtrack: 456967
+    opensecrets: N00048437
+    wikipedia: Bernie Moreno
+    wikidata: Q124858476
+    votesmart: 201791
+    ballotpedia: Bernie Moreno
+    google_entity_id: kg:/g/11r97h3rzn
+  name:
+    first: Bernie
+    last: Moreno
+    official_full: Bernie Moreno
+  bio:
+    gender: M
+    birthday: '1967-02-14'
+  terms:
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: OH
+      class: 1
+      state_rank: senior
+      party: Republican
+      url: https://www.moreno.senate.gov
+      address: 284 Russell Senate Office Building Washington DC 20510
+      office: 284 Russell Senate Office Building
+      phone: 202-224-2315
+      contact_form: https://www.moreno.senate.gov/contact/
+- id:
+    bioguide: M001243
+    lis: S433
+    fec:
+      - S2PA00661
+    govtrack: 456968
+    opensecrets: N00050244
+    wikipedia: Dave McCormick
+    wikidata: Q5234544
+    ballotpedia: David McCormick (Pennsylvania)
+  name:
+    first: Dave
+    middle: Harold
+    last: McCormick
+    official_full: David McCormick
+  bio:
+    gender: M
+    birthday: '1965-08-17'
+  terms:
+    - type: sen
+      start: '2025-01-03'
+      end: '2031-01-03'
+      state: PA
+      class: 1
+      state_rank: junior
+      party: Republican
+      url: https://mccormick.senate.gov
+      contact_form: https://www.mccormick.senate.gov/contact/
+      address: 702 Hart Senate Office Building Washington DC 20510
+      office: 702 Hart Senate Office Building
+      phone: 202-224-6324
+- id:
+    bioguide: J000312
+    lis: S437
+    fec:
+      - S4WV00332
+    govtrack: 456969
+    opensecrets: N00053062
+    wikipedia: Jim Justice
+    wikidata: Q20684288
+  name:
+    first: Jim
+    middle: Conley
+    last: Justice
+    suffix: II
+    official_full: James C. Justice
+  bio:
+    gender: M
+    birthday: '1951-04-27'
+  terms:
+    - type: sen
+      start: '2025-01-14'
+      end: '2031-01-03'
+      state: WV
+      class: 1
+      state_rank: junior
+      party: Republican
+      url: https://www.justice.senate.gov
+      address: 509 Hart Senate Office Building Washington DC 20510
+      office: 509 Hart Senate Office Building
+      phone: 202-224-3954
+      contact_form: https://www.justice.senate.gov/contact/
+- id:
+    bioguide: H001104
+    lis: S438
+    govtrack: 457032
+    fec:
+      - S6OH00304
+    wikipedia: Jon Husted
+    wikidata: Q6270269
+    votesmart: 45796
+    ballotpedia: Jon Husted
+  name:
+    first: Jon
+    middle: Allen
+    last: Husted
+    official_full: Jon Husted
+  bio:
+    gender: M
+    birthday: '1967-08-25'
+  terms:
+    - type: sen
+      start: '2025-01-21'
+      end: '2026-12-15'
+      how: appointment
+      end-type: special-election
+      state: OH
+      class: 3
+      party: Republican
+      state_rank: junior
+      url: https://www.husted.senate.gov
+      address: 304 Russell Senate Office Building Washington DC 20510
+      office: 304 Russell Senate Office Building
+      phone: 202-224-3353
+      contact_form: https://www.husted.senate.gov/contact/
+- id:
+    bioguide: M001244
+    lis: S439
+    govtrack: 457033
+    fec:
+      - S6FL00640
+    wikipedia: Ashley Moody
+    wikidata: Q58333626
+    votesmart: 183198
+    ballotpedia: Ashley B. Moody
+    google_entity_id: kg:/g/11gzrp7jtr
+  name:
+    first: Ashley
+    middle: Brooke
+    last: Moody
+    official_full: Ashley Moody
+  bio:
+    gender: F
+    birthday: '1975-03-28'
+  terms:
+    - type: sen
+      start: '2025-01-21'
+      end: '2026-11-03'
+      how: appointment
+      end-type: special-election
+      state: FL
+      class: 3
+      party: Republican
+      state_rank: junior
+      url: https://www.moody.senate.gov
+      address: 387 Russell Senate Office Building Washington DC 20510
+      office: 387 Russell Senate Office Building
+      phone: 202-224-3041
+    - type: sen
+      start: '2026-11-04'
+      end: '2029-01-03'
+      how: special-election
+      state: FL
+      class: 3
+      party: Republican
+      state_rank: junior
+      url: https://www.moody.senate.gov
+      address: 387 Russell Senate Office Building Washington DC 20510
+      office: 387 Russell Senate Office Building
+      phone: 202-224-3041
+      contact_form: https://www.moody.senate.gov/contact-us/
+- id:
+    bioguide: G000608
+    lis: S441
+    govtrack: 457044
+    wikipedia: Darline Graham Nordone
+    wikidata: Q140537772
+  name:
+    first: Darline
+    last: Graham Nordone
+    official_full: Darline Graham
+  bio:
+    gender: F
+    birthday: '1964-06-12'
+  terms:
+    - type: sen
+      start: '2026-07-14'
+      end: '2027-01-03'
+      how: appointment
+      state: SC
+      class: 2
+      state_rank: junior
+      party: Republican
+      address: 211 Russell Senate Office Building Washington DC 20510
+      office: 211 Russell Senate Office Building
+      phone: 202-224-5972
+      url: https://www.dgraham.senate.gov

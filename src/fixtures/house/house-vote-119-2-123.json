@@ -1,0 +1,61 @@
+{
+  "houseRollCallVote": {
+    "amendmentAuthor": "Austin Scott of Georgia Amendment",
+    "amendmentNumber": "175",
+    "amendmentType": "HAMDT",
+    "congress": 119,
+    "identifier": 11922026123,
+    "legislationNumber": "1175",
+    "legislationType": "HRES",
+    "legislationUrl": "https://www.congress.gov/amendment/119/house-amendment/175",
+    "result": "Failed",
+    "rollCallNumber": 123,
+    "sessionNumber": 2,
+    "sourceDataURL": "https://clerk.house.gov/evs/2026/roll123.xml",
+    "startDate": "2026-04-17T01:22:00-04:00",
+    "updateDate": "2026-04-18T01:09:14-04:00",
+    "votePartyTotal": [
+      {
+        "nayTotal": 12,
+        "notVotingTotal": 9,
+        "party": {
+          "name": "Republican",
+          "type": "R"
+        },
+        "presentTotal": 0,
+        "voteParty": "R",
+        "yeaTotal": 196
+      },
+      {
+        "nayTotal": 208,
+        "notVotingTotal": 2,
+        "party": {
+          "name": "Democrat",
+          "type": "D"
+        },
+        "presentTotal": 0,
+        "voteParty": "D",
+        "yeaTotal": 3
+      },
+      {
+        "nayTotal": 0,
+        "notVotingTotal": 0,
+        "party": {
+          "name": "Independent",
+          "type": "I"
+        },
+        "presentTotal": 0,
+        "voteParty": "I",
+        "yeaTotal": 1
+      }
+    ],
+    "voteQuestion": "On Agreeing to the Amendment",
+    "voteType": "Yea-and-Nay"
+  },
+  "request": {
+    "congress": "119",
+    "contentType": "application/json",
+    "format": "json",
+    "session": "2"
+  }
+}

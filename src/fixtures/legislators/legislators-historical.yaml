@@ -1,0 +1,285 @@
+# Trimmed copy of unitedstates/congress-legislators legislators-historical.yaml (2026-12-05): 119th-Congress senators plus a few House members; terms before 2023 dropped.
+- id:
+    bioguide: V000137
+    lis: S421
+    fec:
+      - S2OH00436
+    govtrack: 456876
+    opensecrets: N00048832
+    wikidata: Q28935729
+    wikipedia: JD Vance
+    google_entity_id: kg:/g/11c6v_wj1r
+    ballotpedia: J.D. Vance
+    pictorial: 13348
+    votesmart: 201794
+  name:
+    first: James David
+    nickname: J.D.
+    last: Vance
+    official_full: J.D. Vance
+  bio:
+    gender: M
+    birthday: '1984-08-02'
+  terms:
+    - type: sen
+      start: '2023-01-03'
+      end: '2025-01-09'
+      state: OH
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.vance.senate.gov
+      contact_form: https://www.vance.senate.gov/contact/
+      address: 288 Russell Senate Office Building Washington DC 20510
+      office: 288 Russell Senate Office Building
+      phone: 202-224-3353
+- id:
+    bioguide: R000595
+    thomas: '02084'
+    lis: S350
+    govtrack: 412491
+    opensecrets: N00030612
+    votesmart: 1601
+    fec:
+      - S0FL00338
+    cspan: 87599
+    wikipedia: Marco Rubio
+    ballotpedia: Marco Rubio
+    maplight: 1496
+    icpsr: 41102
+    wikidata: Q324546
+    google_entity_id: kg:/m/0dpr5f
+    pictorial: 13379
+  name:
+    first: Marco
+    last: Rubio
+    official_full: Marco Rubio
+  bio:
+    birthday: '1971-05-28'
+    gender: M
+  terms:
+    - type: sen
+      start: '2017-01-03'
+      end: '2023-01-03'
+      state: FL
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.rubio.senate.gov
+      rss_url: http://www.rubio.senate.gov/public/?a=rss.feed
+      address: 284 Russell Senate Office Building Washington DC 20510
+      office: 284 Russell Senate Office Building
+      phone: 202-224-3041
+      contact_form: https://www.rubio.senate.gov/public/index.cfm/contact
+      fax: 202-228-0285
+    - type: sen
+      start: '2023-01-03'
+      end: '2025-01-20'
+      state: FL
+      class: 3
+      state_rank: senior
+      party: Republican
+      url: https://www.rubio.senate.gov
+      rss_url: http://www.rubio.senate.gov/public/?a=rss.feed
+      contact_form: https://www.rubio.senate.gov/public/index.cfm/contact
+      address: 284 Russell Senate Office Building Washington DC 20510
+      office: 284 Russell Senate Office Building
+      phone: 202-224-3041
+- id:
+    bioguide: W000823
+    fec:
+      - H8FL06148
+    govtrack: 412764
+    wikipedia: Mike Waltz
+    wikidata: Q55386653
+    opensecrets: N00042403
+    icpsr: 21981
+    google_entity_id: kg:/g/11f50xlkjm
+    ballotpedia: Michael Waltz
+    votesmart: 182261
+    pictorial: 12987
+  name:
+    first: Michael
+    last: Waltz
+    official_full: Michael Waltz
+  bio:
+    gender: M
+    birthday: '1974-01-31'
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: FL
+      district: 6
+      party: Republican
+      url: https://waltz.house.gov
+      address: 213 Cannon House Office Building Washington DC 20515-0906
+      office: 213 Cannon House Office Building
+      phone: 202-225-2706
+    - type: rep
+      start: '2023-01-03'
+      end: '2025-01-03'
+      state: FL
+      district: 6
+      party: Republican
+      url: https://waltz.house.gov
+      address: 244 Cannon House Office Building Washington DC 20515-0906
+      office: 244 Cannon House Office Building
+      phone: 202-225-2706
+    - type: rep
+      start: '2025-01-03'
+      end: '2025-01-20'
+      state: FL
+      district: 6
+      party: Republican
+      url: https://clerk.house.gov
+      address: 244 Cannon House Office Building Washington DC 20515-0906
+      office: 244 Cannon House Office Building
+      phone: 202-225-2706
+- id:
+    bioguide: T000489
+    fec:
+      - H4TX18237
+    govtrack: 457022
+    wikipedia: Sylvester Turner
+    wikidata: Q16751186
+    votesmart: 8018
+    ballotpedia: Sylvester Turner
+  name:
+    first: Sylvester
+    last: Turner
+    official_full: Sylvester Turner
+  bio:
+    gender: M
+    birthday: '1954-09-27'
+  terms:
+    - type: rep
+      start: '2025-01-03'
+      end: '2025-03-04'
+      state: TX
+      district: 18
+      party: Democrat
+      address: 1318 Longworth House Office Building Washington DC 20515-4318
+      office: 1318 Longworth House Office Building
+      phone: 202-225-3816
+      url: https://sylvesterturner.house.gov
+- id:
+    govtrack: 412568
+    bioguide: M001190
+    thomas: '02156'
+    lis: S419
+    cspan: 1034045
+    votesmart: 135898
+    wikipedia: Markwayne Mullin
+    fec:
+      - H2OK02083
+      - S2OK00186
+    opensecrets: N00033410
+    ballotpedia: Markwayne Mullin
+    maplight: 1792
+    icpsr: 21355
+    wikidata: Q3448772
+    google_entity_id: kg:/m/0lq78pn
+    pictorial: 13425
+  name:
+    first: Markwayne
+    last: Mullin
+    official_full: Markwayne Mullin
+  bio:
+    gender: M
+    birthday: '1977-07-26'
+  terms:
+    - type: rep
+      start: '2021-01-03'
+      end: '2023-01-03'
+      state: OK
+      district: 2
+      party: Republican
+      url: https://mullin.house.gov
+      rss_url: http://mullin.house.gov/news/rss.aspx
+      address: 2421 Rayburn House Office Building Washington DC 20515-3602
+      office: 2421 Rayburn House Office Building
+      phone: 202-225-2701
+    - type: sen
+      start: '2023-01-03'
+      end: '2026-03-23'
+      state: OK
+      class: 2
+      state_rank: junior
+      party: Republican
+      url: https://www.mullin.senate.gov
+      contact_form: https://www.mullin.senate.gov/contact/
+      address: 330 Hart Senate Office Building Washington DC 20510
+      office: 330 Hart Senate Office Building
+      phone: 202-224-4721
+- id:
+    bioguide: G000359
+    thomas: '00452'
+    lis: S293
+    govtrack: 300047
+    opensecrets: N00009975
+    votesmart: 21992
+    fec:
+      - S0SC00149
+      - H4SC03087
+    cspan: 36782
+    wikipedia: Lindsey Graham
+    house_history: 14015
+    ballotpedia: Lindsey Graham
+    maplight: 569
+    icpsr: 29566
+    wikidata: Q22212
+    google_entity_id: kg:/m/01_pdg
+    pictorial: 13440
+  name:
+    first: Lindsey
+    middle: O.
+    last: Graham
+    official_full: Lindsey Graham
+  bio:
+    birthday: '1955-07-09'
+    gender: M
+  terms:
+    - type: sen
+      start: '2021-01-03'
+      end: '2026-07-11'
+      state: SC
+      class: 2
+      state_rank: senior
+      party: Republican
+      url: https://www.lgraham.senate.gov/public
+      rss_url: http://www.lgraham.senate.gov/public/index.cfm?FuseAction=Rss.Feed
+      contact_form: https://www.lgraham.senate.gov/public/index.cfm/e-mail-senator-graham
+      address: 211 Russell Senate Office Building Washington DC 20510
+      office: 211 Russell Senate Office Building
+      phone: 202-224-5972
+- id:
+    bioguide: A000383
+    lis: S440
+    govtrack: 457040
+    wikipedia: Alan S. Armstrong
+    wikidata: Q138781196
+    ballotpedia: Alan Armstrong
+    votesmart: 237497
+  name:
+    first: Alan
+    last: Armstrong
+    official_full: Alan Armstrong
+  bio:
+    gender: M
+    birthday: '1962-07-11'
+  terms:
+    - type: sen
+      start: '2026-03-24'
+      end: '2026-11-30'
+      how: appointment
+      end-type: special-election
+      state: OK
+      class: 2
+      party: Republican
+      state_rank: junior
+      url: https://www.armstrong.senate.gov
+      address: 330 Hart Senate Office Building Washington DC 20510
+      office: 330 Hart Senate Office Building
+      phone: 202-224-4721
+      fax: 202-228-0380
