@@ -13,6 +13,14 @@
     "./types": {
       "types": "./dist/src/types.d.ts",
       "import": "./dist/src/types.js"
+    },
+    "./model": {
+      "types": "./dist/src/model/index.d.ts",
+      "import": "./dist/src/model/index.js"
+    },
+    "./zod": {
+      "types": "./dist/src/model/types.zod.d.ts",
+      "import": "./dist/src/model/types.zod.js"
     }
   },
   "bin": {
@@ -28,6 +36,7 @@
     "build:typesfile": "tsc --ignoreConfig --ignoreDeprecations 6.0 src/types.ts -d --emitDeclarationOnly --module amd --outFile ./dist/types.bundle.d.ts --skipLibCheck --moduleResolution node10 && tsx src/cli/index.ts types --input ./dist/types.bundle.d.ts --output ./dist/types.bundle.d.ts",
     "build:typesfile:process": "tsx src/cli/index.ts types --input ./dist/types.bundle.d.ts --output ./dist/types.bundle.d.ts",
     "build:schema": "ts-to-zod --skipValidation",
+    "build:zod": "ts-to-zod --skipValidation src/model/types.ts src/model/types.zod.ts",
     "bills:generate": "tsx src/cli/index.ts bills",
     "bill": "tsx src/cli/index.ts bill",
     "test": "node --import tsx test.config.js --coverage",
@@ -92,5 +101,13 @@
   },
   "overrides": {
     "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "zod": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "zod": {
+      "optional": true
+    }
   }
 }
