@@ -396,7 +396,7 @@ program
   .command('votes-sync')
   .description('Vote-first update: one file per vote, plus bills, amendments, nominations, treaties, rosters and legislators')
   .option('-o, --output <path>', 'Data directory (the site\'s src/data)', 'src/data')
-  .option('--cache <path>', 'Source cache and sync state', '.cache/votes-v3')
+  .option('--cache <path>', 'Cache directory (Congress.gov and senate.gov responses under congress/, plus the sync state)', '.cache')
   .option('-c, --congress <numbers>', 'Congress(es) to process, comma-separated (default: current, plus the previous for 90 days after a changeover)')
   .option('-l, --limit <number>', 'Most new roll calls to fetch per chamber per Congress')
   .option('--summary <path>', 'Write a Markdown summary of the run (for the data PR body)')

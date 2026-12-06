@@ -18,7 +18,8 @@
  */
 import * as fs from "node:fs";
 import * as path from "node:path";
-import type { SourceRef, SubjectFile, SubjectType, VoteFile } from "../model/types.js";
+import type { SourceRef } from "../api-congress-gov/abstract-api.types.js";
+import type { SubjectFile, SubjectType, VoteFile } from "../congress/congress-api.types.js";
 
 /** Directory of each subject type. */
 export const SUBJECT_DIRS: Record<SubjectType, string> = {
