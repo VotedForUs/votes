@@ -5,7 +5,7 @@ import { createTempFs } from "../test-utils/temp-fs.js";
 import fs from "node:fs";
 import fetchMock from "fetch-mock";
 import { setupTestEnvironment, cleanupTestEnvironment, TEST_API_KEY } from "../test-setup.js";
-import { CongressApi, shouldKeepAction, computeBillDateFields, getBillState, isBillRejectedOrDead, isVotePassed, actionHasRecordedVote } from "./congress-api.js";
+import { CongressApi, shouldKeepAction, computeBillDateFields, getBillState, isBillRejectedOrDead, isVotePassed, actionHasRecordedVote, isAwaitingFirstFloorAction } from "./congress-api.js";
 import { getCacheFilePath } from "../utils/fetchUtils.js";
 import { MockYamlUtils } from "../utils/mocks/mock-yaml-utils.js";
 import { MockXmlUtils } from "../utils/mocks/mock-xml-utils.js";
@@ -1302,49 +1302,89 @@ describe("CongressApi", () => {
       assert.ok(actionWithVotes.recordedVotes![0].votes, "Should have vote details populated");
     });
 
-    test("should pre-filter bills with committee referral actions", async () => {
+    describe("ensureOutputCoverage and the voted-bills record", () => {
+      const listUrl = () => `https://api.congress.gov/v3/bill/119/hr?api_key=${TEST_API_KEY}&format=json&offset=0&limit=250`;
+      const actionsUrl = (n: string) => `https://api.congress.gov/v3/bill/119/hr/${n}/actions?api_key=${TEST_API_KEY}&format=json&offset=0&limit=250`;
+      const recordPath = () => path.join(tempDir, "billsWithVotes-119-hr.json");
+      const row = (number: string) => ({
+        congress: 119, number, type: "HR", originChamber: "House", originChamberCode: "H",
+        latestAction: { text: "Committee Hearings Held.", actionDate: "2025-03-01" }, updateDate: "2025-03-01T00:00:00Z",
+      });
+      const list = { bills: [row("1"), row("2"), row("3")] };
+      const outputDir = () => `${R}/out`;
+      const billFile = (n: string) => path.join(outputDir(), "bills", "119", "hr", `${n}.json`);
+
+      /** Writes the previous run's list cache so no bill counts as updated. */
+      const seedPreviousList = () => {
+        const file = getCacheFilePath(tempDir, "/bill/119/hr", { offset: 0, limit: 250, fromDateTime: undefined, toDateTime: undefined });
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, JSON.stringify(list));
+      };
+
+      test("first run: backfills every missing bill once and starts the record from files on disk", async () => {
+        fs.mkdirSync(path.dirname(billFile("1")), { recursive: true });
+        fs.writeFileSync(billFile("1"), "{}");
+        seedPreviousList();
+        fetchMock.get(listUrl(), list);
+        fetchMock.get(actionsUrl("2"), mockBillActionsWithoutChamberVotes);
+        fetchMock.get(actionsUrl("3"), mockBillActionsWithoutChamberVotes);
+
+        await congressApi.getBillsWithVotes("HR", undefined, { ensureOutputCoverage: { outputDir: outputDir(), term: 119 } });
+
+        const fetched = fetchMock.callHistory.calls().map((c) => c.url).filter((u) => u.includes("/actions"));
+        assert.deepStrictEqual(fetched.sort(), [actionsUrl("2"), actionsUrl("3")].sort());
+        assert.deepStrictEqual(JSON.parse(fs.readFileSync(recordPath(), "utf8")), ["1"]);
+      });
+
+      test("later runs backfill only bills known to have votes", async () => {
+        fs.mkdirSync(path.dirname(recordPath()), { recursive: true });
+        fs.writeFileSync(recordPath(), JSON.stringify(["2"]));
+        seedPreviousList();
+        fetchMock.get(listUrl(), list);
+        fetchMock.get(actionsUrl("2"), mockBillActionsWithoutChamberVotes);
+
+        await congressApi.getBillsWithVotes("HR", undefined, { ensureOutputCoverage: { outputDir: outputDir(), term: 119 } });
+
+        const fetched = fetchMock.callHistory.calls().map((c) => c.url).filter((u) => u.includes("/actions"));
+        assert.deepStrictEqual(fetched, [actionsUrl("2")], "bills 1 and 3 are missing on disk but have never had votes");
+        assert.deepStrictEqual(JSON.parse(fs.readFileSync(recordPath(), "utf8")), ["2"]);
+      });
+
+      test("does not start a record from a partial (--limit) run", async () => {
+        const pageUrl = `https://api.congress.gov/v3/bill/119/hr?api_key=${TEST_API_KEY}&format=json&limit=2`;
+        fetchMock.get(pageUrl, { bills: [row("1"), row("2")] });
+        fetchMock.get(actionsUrl("1"), mockBillActionsWithoutChamberVotes);
+        fetchMock.get(actionsUrl("2"), mockBillActionsWithoutChamberVotes);
+
+        await congressApi.getBillsWithVotes("HR", { limit: 2 }, { ensureOutputCoverage: { outputDir: outputDir(), term: 119 } });
+
+        assert.strictEqual(fs.existsSync(recordPath()), false);
+      });
+    });
+
+    test("skips bills still at introduction, but never bills received from the other chamber", async () => {
       const apiKey = TEST_API_KEY;
       const billsUrl = `https://api.congress.gov/v3/bill/119/hr?api_key=${apiKey}&format=json&offset=0&limit=250`;
-      
-      // All bills have committee referral actions - should all be filtered
-      const mockBillListWithReferrals = {
+      const row = (number: string, text: string) => ({
+        congress: 119, number, type: "HR", originChamber: "House", originChamberCode: "H",
+        latestAction: { text, actionDate: "2025-05-06" },
+      });
+      fetchMock.get(billsUrl, {
         bills: [
-          {
-            congress: 119,
-            number: "1",
-            type: "HR",
-            latestAction: { text: "Referred to the Committee on Ways and Means", actionDate: "2025-01-10" },
-          },
-          {
-            congress: 119,
-            number: "2",
-            type: "HR",
-            latestAction: { text: "Referred to the House Committee on the Judiciary", actionDate: "2025-01-10" },
-          },
-          {
-            congress: 119,
-            number: "3",
-            type: "HR",
-            latestAction: { text: "Referred to the Subcommittee on Crime and Government Surveillance", actionDate: "2025-01-10" },
-          },
-          {
-            congress: 119,
-            number: "4",
-            type: "HR",
-            latestAction: { text: "Received in the Senate and Read twice and referred to the Committee on Finance", actionDate: "2025-01-10" },
-          },
+          row("1", "Referred to the Committee on Ways and Means, and in addition to the Committee on the Budget"),
+          row("2", "Referred to the House Committee on the Judiciary."),
+          row("3", "Referred to the Subcommittee on Crime and Government Surveillance."),
+          // Real latest action of H.R. 530 (119th): passed the House, now in a Senate committee
+          row("4", "Received in the Senate and Read twice and referred to the Committee on Veterans' Affairs."),
         ],
-      };
-      
-      fetchMock.get(billsUrl, mockBillListWithReferrals);
-      
-      const bills = await congressApi.getBillsWithVotes("HR");
-      
-      assert.ok(Array.isArray(bills));
-      // All bills should be filtered out - no actions endpoint should be called
-      assert.strictEqual(bills.length, 0);
-      // Should only call the bills list endpoint
-      assert.strictEqual(fetchMock.callHistory.calls().length, 1);
+      });
+      const actionsUrl = `https://api.congress.gov/v3/bill/119/hr/4/actions?api_key=${apiKey}&format=json&offset=0&limit=250`;
+      fetchMock.get(actionsUrl, mockBillActionsWithoutChamberVotes);
+
+      await congressApi.getBillsWithVotes("HR");
+
+      const urls = fetchMock.callHistory.calls().map((c) => c.url);
+      assert.deepStrictEqual(urls, [billsUrl, actionsUrl], "only the bill received from the Senate has its actions fetched");
     });
 
     test("should skip bills without recorded votes after fetching actions", async () => {
@@ -1695,21 +1735,22 @@ describe("CongressApi", () => {
       assert.strictEqual(result, false);
     });
 
-    test("preFilterBillsByLatestAction should filter committee referral bills", async () => {
+    test("preFilterBillsByLatestAction keeps everything that may have had a floor vote", async () => {
       const bills = [
-        { number: "1", latestAction: { text: "Passed House" } },
-        { number: "2", latestAction: { text: "Referred to the Committee on Finance" } },
-        { number: "3", latestAction: { text: "Referred to the House Committee on Ways" } },
-        { number: "4", latestAction: { text: "Referred to the Subcommittee on Health" } },
-        { number: "5", latestAction: { text: "Received in the Senate and Read twice and referred to the Committee" } },
-        { number: "6", latestAction: { text: "Signed by President" } },
+        { number: "1", originChamber: "House", latestAction: { text: "Passed House" } },
+        { number: "2", originChamber: "House", latestAction: { text: "Referred to the Committee on Finance" } },
+        { number: "3", originChamber: "House", latestAction: { text: "Referred to the House Committee on Ways" } },
+        { number: "4", originChamber: "House", latestAction: { text: "Referred to the Subcommittee on Health" } },
+        { number: "5", originChamber: "House", latestAction: { text: "Received in the Senate and Read twice and referred to the Committee" } },
+        { number: "6", originChamber: "Senate", latestAction: { text: "Read twice and referred to the Committee on Finance." } },
+        { number: "7", originChamber: "Senate", latestAction: { text: "Referred to the House Committee on Ways and Means." } },
+        { number: "8", originChamber: "Senate", latestAction: { text: "Referred to the Committee on Energy and Commerce, and in addition to the Committee on the Judiciary" } },
+        { number: "9", latestAction: { text: "Referred to the House Committee on Rules." } },
       ];
-      
+
       const result = (congressApi as any).preFilterBillsByLatestAction(bills);
-      
-      assert.strictEqual(result.length, 2);
-      assert.strictEqual(result[0].number, "1");
-      assert.strictEqual(result[1].number, "6");
+
+      assert.deepStrictEqual(result.map((b: { number: string }) => b.number), ["1", "5", "7", "8", "9"]);
     });
 
     test("findLatestChamberVoteAction should return latest action with recorded votes", async () => {
@@ -2218,6 +2259,24 @@ describe("actionHasRecordedVote (shared by CongressApi and vfu build-from-cache)
   test("procedural without-objection and Library of Congress actions do not count", () => {
     assert.strictEqual(actionHasRecordedVote(floor("Motion to reconsider laid on the table Agreed to without objection.", "House floor actions")), false);
     assert.strictEqual(actionHasRecordedVote({ ...floor("Passed Senate without amendment by Voice Vote.", "Library of Congress"), type: "Floor" }), false);
+  });
+});
+
+describe("isAwaitingFirstFloorAction", () => {
+  test("House bill introduced and referred in the House", () => {
+    assert.strictEqual(isAwaitingFirstFloorAction({ originChamber: "House", latestAction: { text: "Referred to the House Committee on Agriculture." } }), true);
+  });
+  test("Senate bill introduced and referred in the Senate", () => {
+    assert.strictEqual(isAwaitingFirstFloorAction({ originChamber: "Senate", latestAction: { text: "Read twice and referred to the Committee on Finance." } }), true);
+  });
+  test("House bill received in the Senate has passed the House", () => {
+    assert.strictEqual(isAwaitingFirstFloorAction({ originChamber: "House", latestAction: { text: "Received in the Senate and Read twice and referred to the Committee on Foreign Relations." } }), false);
+  });
+  test("Senate bill referred in the House has passed the Senate", () => {
+    assert.strictEqual(isAwaitingFirstFloorAction({ originChamber: "Senate", latestAction: { text: "Referred to the House Committee on Oversight and Government Reform." } }), false);
+  });
+  test("unknown origin chamber is never skipped", () => {
+    assert.strictEqual(isAwaitingFirstFloorAction({ latestAction: { text: "Referred to the House Committee on Rules." } }), false);
   });
 });
 

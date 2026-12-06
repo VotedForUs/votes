@@ -90,6 +90,7 @@ The CLI needs `CONGRESS_API_KEY` (loaded from `.env` in cwd or up to three paren
 ## Known sharp edges
 
 - `CacheConfig.getRootCacheDir()` calls `require()` inside ESM; it always throws and falls back to `process.cwd()/.cache`. Harmless today, but the workspace-root search is dead code.
+- `getBillsWithVotes` decides what to fetch from the list row alone (`isAwaitingFirstFloorAction`) and backfills from `billsWithVotes-{congress}-{type}.json`. Read [src/congress/AGENTS.md](src/congress/AGENTS.md) before changing either: both have dropped real votes before.
 - `CongressApi.getBillsWithVotes` sets `apiConfig.forceRefresh = true` for the whole per-bill loop, so House vote detail/member calls for every changed bill are re-fetched even though recorded votes never change.
 - `reduceBill` and `populateRecordedVotes` mutate their inputs.
 - `getLegislatorsByChamber/ByParty/ByState` walk every legislator since 1789 and may call the member API for each. They are not used by the site.
