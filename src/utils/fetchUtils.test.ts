@@ -1,6 +1,6 @@
 import { test, describe, beforeEach, afterEach } from "node:test";
 import assert from "node:assert";
-import mock from "mock-fs";
+import { createTempFs } from "../test-utils/temp-fs.js";
 import fs from "node:fs";
 import fetchMock from "fetch-mock";
 import { wrapFsWithThrow } from "./mocks/wrap-fs-with-throw.js";
@@ -14,15 +14,18 @@ import {
   CachedApiCallConfig,
 } from "./fetchUtils.js";
 
+const sandbox = createTempFs();
+const R = sandbox.root;
+
 describe("fetchUtils", () => {
   beforeEach(() => {
     fetchMock.hardReset();
-    mock({});
+    sandbox.mount({});
   });
 
   afterEach(() => {
     fetchMock.hardReset();
-    mock.restore();
+    sandbox.restore();
   });
 
   describe("makeHttpRequest", () => {
@@ -405,7 +408,7 @@ describe("fetchUtils", () => {
     const testConfig: CachedApiCallConfig = {
       baseUrl: "https://api.congress.gov/v3",
       apiKey: "test-key",
-      cacheDir: "/test/cache",
+      cacheDir: `${R}/test/cache`,
       format: "json",
       skipCache: false,
     };
@@ -425,14 +428,14 @@ describe("fetchUtils", () => {
 
       assert.deepStrictEqual(result, testData);
       // Verify cache was written (now uses directory structure)
-      assert.ok(fs.existsSync("/test/cache/bill/119/hr.json"));
+      assert.ok(fs.existsSync(`${R}/test/cache/bill/119/hr.json`));
     });
 
     test("should return cached data when cache is valid", async () => {
       const cachedData = { bills: [{ id: "cached" }], pagination: { count: 1 } };
       // Set up cache with new directory structure
-      fs.mkdirSync("/test/cache/bill/119", { recursive: true });
-      fs.writeFileSync("/test/cache/bill/119/hr.json", JSON.stringify(cachedData));
+      fs.mkdirSync(`${R}/test/cache/bill/119`, { recursive: true });
+      fs.writeFileSync(`${R}/test/cache/bill/119/hr.json`, JSON.stringify(cachedData));
 
       const result = await makeCachedApiCall<typeof cachedData>(
         "/bill/119/hr",
@@ -481,8 +484,8 @@ describe("fetchUtils", () => {
       fetchMock.get(expectedUrl, testData);
 
       // Set up a cache file with invalid JSON
-      fs.mkdirSync("/test/cache", { recursive: true });
-      fs.writeFileSync("/test/cache/test.json", "invalid json {");
+      fs.mkdirSync(`${R}/test/cache`, { recursive: true });
+      fs.writeFileSync(`${R}/test/cache/test.json`, "invalid json {");
 
       const result = await makeCachedApiCall<typeof testData>(
         "/test",

@@ -1,7 +1,7 @@
 import { test, describe, beforeEach, afterEach, before, after } from "node:test";
 import assert from "node:assert";
 import path from "node:path";
-import mock from "mock-fs";
+import { createTempFs } from "../test-utils/temp-fs.js";
 import fs from "node:fs";
 import fetchMock from "fetch-mock";
 import { setupTestEnvironment, cleanupTestEnvironment, TEST_API_KEY } from "../test-setup.js";
@@ -23,6 +23,9 @@ import {
   mockBillActionsResponseWithLibraryOfCongress,
 } from "../api-congress-gov/mocks/congress-api-responses.js";
 import { LEGISLATORS_CURRENT_URL, LEGISLATORS_SOCIAL_URL, SENATE_MEMBERS_URL } from "../legislators/legislators.js";
+
+const sandbox = createTempFs();
+const R = sandbox.root;
 
 // Mock senate roll call vote XML data
 // Structure matches actual XML parsed by fast-xml-parser
@@ -321,7 +324,7 @@ describe("CongressApi", () => {
     fetchMock.hardReset();
     MockYamlUtils.reset();
     MockXmlUtils.reset();
-    mock({});
+    sandbox.mount({});
 
     // Set up default mock data for legislators
     MockYamlUtils.setMockData(LEGISLATORS_CURRENT_URL, mockLegislatorsData);
@@ -330,7 +333,7 @@ describe("CongressApi", () => {
 
     // Create CongressApi instance with mocks
     // Use a unique temporary directory for each test to avoid cache conflicts
-    tempDir = `/tmp/congress-api-test-cache-${Date.now()}-${Math.random()}`;
+    tempDir = `${R}/tmp/congress-api-test-cache-${Date.now()}-${Math.random()}`;
     congressApi = new CongressApi(
       119,
       fetchMock.fetchHandler as typeof fetch,
@@ -345,7 +348,7 @@ describe("CongressApi", () => {
     fetchMock.hardReset();
     MockYamlUtils.reset();
     MockXmlUtils.reset();
-    mock.restore();
+    sandbox.restore();
   });
 
   describe("constructor and initialization", () => {
@@ -356,7 +359,7 @@ describe("CongressApi", () => {
     });
 
     test("should initialize with custom values", () => {
-      const tempDir = `/tmp/custom-cache-${Date.now()}`;
+      const tempDir = `${R}/tmp/custom-cache-${Date.now()}`;
       const api = new CongressApi(
         118,
         fetchMock.fetchHandler as typeof fetch,
@@ -1196,7 +1199,7 @@ describe("CongressApi", () => {
     });
 
     test("should work with different congressional terms", async () => {
-      const tempDir = `/tmp/congress-api-test-118-${Date.now()}`;
+      const tempDir = `${R}/tmp/congress-api-test-118-${Date.now()}`;
       const api118 = new CongressApi(
         118,
         fetchMock.fetchHandler as typeof fetch,

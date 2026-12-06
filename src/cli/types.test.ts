@@ -2,18 +2,21 @@
  * Tests for the types CLI command
  */
 
-import mock from "mock-fs";
+import { createTempFs } from "../test-utils/temp-fs.js";
 import fs from "node:fs";
 import { describe, it, beforeEach, afterEach } from "node:test";
 import assert from "node:assert";
 import { processTypesFile, processTypes } from "./types.js";
 import { wrapFsWithThrow } from "../utils/mocks/wrap-fs-with-throw.js";
 
-const TEST_INPUT = "/test/input.d.ts";
-const TEST_OUTPUT = "/test/output.d.ts";
+const sandbox = createTempFs();
+const R = sandbox.root;
+
+const TEST_INPUT = `${R}/test/input.d.ts`;
+const TEST_OUTPUT = `${R}/test/output.d.ts`;
 
 function runProcessTypesFileTest(input: string, assertions: (output: string) => void): void {
-  mock({ "/test": { "input.d.ts": input } });
+  sandbox.mount({ [`${R}/test`]: { "input.d.ts": input } });
   processTypesFile(TEST_INPUT, TEST_OUTPUT, fs);
   const output = fs.readFileSync(TEST_OUTPUT, "utf-8");
   assertions(output);
@@ -21,7 +24,7 @@ function runProcessTypesFileTest(input: string, assertions: (output: string) => 
 
 describe("processTypesFile", () => {
   afterEach(() => {
-    mock.restore();
+    sandbox.restore();
   });
 
   it("should remove declare module statements", () => {
@@ -247,12 +250,12 @@ declare module "module2" {
 
 describe("processTypes", () => {
   afterEach(() => {
-    mock.restore();
+    sandbox.restore();
   });
 
   it("should throw error for non-existent input file", async () => {
-    mock({});
-    const nonExistent = "/test/does-not-exist.d.ts";
+    sandbox.mount({});
+    const nonExistent = `${R}/test/does-not-exist.d.ts`;
 
     await assert.rejects(
       async () => {
@@ -264,7 +267,7 @@ describe("processTypes", () => {
   });
 
   it("should handle filesystem errors gracefully", async () => {
-    mock({ "/test": { "input.d.ts": "test content" } });
+    sandbox.mount({ [`${R}/test`]: { "input.d.ts": "test content" } });
     const wrappedFs = wrapFsWithThrow(fs);
     wrappedFs.setShouldThrowError(true, "Simulated filesystem error");
 

@@ -1,0 +1,27 @@
+name: Dependency update
+
+# Daily dependency update. All logic is shared from @scottnath/devx — this file
+# only sets the schedule and calls the reusable workflow. Every upgrade is
+# checked with `npm run verify` before it lands on the single `deps/update` PR.
+# https://github.com/scottnath/devx/blob/main/docs/dependency-updates.md
+# Held-back packages and the reasons are in AGENTS.md ("Dependencies").
+
+on:
+  schedule:
+    - cron: '17 9 * * *' # 09:17 UTC daily
+  workflow_dispatch:
+
+concurrency:
+  group: deps-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    permissions:
+      contents: write
+      pull-requests: write
+      packages: read
+      actions: write
+    uses: scottnath/devx/.github/workflows/deps-update.reusable.yml@main
+    with:
+      downstream-workflows: 'ci.yml'

@@ -1,3 +1,3 @@
 /** @type {import('semantic-release').GlobalConfig} */
-// GitHub-only preset is `@votedforus/common`; npm packages need `/npm` for @semantic-release/npm.
-export default { extends: '@votedforus/common/npm' };
+// `@scottnath/devx/npm` = gitmoji release rules + changelog + GitHub Packages publish.
+export default { extends: '@scottnath/devx/npm' };

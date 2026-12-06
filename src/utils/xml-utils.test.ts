@@ -3,9 +3,12 @@ import { strict as assert } from "node:assert";
 import * as fs from "fs";
 import * as path from "path";
 import * as os from "os";
-import mock from "mock-fs";
+import { createTempFs } from "../test-utils/temp-fs.js";
 import fetchMock from "fetch-mock";
 import { XmlUtils, XmlDownloadConfig } from "./xml-utils.js";
+
+const sandbox = createTempFs();
+const R = sandbox.root;
 
 describe("XmlUtils", () => {
   const testCacheDir = "./test-cache-xml";
@@ -195,14 +198,14 @@ describe("XmlUtils", () => {
 
     beforeEach(() => {
       fetchMock.hardReset();
-      mock({});
+      sandbox.mount({});
       originalFetch = globalThis.fetch;
       globalThis.fetch = fetchMock.fetchHandler as typeof fetch;
     });
 
     afterEach(() => {
       fetchMock.hardReset();
-      mock.restore();
+      sandbox.restore();
       globalThis.fetch = originalFetch;
     });
 
@@ -216,7 +219,7 @@ describe("XmlUtils", () => {
 
     it("should skip cache when skipCache is true", async () => {
       const rawXml = "<votes><vote>1</vote></votes>";
-      mock({ [testCacheDir + "/skip.xml"]: rawXml });
+      sandbox.mount({ [testCacheDir + "/skip.xml"]: rawXml });
       fetchMock.get(testUrl, { status: 200, body: rawXml });
 
       const result = await XmlUtils.downloadXml({
@@ -308,10 +311,10 @@ describe("XmlUtils", () => {
   });
 
   describe("clearCache", () => {
-    afterEach(() => mock.restore());
+    afterEach(() => sandbox.restore());
 
     it("should clear cache for a specific URL", () => {
-      mock({
+      sandbox.mount({
         [testCacheDir + "/vote1.xml"]: "<data/>",
         [testCacheDir + "/vote2.xml"]: "<data/>",
       });
@@ -333,28 +336,28 @@ describe("XmlUtils", () => {
     });
 
     it("should handle missing cache directory gracefully", () => {
-      mock({});
+      sandbox.mount({});
       assert.doesNotThrow(() => XmlUtils.clearCache("/nonexistent-dir"));
     });
 
     it("should handle URL not in cache gracefully", () => {
-      mock({ [testCacheDir + "/vote1.xml"]: "<data/>" });
+      sandbox.mount({ [testCacheDir + "/vote1.xml"]: "<data/>" });
       assert.doesNotThrow(() => XmlUtils.clearCache(testCacheDir, "https://example.com/missing.xml"));
     });
   });
 
   describe("getCacheStats", () => {
-    afterEach(() => mock.restore());
+    afterEach(() => sandbox.restore());
 
     it("should return empty stats for missing directory", () => {
-      mock({});
+      sandbox.mount({});
       const stats = XmlUtils.getCacheStats("/nonexistent-dir");
       assert.strictEqual(stats.totalFiles, 0);
       assert.strictEqual(stats.totalSize, 0);
     });
 
     it("should return file stats for existing cache directory", () => {
-      mock({ [testCacheDir + "/vote1.xml"]: "content1", [testCacheDir + "/vote2.xml"]: "content2" });
+      sandbox.mount({ [testCacheDir + "/vote1.xml"]: "content1", [testCacheDir + "/vote2.xml"]: "content2" });
       const stats = XmlUtils.getCacheStats(testCacheDir);
       assert.strictEqual(stats.totalFiles, 2);
       assert.ok(stats.totalSize > 0);
@@ -363,24 +366,24 @@ describe("XmlUtils", () => {
   });
 
   describe("loadFromCache", () => {
-    afterEach(() => mock.restore());
+    afterEach(() => sandbox.restore());
 
     it("should load raw XML string when parseXml is false", () => {
       const xml = "<data/>";
-      mock({ "/cache/test.xml": xml });
-      const result = XmlUtils.loadFromCache("/cache/test.xml", false);
+      sandbox.mount({ [`${R}/cache/test.xml`]: xml });
+      const result = XmlUtils.loadFromCache(`${R}/cache/test.xml`, false);
       assert.strictEqual(result, xml);
     });
 
     it("should parse XML when parseXml is true", () => {
       const xml = "<root><item>1</item></root>";
-      mock({ "/cache/test.xml": xml });
-      const result = XmlUtils.loadFromCache("/cache/test.xml", true);
+      sandbox.mount({ [`${R}/cache/test.xml`]: xml });
+      const result = XmlUtils.loadFromCache(`${R}/cache/test.xml`, true);
       assert.strictEqual(typeof result, "object");
     });
 
     it("should throw on missing file", () => {
-      mock({});
+      sandbox.mount({});
       assert.throws(() => XmlUtils.loadFromCache("/nonexistent.xml"), /Failed to load cached XML/);
     });
   });

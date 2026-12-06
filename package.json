@@ -30,7 +30,7 @@
     "build:schema": "ts-to-zod --skipValidation",
     "bills:generate": "tsx src/cli/index.ts bills",
     "bill": "tsx src/cli/index.ts bill",
-    "test": "node --test --experimental-test-coverage --import tsx src/**/*.test.ts",
+    "test": "node --import tsx test.config.js --coverage",
     "test:types": "tsc --project tsconfig.json --noEmit",
     "test:types:test": "tsc --project tsconfig.test.json --noEmit",
     "test:api-congress": "node --test --experimental-test-coverage --import tsx src/api-congress-gov/*.test.ts",
@@ -39,28 +39,25 @@
     "test:congress": "node --test --experimental-test-coverage --import tsx src/congress/*.test.ts",
     "test:legislators": "node --test --experimental-test-coverage --import tsx src/legislators/*.test.ts",
     "test:utils": "node --test --experimental-test-coverage --import tsx src/utils/*.test.ts",
-    "test:coverage": "node --experimental-test-coverage --test --import tsx src/**/*.test.ts",
     "test:compiled": "tsc --project tsconfig.test.json && node --test dist/**/*.test.js",
-    "test:compiled:coverage": "tsc --project tsconfig.test.json && node --experimental-test-coverage --test dist/**/*.test.js"
+    "test:compiled:coverage": "tsc --project tsconfig.test.json && node --experimental-test-coverage --test dist/**/*.test.js",
+    "verify": "npm run build && npm run build:typesfile && npm run build:schema && npm run test:types && npm run test:types:test && npm test",
+    "deps:check": "npx --yes -p npm-check-updates@23 ncu"
   },
   "dependencies": {
-    "commander": "^14.0.3",
-    "dotenv": "^17.4.0",
-    "fast-xml-parser": "^5.5.10",
-    "js-yaml": "^4.1.1"
+    "commander": "^15.1.0",
+    "dotenv": "^18.0.10",
+    "fast-xml-parser": "^5.12.1",
+    "js-yaml": "^5.5.0"
   },
   "devDependencies": {
-    "@types/js-yaml": "^4.0.9",
-    "@types/mock-fs": "^4.13.4",
-    "@types/node": "^25.5.2",
-    "@votedforus/common": "^1.2.0",
+    "@scottnath/devx": "^2.3.0",
+    "@types/node": "^26.6.11",
     "fetch-mock": "^12.6.0",
-    "mock-fs": "^5.5.0",
-    "ts-node": "^10.9.2",
     "ts-to-zod": "^5.1.0",
-    "tsx": "^4.21.0",
-    "typescript": "^6.0.2",
-    "zod": "^4.3.6"
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "zod": "^4.6.7"
   },
   "keywords": [
     "congress",
@@ -91,9 +88,9 @@
     "registry": "https://npm.pkg.github.com"
   },
   "engines": {
-    "node": ">=24.0.0"
+    "node": ">=22.12.0 <27.0.0"
   },
   "overrides": {
-    "zod": "^4.3.6"
+    "zod": "^4.6.7"
   }
 }

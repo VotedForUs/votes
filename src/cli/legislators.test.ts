@@ -1,7 +1,7 @@
 import { test, describe, beforeEach, afterEach } from "node:test";
 import assert from "node:assert";
 import { EventEmitter } from "node:events";
-import mock from "mock-fs";
+import { createTempFs } from "../test-utils/temp-fs.js";
 import fs from "node:fs";
 import {
   getLegislators,
@@ -14,6 +14,9 @@ import {
 import { wrapFsWithThrow } from "../utils/mocks/wrap-fs-with-throw.js";
 import { MockLegislators, mockLegislatorsOutput } from "../legislators/mocks/mock-legislators.js";
 import type { Legislator } from "../legislators/legislators.types.js";
+
+const sandbox = createTempFs();
+const R = sandbox.root;
 
 /**
  * Creates a mock HTTP get function for testing downloadLegislatorImage.
@@ -48,12 +51,12 @@ describe("CLI Legislators Module", () => {
 
   beforeEach(() => {
     originalCwd = process.cwd();
-    mock({});
+    sandbox.mount({});
     MockLegislators.reset();
   });
 
   afterEach(() => {
-    mock.restore();
+    sandbox.restore();
     MockLegislators.reset();
     process.chdir(originalCwd);
   });
@@ -194,7 +197,7 @@ describe("CLI Legislators Module", () => {
     });
 
     test("should generate legislators with custom path", async () => {
-      const customDir = "/custom/path/legislators";
+      const customDir = `${R}/custom/path/legislators`;
       await callGetLegislators(customDir);
       assert.ok(fs.existsSync(`${customDir}/A000001.json`), "File should be written to custom dir");
       const leg = getWrittenContent(customDir);
@@ -202,21 +205,21 @@ describe("CLI Legislators Module", () => {
     });
 
     test("should create output directory if it doesn't exist", async () => {
-      const outputDir = "/deep/nested/path";
+      const outputDir = `${R}/deep/nested/path`;
       await callGetLegislators(outputDir);
       assert.ok(fs.existsSync(`${outputDir}/A000001.json`), "File should be written");
-      assert.ok(fs.existsSync("/deep/nested/path"), "Directory should be created");
+      assert.ok(fs.existsSync(`${R}/deep/nested/path`), "Directory should be created");
     });
 
     test("should write valid JSON to file", async () => {
-      const outputDir = "/test";
+      const outputDir = `${R}/test`;
       await callGetLegislators(outputDir);
       const leg = getWrittenContent(outputDir);
       assert.ok(leg, "Should be valid JSON object");
     });
 
     test("should write legislators data received from Legislators class", async () => {
-      const outputDir = "/test";
+      const outputDir = `${R}/test`;
       await callGetLegislators(outputDir);
       const leg = getWrittenContent(outputDir);
       assert.strictEqual(leg.bioguideId, "A000001");
@@ -225,7 +228,7 @@ describe("CLI Legislators Module", () => {
     });
 
     test("should reduce legislators when small flag is true", async () => {
-      const outputDir = "/test";
+      const outputDir = `${R}/test`;
       await callGetLegislators(outputDir, true);
       const leg = getWrittenContent(outputDir);
       assert.strictEqual(leg.id, "A000001");
@@ -238,7 +241,7 @@ describe("CLI Legislators Module", () => {
       const wrappedFs = wrapFsWithThrow(fs);
       wrappedFs.setShouldThrowError(true, "Permission denied");
       await assert.rejects(
-        () => callGetLegislators("/readonly", false, wrappedFs),
+        () => callGetLegislators(`${R}/readonly`, false, wrappedFs),
         { message: /Permission denied/ },
         "Should throw error when file write fails"
       );
@@ -247,14 +250,14 @@ describe("CLI Legislators Module", () => {
     test("should handle error when Legislators.getAllLegislators fails", async () => {
       MockLegislators.setShouldThrowError(true, "Failed to fetch legislators");
       await assert.rejects(
-        () => callGetLegislators("/test"),
+        () => callGetLegislators(`${R}/test`),
         { message: /Failed to fetch legislators/ },
         "Should throw error when getAllLegislators fails"
       );
     });
 
     test("should pass congress option", async () => {
-      const outputDir = "/test";
+      const outputDir = `${R}/test`;
       await getLegislators(
         outputDir,
         false,
@@ -266,8 +269,8 @@ describe("CLI Legislators Module", () => {
     });
 
     test("should skip image download when legislator has no imageUrl", async () => {
-      const outputDir = "/test";
-      const imagesDir = "/images";
+      const outputDir = `${R}/test`;
+      const imagesDir = `${R}/images`;
       MockLegislators.setMockLegislators([
         { ...mockLegislatorsOutput[0], depiction: undefined },
       ] as any);
@@ -278,8 +281,8 @@ describe("CLI Legislators Module", () => {
     });
 
     test("should create imagesDir if it does not exist", async () => {
-      const outputDir = "/test";
-      const imagesDir = "/images/legislators";
+      const outputDir = `${R}/test`;
+      const imagesDir = `${R}/images/legislators`;
       const mockGet = createMockHttpGet({ statusCode: 200 });
       MockLegislators.setMockLegislators([
         { ...mockLegislatorsOutput[0], depiction: { imageUrl: "https://example.com/A000001.jpg" } },
@@ -289,10 +292,10 @@ describe("CLI Legislators Module", () => {
     });
 
     test("should update imageUrl to local path when image file is already cached on disk", async () => {
-      const outputDir = "/test";
-      const imagesDir = "/images";
-      mock({
-        "/images/A000001.jpg": "image data",
+      const outputDir = `${R}/test`;
+      const imagesDir = `${R}/images`;
+      sandbox.mount({
+        [`${R}/images/A000001.jpg`]: "image data",
       });
       const mockGet = createMockHttpGet({ statusCode: 404 });
       MockLegislators.setMockLegislators([
@@ -304,11 +307,11 @@ describe("CLI Legislators Module", () => {
     });
 
     test("skips image download when member updateDate matches last image fetch", async () => {
-      const outputDir = "/test";
-      const imagesDir = "/images";
-      const congressCacheDir = "/cache/congress";
-      mock({
-        "/images/A000001.jpg": "cached-bytes",
+      const outputDir = `${R}/test`;
+      const imagesDir = `${R}/images`;
+      const congressCacheDir = `${R}/cache/congress`;
+      sandbox.mount({
+        [`${R}/images/A000001.jpg`]: "cached-bytes",
         [`${congressCacheDir}/memberUpdateDates-119.json`]: JSON.stringify({ A000001: "2024-01-01" }),
         [`${congressCacheDir}/memberImageDates-119.json`]: JSON.stringify({ A000001: "2024-01-01" }),
       });
@@ -336,11 +339,11 @@ describe("CLI Legislators Module", () => {
     });
 
     test("re-downloads image when member updateDate differs from last image fetch", async () => {
-      const outputDir = "/test";
-      const imagesDir = "/images";
-      const congressCacheDir = "/cache/congress";
-      mock({
-        "/images/A000001.jpg": "stale-bytes",
+      const outputDir = `${R}/test`;
+      const imagesDir = `${R}/images`;
+      const congressCacheDir = `${R}/cache/congress`;
+      sandbox.mount({
+        [`${R}/images/A000001.jpg`]: "stale-bytes",
         [`${congressCacheDir}/memberUpdateDates-119.json`]: JSON.stringify({ A000001: "2025-06-01" }),
         [`${congressCacheDir}/memberImageDates-119.json`]: JSON.stringify({ A000001: "2024-01-01" }),
       });
@@ -365,8 +368,8 @@ describe("CLI Legislators Module", () => {
     });
 
     test("downloads image when file is missing even if dates are unset", async () => {
-      const outputDir = "/test";
-      const imagesDir = "/images";
+      const outputDir = `${R}/test`;
+      const imagesDir = `${R}/images`;
       const mockGet = createMockHttpGet({ statusCode: 200 });
       MockLegislators.setMockLegislators([
         { ...mockLegislatorsOutput[0], depiction: { imageUrl: "https://example.com/A000001.jpg" } },
@@ -378,8 +381,8 @@ describe("CLI Legislators Module", () => {
     });
 
     test("should update imageUrl to local path after download", async () => {
-      const outputDir = "/test";
-      const imagesDir = "/images";
+      const outputDir = `${R}/test`;
+      const imagesDir = `${R}/images`;
       const mockGet = createMockHttpGet({ statusCode: 200 });
       MockLegislators.setMockLegislators([
         { ...mockLegislatorsOutput[0], depiction: { imageUrl: "https://example.com/A000001.jpg" } },
@@ -393,28 +396,28 @@ describe("CLI Legislators Module", () => {
   describe("buildLegislatorsFromCache", () => {
     test("should return 0 when cache file does not exist", () => {
       const count = buildLegislatorsFromCache({
-        cachePath: "/nonexistent/all-legislators.json",
-        outputDir: "/test",
+        cachePath: `${R}/nonexistent/all-legislators.json`,
+        outputDir: `${R}/test`,
         fsModule: fs,
       });
       assert.strictEqual(count, 0);
     });
 
     test("should return 0 for invalid JSON in cache file", () => {
-      mock({ "/cache/all-legislators.json": "not valid json{{{" });
+      sandbox.mount({ [`${R}/cache/all-legislators.json`]: "not valid json{{{" });
       const count = buildLegislatorsFromCache({
-        cachePath: "/cache/all-legislators.json",
-        outputDir: "/test",
+        cachePath: `${R}/cache/all-legislators.json`,
+        outputDir: `${R}/test`,
         fsModule: fs,
       });
       assert.strictEqual(count, 0);
     });
 
     test("should return 0 when cache file is not an array", () => {
-      mock({ "/cache/all-legislators.json": JSON.stringify({ notAnArray: true }) });
+      sandbox.mount({ [`${R}/cache/all-legislators.json`]: JSON.stringify({ notAnArray: true }) });
       const count = buildLegislatorsFromCache({
-        cachePath: "/cache/all-legislators.json",
-        outputDir: "/test",
+        cachePath: `${R}/cache/all-legislators.json`,
+        outputDir: `${R}/test`,
         fsModule: fs,
       });
       assert.strictEqual(count, 0);
@@ -422,33 +425,33 @@ describe("CLI Legislators Module", () => {
 
     test("should write full legislator files from cache", () => {
       const data: Legislator[] = mockLegislatorsOutput;
-      mock({ "/cache/all-legislators.json": JSON.stringify(data) });
+      sandbox.mount({ [`${R}/cache/all-legislators.json`]: JSON.stringify(data) });
 
       const count = buildLegislatorsFromCache({
-        cachePath: "/cache/all-legislators.json",
-        outputDir: "/output",
+        cachePath: `${R}/cache/all-legislators.json`,
+        outputDir: `${R}/output`,
         fsModule: fs,
       });
 
       assert.strictEqual(count, 1);
-      assert.ok(fs.existsSync("/output/A000001.json"));
-      const written = JSON.parse(fs.readFileSync("/output/A000001.json", "utf-8"));
+      assert.ok(fs.existsSync(`${R}/output/A000001.json`));
+      const written = JSON.parse(fs.readFileSync(`${R}/output/A000001.json`, "utf-8"));
       assert.strictEqual(written.bioguideId, "A000001");
     });
 
     test("should write reduced (small) legislator files from cache", () => {
       const data: Legislator[] = mockLegislatorsOutput;
-      mock({ "/cache/all-legislators.json": JSON.stringify(data) });
+      sandbox.mount({ [`${R}/cache/all-legislators.json`]: JSON.stringify(data) });
 
       const count = buildLegislatorsFromCache({
-        cachePath: "/cache/all-legislators.json",
-        outputDir: "/output",
+        cachePath: `${R}/cache/all-legislators.json`,
+        outputDir: `${R}/output`,
         small: true,
         fsModule: fs,
       });
 
       assert.strictEqual(count, 1);
-      const written = JSON.parse(fs.readFileSync("/output/A000001.json", "utf-8"));
+      const written = JSON.parse(fs.readFileSync(`${R}/output/A000001.json`, "utf-8"));
       assert.strictEqual(written.id, "A000001");
       assert.strictEqual(written.bioguide, "A000001");
       assert.strictEqual(written.terms, undefined);
@@ -456,24 +459,24 @@ describe("CLI Legislators Module", () => {
 
     test("should create output directory if it does not exist", () => {
       const data: Legislator[] = mockLegislatorsOutput;
-      mock({ "/cache/all-legislators.json": JSON.stringify(data) });
+      sandbox.mount({ [`${R}/cache/all-legislators.json`]: JSON.stringify(data) });
 
       buildLegislatorsFromCache({
-        cachePath: "/cache/all-legislators.json",
-        outputDir: "/deep/nested/output",
+        cachePath: `${R}/cache/all-legislators.json`,
+        outputDir: `${R}/deep/nested/output`,
         fsModule: fs,
       });
 
-      assert.ok(fs.existsSync("/deep/nested/output"));
+      assert.ok(fs.existsSync(`${R}/deep/nested/output`));
     });
 
     test("should skip entries without a bioguide ID", () => {
       const data = [{ bioguideId: undefined, name: { official_full: "No ID" } }];
-      mock({ "/cache/all-legislators.json": JSON.stringify(data) });
+      sandbox.mount({ [`${R}/cache/all-legislators.json`]: JSON.stringify(data) });
 
       const count = buildLegislatorsFromCache({
-        cachePath: "/cache/all-legislators.json",
-        outputDir: "/output",
+        cachePath: `${R}/cache/all-legislators.json`,
+        outputDir: `${R}/output`,
         fsModule: fs,
       });
 
@@ -482,18 +485,18 @@ describe("CLI Legislators Module", () => {
 
     test("skips write when only updateDate differs", () => {
       const baseLeg = { ...mockLegislatorsOutput[0], updateDate: "2025-01-01" };
-      mock({
-        "/cache/all-legislators.json": JSON.stringify([{ ...baseLeg, updateDate: "2099-12-31" }]),
-        "/output/A000001.json": JSON.stringify(baseLeg, null, 2),
+      sandbox.mount({
+        [`${R}/cache/all-legislators.json`]: JSON.stringify([{ ...baseLeg, updateDate: "2099-12-31" }]),
+        [`${R}/output/A000001.json`]: JSON.stringify(baseLeg, null, 2),
       });
-      const mtimeBefore = fs.statSync("/output/A000001.json").mtimeMs;
+      const mtimeBefore = fs.statSync(`${R}/output/A000001.json`).mtimeMs;
       const count = buildLegislatorsFromCache({
-        cachePath: "/cache/all-legislators.json",
-        outputDir: "/output",
+        cachePath: `${R}/cache/all-legislators.json`,
+        outputDir: `${R}/output`,
         fsModule: fs,
       });
       assert.strictEqual(count, 1);
-      const mtimeAfter = fs.statSync("/output/A000001.json").mtimeMs;
+      const mtimeAfter = fs.statSync(`${R}/output/A000001.json`).mtimeMs;
       assert.strictEqual(mtimeBefore, mtimeAfter);
     });
   });
@@ -518,23 +521,23 @@ describe("legislatorImageNeedsDownload", () => {
 
 describe("downloadLegislatorImage", () => {
   afterEach(() => {
-    mock.restore();
+    sandbox.restore();
     MockLegislators.reset();
   });
 
   test("returns local path when file already exists", async () => {
-    mock({ "/images/A000001.jpg": "image data" });
+    sandbox.mount({ [`${R}/images/A000001.jpg`]: "image data" });
     const result = await downloadLegislatorImage(
       "https://example.com/A000001.jpg",
       "A000001",
-      "/images",
+      `${R}/images`,
       fs,
     );
     assert.strictEqual(result, "/images/legislators/A000001.jpg");
   });
 
   test("re-downloads when forceRefresh is true and file exists", async () => {
-    mock({ "/images/A000001.jpg": "stale" });
+    sandbox.mount({ [`${R}/images/A000001.jpg`]: "stale" });
     let getCalls = 0;
     const mockGet = (url: string, callback: (res: any) => void) => {
       getCalls++;
@@ -543,7 +546,7 @@ describe("downloadLegislatorImage", () => {
     const result = await downloadLegislatorImage(
       "https://example.com/A000001.jpg",
       "A000001",
-      "/images",
+      `${R}/images`,
       fs,
       mockGet as any,
       mockGet as any,
@@ -551,32 +554,32 @@ describe("downloadLegislatorImage", () => {
     );
     assert.strictEqual(result, "/images/legislators/A000001.jpg");
     assert.strictEqual(getCalls, 1);
-    assert.notStrictEqual(fs.readFileSync("/images/A000001.jpg", "utf-8"), "stale");
+    assert.notStrictEqual(fs.readFileSync(`${R}/images/A000001.jpg`, "utf-8"), "stale");
   });
 
   test("keeps local path when forceRefresh download fails and dest exists", async () => {
-    mock({ "/images/A000001.jpg": "stale" });
+    sandbox.mount({ [`${R}/images/A000001.jpg`]: "stale" });
     const mockGet = createMockHttpGet({ statusCode: 404 });
     const result = await downloadLegislatorImage(
       "https://example.com/A000001.jpg",
       "A000001",
-      "/images",
+      `${R}/images`,
       fs,
       mockGet,
       mockGet,
       true,
     );
     assert.strictEqual(result, "/images/legislators/A000001.jpg");
-    assert.strictEqual(fs.readFileSync("/images/A000001.jpg", "utf-8"), "stale");
+    assert.strictEqual(fs.readFileSync(`${R}/images/A000001.jpg`, "utf-8"), "stale");
   });
 
   test("returns local path after successful HTTPS download", async () => {
-    mock({ "/images": {} });
+    sandbox.mount({ [`${R}/images`]: {} });
     const mockGet = createMockHttpGet({ statusCode: 200 });
     const result = await downloadLegislatorImage(
       "https://example.com/A000001.jpg",
       "A000001",
-      "/images",
+      `${R}/images`,
       fs,
       mockGet,
     );
@@ -584,12 +587,12 @@ describe("downloadLegislatorImage", () => {
   });
 
   test("returns original URL on HTTP error status", async () => {
-    mock({});
+    sandbox.mount({});
     const mockGet = createMockHttpGet({ statusCode: 404 });
     const result = await downloadLegislatorImage(
       "https://example.com/A000001.jpg",
       "A000001",
-      "/images",
+      `${R}/images`,
       fs,
       mockGet,
     );
@@ -597,12 +600,12 @@ describe("downloadLegislatorImage", () => {
   });
 
   test("returns original URL on missing status code", async () => {
-    mock({});
+    sandbox.mount({});
     const mockGet = createMockHttpGet({ statusCode: undefined });
     const result = await downloadLegislatorImage(
       "https://example.com/A000001.jpg",
       "A000001",
-      "/images",
+      `${R}/images`,
       fs,
       mockGet,
     );
@@ -610,7 +613,7 @@ describe("downloadLegislatorImage", () => {
   });
 
   test("follows redirect with location header", async () => {
-    mock({ "/images": {} });
+    sandbox.mount({ [`${R}/images`]: {} });
     const redirectTarget = "https://example.com/redirected/A000001.jpg";
     let callCount = 0;
     const mockGet = (url: string, callback: (res: any) => void) => {
@@ -636,7 +639,7 @@ describe("downloadLegislatorImage", () => {
     const result = await downloadLegislatorImage(
       "https://example.com/A000001.jpg",
       "A000001",
-      "/images",
+      `${R}/images`,
       fs,
       mockGet as any,
     );
@@ -644,12 +647,12 @@ describe("downloadLegislatorImage", () => {
   });
 
   test("returns original URL on redirect without location", async () => {
-    mock({});
+    sandbox.mount({});
     const mockGet = createMockHttpGet({ statusCode: 301 });
     const result = await downloadLegislatorImage(
       "https://example.com/A000001.jpg",
       "A000001",
-      "/images",
+      `${R}/images`,
       fs,
       mockGet,
     );
@@ -657,12 +660,12 @@ describe("downloadLegislatorImage", () => {
   });
 
   test("returns original URL on network error", async () => {
-    mock({});
+    sandbox.mount({});
     const mockGet = createMockHttpGet({ networkError: "ECONNREFUSED" });
     const result = await downloadLegislatorImage(
       "https://example.com/A000001.jpg",
       "A000001",
-      "/images",
+      `${R}/images`,
       fs,
       mockGet,
     );
@@ -670,13 +673,13 @@ describe("downloadLegislatorImage", () => {
   });
 
   test("uses http module for http:// URLs", async () => {
-    mock({ "/images": {} });
+    sandbox.mount({ [`${R}/images`]: {} });
     const mockHttpsGet = createMockHttpGet({ statusCode: 404 });
     const mockHttpGet = createMockHttpGet({ statusCode: 200 });
     const result = await downloadLegislatorImage(
       "http://example.com/A000001.jpg",
       "A000001",
-      "/images",
+      `${R}/images`,
       fs,
       mockHttpsGet,
       mockHttpGet,
@@ -685,12 +688,12 @@ describe("downloadLegislatorImage", () => {
   });
 
   test("uses image extension from URL pathname", async () => {
-    mock({ "/images": {} });
+    sandbox.mount({ [`${R}/images`]: {} });
     const mockGet = createMockHttpGet({ statusCode: 200 });
     const result = await downloadLegislatorImage(
       "https://example.com/photos/A000001.png",
       "A000001",
-      "/images",
+      `${R}/images`,
       fs,
       mockGet,
     );
@@ -698,12 +701,12 @@ describe("downloadLegislatorImage", () => {
   });
 
   test("defaults to .jpg when URL has no extension", async () => {
-    mock({ "/images": {} });
+    sandbox.mount({ [`${R}/images`]: {} });
     const mockGet = createMockHttpGet({ statusCode: 200 });
     const result = await downloadLegislatorImage(
       "https://example.com/photos/A000001",
       "A000001",
-      "/images",
+      `${R}/images`,
       fs,
       mockGet,
     );
