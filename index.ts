@@ -8,6 +8,13 @@ export { CongressApi, getBillState, isBillRejectedOrDead, isVotePassed } from '.
 export { XmlUtils } from './src/utils/xml-utils.js';
 export { YamlUtils } from './src/utils/yaml-utils.js';
 
+// Vote-first (v3) records: ids, builders' helpers, checks and the sync
+export { rollCallVoteId, unrecordedVoteId, parseVoteId, billId, amendmentId, nominationId, treatyId, subjectTypeOfId } from './src/congress/ids.js';
+export { castCategory, outcomeOf } from './src/congress/vote-normalize.js';
+export { runChecks, formatChecks } from './src/congress/checks.js';
+export { RosterIndex } from './src/legislators/roster.js';
+export { votesSync } from './src/cli/votes-sync.js';
+
 export {
   LEGISLATORS_CURRENT_URL,
   LEGISLATORS_SOCIAL_URL
@@ -34,9 +41,6 @@ export type {
   HouseRollCallVote,
   HouseVoteMember,
   HouseVoteMemberVotes,
-  SenateVote,
-  SenateVoteMember,
-  SenateVoteDetails,
   BillSubject,
   BillPolicyArea,
   BillSponsor,

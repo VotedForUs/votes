@@ -4,6 +4,9 @@
  */
 
 import * as fs from "fs";
+import type { SourceRef } from "../api-congress-gov/abstract-api.types.js";
+import { readSourceSidecar, sourceRefFor, withRetry, writeSourceSidecar, type RetryPolicy } from "./source-ref.js";
+import { isCacheFileFresh } from "./cache-config.js";
 import * as path from "path";
 
 export interface FetchConfig {
@@ -18,6 +21,18 @@ export interface CachedApiCallConfig {
   skipCache?: boolean;
   /** When true, bypasses cache read but still writes to cache (useful for incremental updates) */
   forceRefresh?: boolean;
+  /** Re-fetch when the cached copy is older than this many milliseconds (default: never) */
+  maxAgeMs?: number;
+  /** Retry 403/429/5xx (default: one attempt) */
+  retry?: RetryPolicy;
+  /**
+   * Receives the provenance of the response, cached or fetched. When set, a
+   * cached copy with no provenance sidecar (written before provenance existed)
+   * is re-fetched, so every reported source carries a real body checksum.
+   */
+  onSource?: (source: SourceRef) => void;
+  /** Awaited before each network request (rate limiting) */
+  beforeRequest?: () => Promise<void>;
 }
 
 export interface FetchError extends Error {
@@ -54,6 +69,27 @@ export async function makeHttpRequest<T>(
   options: RequestInit = {},
   fetchFunction: typeof fetch = fetch,
 ): Promise<T> {
+  const text = await makeHttpTextRequest(url, options, fetchFunction);
+  try {
+    return JSON.parse(text) as T;
+  } catch (error) {
+    throw createFetchError(`Network error: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
+
+/**
+ * Makes an HTTP request and returns the body text exactly as received
+ * (the input to provenance checksums). Same error mapping as {@link makeHttpRequest}.
+ * @param url - The URL to fetch
+ * @param options - Fetch options (headers, method, etc.)
+ * @param fetchFunction - Optional custom fetch function (for testing)
+ * @returns Promise resolving to the response body text
+ */
+export async function makeHttpTextRequest(
+  url: string,
+  options: RequestInit = {},
+  fetchFunction: typeof fetch = fetch,
+): Promise<string> {
   try {
     const response = await fetchFunction(url, options);
 
@@ -123,7 +159,7 @@ export async function makeHttpRequest<T>(
       }
     }
 
-    return (await response.json()) as T;
+    return await response.text();
   } catch (error) {
     if (error instanceof Error && 'status' in error) {
       // Re-throw FetchError instances
@@ -283,6 +319,10 @@ export async function makeCachedApiCall<T>(
     format = "json",
     skipCache = false,
     forceRefresh = false,
+    maxAgeMs,
+    retry,
+    onSource,
+    beforeRequest,
   } = config;
 
   if (!apiKey) {
@@ -297,10 +337,13 @@ export async function makeCachedApiCall<T>(
   // Check cache first (unless skipCache or forceRefresh is true)
   // forceRefresh: skip reading cache but still write to cache
   // skipCache: skip both reading and writing cache
-  if (!skipCache && !forceRefresh && cacheExists(cacheFilePath, fsModule)) {
+  const fresh = maxAgeMs === undefined || isCacheFileFresh(cacheFilePath, maxAgeMs);
+  const cachedSource = onSource ? readSourceSidecar(cacheFilePath, fsModule) : undefined;
+  if (!skipCache && !forceRefresh && fresh && (!onSource || cachedSource) && cacheExists(cacheFilePath, fsModule)) {
     try {
       const cachedData = fsModule.readFileSync(cacheFilePath, "utf8");
       const parsed = JSON.parse(cachedData);
+      if (onSource && cachedSource) onSource(cachedSource);
       // Silently return cached data (logging would be too verbose for bulk operations)
       return parsed as T;
     } catch (cacheError) {
@@ -324,8 +367,18 @@ export async function makeCachedApiCall<T>(
   }
 
   try {
-    // Fetch from API
-    const response = await makeHttpRequest<T>(url.toString(), {}, fetchFunction);
+    // Fetch from API, keeping the body text for its checksum
+    const body = await withRetry(async () => {
+      if (beforeRequest) await beforeRequest();
+      return makeHttpTextRequest(url.toString(), {}, fetchFunction);
+    }, retry);
+    let response: T;
+    try {
+      response = JSON.parse(body) as T;
+    } catch (parseError) {
+      throw createFetchError(`Invalid JSON from ${endpoint}: ${parseError instanceof Error ? parseError.message : String(parseError)}`);
+    }
+    const source = sourceRefFor(url.toString(), body);
 
     // Save to cache (unless skipCache is true; forceRefresh still writes to cache)
     if (!skipCache) {
@@ -334,6 +387,7 @@ export async function makeCachedApiCall<T>(
         const cacheFileDir = path.dirname(cacheFilePath);
         fsModule.mkdirSync(cacheFileDir, { recursive: true });
         fsModule.writeFileSync(cacheFilePath, JSON.stringify(response, null, 2));
+        writeSourceSidecar(cacheFilePath, source, fsModule);
         // Log when writing NEW cache files (not when reading from cache)
         console.log(`Cached ${endpoint}`);
       } catch (cacheError) {
@@ -342,6 +396,7 @@ export async function makeCachedApiCall<T>(
       }
     }
 
+    if (onSource) onSource(source);
     return response;
   } catch (error) {
     if (isFetchError(error)) {
@@ -391,3 +446,24 @@ export function clearApiCache(
   }
 }
 
+
+/**
+ * Downloads a binary file (a portrait) once; an existing file is kept.
+ *
+ * @param url URL
+ * @param target File to write
+ * @param fetchFunction Optional custom fetch function (for testing)
+ * @returns True when the file exists afterwards
+ */
+export async function downloadFile(url: string, target: string, fetchFunction: typeof fetch = fetch): Promise<boolean> {
+  if (fs.existsSync(target)) return true;
+  try {
+    const response = await fetchFunction(url);
+    if (!response.ok) return false;
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, Buffer.from(await response.arrayBuffer()));
+    return true;
+  } catch {
+    return false;
+  }
+}

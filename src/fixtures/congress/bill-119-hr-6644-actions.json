@@ -1,0 +1,879 @@
+{
+  "actions": [
+    {
+      "actionCode": "E40000",
+      "actionDate": "2026-07-11",
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Became Public Law No: 119-101.",
+      "type": "President"
+    },
+    {
+      "actionCode": "36000",
+      "actionDate": "2026-07-11",
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Became Public Law No: 119-101.",
+      "type": "BecameLaw"
+    },
+    {
+      "actionCode": "E30000",
+      "actionDate": "2026-07-11",
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "Sent to Archivist of the United States unsigned.",
+      "type": "President"
+    },
+    {
+      "actionCode": "E20000",
+      "actionDate": "2026-06-29",
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "Presented to President.",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "28000",
+      "actionDate": "2026-06-29",
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Presented to President.",
+      "type": "President"
+    },
+    {
+      "actionCode": "H8D000",
+      "actionDate": "2026-06-23",
+      "actionTime": "19:26:38",
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "Motion to reconsider laid on the table Agreed to without objection.",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "H41610",
+      "actionDate": "2026-06-23",
+      "actionTime": "19:26:36",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-06-23T23:26:36Z",
+          "rollNumber": 224,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll224.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "On motion that the House suspend the rules and agree to the Senate amendment to the House amendment to the Senate amendment Agreed to by the Yeas and Nays: (2/3 required): 358 - 32 (Roll no. 224). (text: CR H4151-4187)",
+      "type": "ResolvingDifferences"
+    },
+    {
+      "actionCode": "19500",
+      "actionDate": "2026-06-23",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-06-23T23:26:36Z",
+          "rollNumber": 224,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll224.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Resolving differences -- House actions: On motion that the House suspend the rules and agree to the Senate amendment to the House amendment to the Senate amendment Agreed to by the Yeas and Nays: (2/3 required): 358 - 32 (Roll no. 224). (text: CR H4151-4187)",
+      "type": "NotUsed"
+    },
+    {
+      "actionCode": "H40142",
+      "actionDate": "2026-06-23",
+      "actionTime": "18:08:45",
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "At the conclusion of debate, the Yeas and Nays were demanded and ordered. Pursuant to the provisions of clause 8, rule XX, the Chair announced that further proceedings on the motion would be postponed.",
+      "type": "ResolvingDifferences"
+    },
+    {
+      "actionCode": "H8D000",
+      "actionDate": "2026-06-23",
+      "actionTime": "17:18:50",
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "DEBATE - The House proceeded with forty minutes of debate on the motion to suspend the rules and agree to the Senate amendment to the House amendment to the Senate amendment.",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "H40140",
+      "actionDate": "2026-06-23",
+      "actionTime": "17:18:40",
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "Mr. Hill (AR) moved that the House suspend the rules and agree to the Senate amendment to the House amendment to the Senate amendment. (consideration: CR H4151-4193)",
+      "type": "ResolvingDifferences"
+    },
+    {
+      "actionDate": "2026-06-23",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Message on Senate action sent to the House.",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-06-22",
+      "recordedVotes": [
+        {
+          "chamber": "Senate",
+          "congress": 119,
+          "date": "2026-06-22T22:53:11Z",
+          "rollNumber": 182,
+          "sessionNumber": 2,
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00182.xml"
+        }
+      ],
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Senate concurred in the House amendment to the Senate amendment with an amendment (SA 5823) by Yea-Nay Vote. 85 - 5. Record Vote Number: 182.",
+      "type": "ResolvingDifferences"
+    },
+    {
+      "actionCode": "20500",
+      "actionDate": "2026-06-22",
+      "recordedVotes": [
+        {
+          "chamber": "Senate",
+          "congress": 119,
+          "date": "2026-06-22T22:53:11Z",
+          "rollNumber": 182,
+          "sessionNumber": 2,
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00182.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Resolving differences -- Senate actions: Senate concurred in the House amendment to the Senate amendment with an amendment (SA 5823) by Yea-Nay Vote. 85 - 5. Record Vote Number: 182.",
+      "type": "NotUsed"
+    },
+    {
+      "actionDate": "2026-06-22",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Considered by Senate (Message from the House considered). (consideration: CR S2977, S2982-2984)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-06-18",
+      "committees": [
+        {
+          "name": "Banking, Housing, and Urban Affairs Committee",
+          "systemCode": "ssbk00",
+          "url": "https://api.congress.gov/v3/committee/senate/ssbk00?format=json"
+        }
+      ],
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Motion by Senator Thune to refer to Senate Committee on Banking, Housing, and Urban Affairs the House message to accompany H.R. 6644 with instructions to report back forthwith with the following amendment (SA 5825) fell when cloture was invoked on the motion to concur in the House amendment to the Senate amendment to H.R. 6644 in Senate.",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-06-18",
+      "recordedVotes": [
+        {
+          "chamber": "Senate",
+          "congress": 119,
+          "date": "2026-06-18T15:54:03Z",
+          "rollNumber": 180,
+          "sessionNumber": 2,
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00180.xml"
+        }
+      ],
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Cloture on the motion to concur in the House amendment to the Senate amendment to H.R. 6644 with an amendment (SA 5823) invoked in Senate by Yea-Nay Vote. 84 - 8. Record Vote Number: 180.",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-06-18",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Considered by Senate (Message from the House considered). (consideration: CR S2913-2917)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-06-16",
+      "committees": [
+        {
+          "name": "Banking, Housing, and Urban Affairs Committee",
+          "systemCode": "ssbk00",
+          "url": "https://api.congress.gov/v3/committee/senate/ssbk00?format=json"
+        }
+      ],
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Motion by Senator Thune to refer to Senate Committee on Banking, Housing, and Urban Affairs the House message to accompany H.R. 6644 with instructions to report back forthwith with the following amendment (SA5825) made in Senate.",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-06-16",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Cloture motion on the motion to concur in the House amendment to the Senate amendment to H.R. 6644 with an amendment (SA 5823) presented in Senate.",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-06-16",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Motion by Senator Thune to concur in the House amendment to the Senate amendment to H.R. 6644 with an amendment (SA 5823) made in Senate.",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-06-16",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Measure laid before Senate by motion. (consideration: CR S2813-2316)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-06-16",
+      "recordedVotes": [
+        {
+          "chamber": "Senate",
+          "congress": 119,
+          "date": "2026-06-16T22:02:49Z",
+          "rollNumber": 175,
+          "sessionNumber": 2,
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00175.xml"
+        }
+      ],
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Motion to proceed to consideration of the House message to accompany H.R. 6644 agreed to in Senate by Yea-Nay Vote. 87 - 8. Record Vote Number: 175.",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-06-02",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Message on House action received in Senate and at desk: House amendment to Senate amendment.",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "H1B000",
+      "actionDate": "2026-05-20",
+      "actionTime": "13:05:43",
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "House agreed to Senate amendment with amendment pursuant to H. Res. 1299 (consideration: CR H3643-3644)",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "19500",
+      "actionDate": "2026-05-20",
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Resolving differences -- House actions: House agreed to Senate amendment with amendment pursuant to H. Res. 1299",
+      "type": "NotUsed"
+    },
+    {
+      "actionDate": "2026-03-16",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Message on Senate action sent to the House.",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-03-12",
+      "recordedVotes": [
+        {
+          "chamber": "Senate",
+          "congress": 119,
+          "date": "2026-03-12T16:18:59Z",
+          "rollNumber": 53,
+          "sessionNumber": 2,
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00053.xml"
+        }
+      ],
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Passed Senate with an amendment by Yea-Nay Vote. 89 - 10. Record Vote Number: 53.",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "17000",
+      "actionDate": "2026-03-12",
+      "recordedVotes": [
+        {
+          "chamber": "Senate",
+          "congress": 119,
+          "date": "2026-03-12T16:18:59Z",
+          "rollNumber": 53,
+          "sessionNumber": 2,
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00053.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Passed/agreed to in Senate: Passed Senate with an amendment by Yea-Nay Vote. 89 - 10. Record Vote Number: 53.",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-03-12",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Considered by Senate. (consideration: CR S1017, S1021-1024)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-03-11",
+      "recordedVotes": [
+        {
+          "chamber": "Senate",
+          "congress": 119,
+          "date": "2026-03-11T23:04:47Z",
+          "rollNumber": 52,
+          "sessionNumber": 2,
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00052.xml"
+        }
+      ],
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Cloture invoked in Senate by Yea-Nay Vote. 82 - 11. Record Vote Number: 52. (CR S1005)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-03-11",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Considered by Senate. (consideration: CR S969, S1004-1005)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-03-10",
+      "committees": [
+        {
+          "name": "Banking, Housing, and Urban Affairs Committee",
+          "systemCode": "ssbk00",
+          "url": "https://api.congress.gov/v3/committee/senate/ssbk00?format=json"
+        }
+      ],
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Motion by Senator Thune to commit to Senate Committee on Banking, Housing, and Urban Affairs with instructions to report back forthwith with the following amendment (SA 4313) fell when cloture was invoked on amendment SA 4308 in Senate.",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-03-10",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Considered by Senate. (consideration: CR S943)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-03-05",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Cloture motion on the measure presented in Senate. (CR S877)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-03-05",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Considered by Senate. (consideration: CR S855-856)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-03-04",
+      "committees": [
+        {
+          "name": "Banking, Housing, and Urban Affairs Committee",
+          "systemCode": "ssbk00",
+          "url": "https://api.congress.gov/v3/committee/senate/ssbk00?format=json"
+        }
+      ],
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Motion by Senator Thune to commit to Senate Committee on Banking, Housing, and Urban Affairs with instructions to report back forthwith with the following amendment (SA 4313) made in Senate.",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-03-04",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Measure laid before Senate by motion. (consideration: CR S773-777)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-03-04",
+      "recordedVotes": [
+        {
+          "chamber": "Senate",
+          "congress": 119,
+          "date": "2026-03-04T16:55:37Z",
+          "rollNumber": 45,
+          "sessionNumber": 2,
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00045.xml"
+        }
+      ],
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Motion to proceed to consideration of measure agreed to in Senate by Yea-Nay Vote. 90 - 8. Record Vote Number: 45. (CR S773)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-03-04",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Motion to proceed to measure considered in Senate. (CR S769)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-03-03",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Motion to proceed to measure considered in Senate. (CR S741)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-03-02",
+      "recordedVotes": [
+        {
+          "chamber": "Senate",
+          "congress": 119,
+          "date": "2026-03-02T23:27:28Z",
+          "rollNumber": 44,
+          "sessionNumber": 2,
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00044.xml"
+        }
+      ],
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Cloture on the motion to proceed to the measure invoked in Senate by Yea-Nay Vote. 84 - 6. Record Vote Number: 44. (CR S728)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-03-02",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Motion to proceed to measure considered in Senate. (CR S719)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-02-26",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Cloture motion on the motion to proceed to the measure presented in Senate. (CR S692)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-02-26",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Motion to proceed to consideration of measure made in Senate. (CR S692)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-02-24",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Read the second time. Placed on Senate Legislative Calendar under General Orders. Calendar No. 343.",
+      "type": "Calendars"
+    },
+    {
+      "actionDate": "2026-02-23",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Read the first time. Placed on Senate Legislative Calendar under Read the First Time.",
+      "type": "Calendars"
+    },
+    {
+      "actionDate": "2026-02-11",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Received in the Senate.",
+      "type": "IntroReferral"
+    },
+    {
+      "actionCode": "H38800",
+      "actionDate": "2026-02-09",
+      "actionTime": "19:00:37",
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "The title of the measure was amended. Agreed to without objection.",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "H38310",
+      "actionDate": "2026-02-09",
+      "actionTime": "19:00:36",
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "Motion to reconsider laid on the table Agreed to without objection.",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "H37300",
+      "actionDate": "2026-02-09",
+      "actionTime": "19:00:33",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-02-10T00:00:33Z",
+          "rollNumber": 57,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll057.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 390 - 9 (Roll no. 57). (text: CR H2050-2070)",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "8000",
+      "actionDate": "2026-02-09",
+      "actionTime": "19:00:33",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-02-10T00:00:33Z",
+          "rollNumber": 57,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll057.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Passed/agreed to in House: On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 390 - 9 (Roll no. 57). (text: CR H2050-2070)",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "H30000",
+      "actionDate": "2026-02-09",
+      "actionTime": "18:31:25",
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "Considered as unfinished business. (consideration: CR H2082)",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "H37220",
+      "actionDate": "2026-02-09",
+      "actionTime": "16:09:58",
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "At the conclusion of debate, the Yeas and Nays were demanded and ordered. Pursuant to the provisions of clause 8, rule XX, the Chair announced that further proceedings on the motion would be postponed.",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "H8D000",
+      "actionDate": "2026-02-09",
+      "actionTime": "15:31:52",
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "DEBATE - The House proceeded with forty minutes of debate on H.R. 6644.",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "H30000",
+      "actionDate": "2026-02-09",
+      "actionTime": "15:31:50",
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "Considered under suspension of the rules. (consideration: CR H2050-2074)",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "H30300",
+      "actionDate": "2026-02-09",
+      "actionTime": "15:31:37",
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "Mr. Hill (AR) moved to suspend the rules and pass the bill, as amended.",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "H12410",
+      "actionDate": "2026-01-15",
+      "calendarNumber": {
+        "calendar": "U00392"
+      },
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "Placed on the Union Calendar, Calendar No. 392.",
+      "type": "Calendars"
+    },
+    {
+      "actionCode": "H12300",
+      "actionDate": "2026-01-15",
+      "committees": [
+        {
+          "name": "Veterans' Affairs Committee",
+          "systemCode": "hsvr00",
+          "url": "https://api.congress.gov/v3/committee/house/hsvr00?format=json"
+        }
+      ],
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "Committee on Veterans' Affairs discharged.",
+      "type": "Discharge"
+    },
+    {
+      "actionCode": "5500",
+      "actionDate": "2026-01-15",
+      "committees": [
+        {
+          "name": "Veterans' Affairs Committee",
+          "systemCode": "hsvr00",
+          "url": "https://api.congress.gov/v3/committee/house/hsvr00?format=json"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Committee on Veterans' Affairs discharged.",
+      "type": "Committee"
+    },
+    {
+      "actionCode": "H12200",
+      "actionDate": "2026-01-15",
+      "committees": [
+        {
+          "name": "Financial Services Committee",
+          "systemCode": "hsba00",
+          "url": "https://api.congress.gov/v3/committee/house/hsba00?format=json"
+        }
+      ],
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "Reported (Amended) by the Committee on Financial Services. H. Rept. 119-457, Part I.",
+      "type": "Committee"
+    },
+    {
+      "actionCode": "5000",
+      "actionDate": "2026-01-15",
+      "committees": [
+        {
+          "name": "Financial Services Committee",
+          "systemCode": "hsba00",
+          "url": "https://api.congress.gov/v3/committee/house/hsba00?format=json"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Reported (Amended) by the Committee on Financial Services. H. Rept. 119-457, Part I.",
+      "type": "Committee"
+    },
+    {
+      "actionCode": "H19000",
+      "actionDate": "2025-12-17",
+      "committees": [
+        {
+          "name": "Financial Services Committee",
+          "systemCode": "hsba00",
+          "url": "https://api.congress.gov/v3/committee/house/hsba00?format=json"
+        }
+      ],
+      "sourceSystem": {
+        "code": 1,
+        "name": "House committee actions"
+      },
+      "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 50 - 1.",
+      "type": "Committee"
+    },
+    {
+      "actionCode": "H15001",
+      "actionDate": "2025-12-17",
+      "committees": [
+        {
+          "name": "Financial Services Committee",
+          "systemCode": "hsba00",
+          "url": "https://api.congress.gov/v3/committee/house/hsba00?format=json"
+        }
+      ],
+      "sourceSystem": {
+        "code": 1,
+        "name": "House committee actions"
+      },
+      "text": "Committee Consideration and Mark-up Session Held",
+      "type": "Committee"
+    },
+    {
+      "actionCode": "H15001",
+      "actionDate": "2025-12-16",
+      "committees": [
+        {
+          "name": "Financial Services Committee",
+          "systemCode": "hsba00",
+          "url": "https://api.congress.gov/v3/committee/house/hsba00?format=json"
+        }
+      ],
+      "sourceSystem": {
+        "code": 1,
+        "name": "House committee actions"
+      },
+      "text": "Committee Consideration and Mark-up Session Held",
+      "type": "Committee"
+    },
+    {
+      "actionCode": "H11100",
+      "actionDate": "2025-12-11",
+      "committees": [
+        {
+          "name": "Veterans' Affairs Committee",
+          "systemCode": "hsvr00",
+          "url": "https://api.congress.gov/v3/committee/house/hsvr00?format=json"
+        }
+      ],
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "Referred to the Committee on Financial Services, and in addition to the Committee on Veterans' Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
+      "type": "IntroReferral"
+    },
+    {
+      "actionCode": "H11100",
+      "actionDate": "2025-12-11",
+      "committees": [
+        {
+          "name": "Financial Services Committee",
+          "systemCode": "hsba00",
+          "url": "https://api.congress.gov/v3/committee/house/hsba00?format=json"
+        }
+      ],
+      "sourceSystem": {
+        "code": 2,
+        "name": "House floor actions"
+      },
+      "text": "Referred to the Committee on Financial Services, and in addition to the Committee on Veterans' Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
+      "type": "IntroReferral"
+    },
+    {
+      "actionCode": "Intro-H",
+      "actionDate": "2025-12-11",
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Introduced in House",
+      "type": "IntroReferral"
+    },
+    {
+      "actionCode": "1000",
+      "actionDate": "2025-12-11",
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Introduced in House",
+      "type": "IntroReferral"
+    }
+  ],
+  "pagination": {
+    "count": 69
+  },
+  "request": {
+    "billNumber": "6644",
+    "billType": "hr",
+    "billUrl": "https://api.congress.gov/v3/bill/119/hr/6644?format=json",
+    "congress": "119",
+    "contentType": "application/json",
+    "format": "json"
+  },
+  "_fixture": "Copy of Congress.gov /bill/119/hr/6644/actions (2026-12-06)."
+}

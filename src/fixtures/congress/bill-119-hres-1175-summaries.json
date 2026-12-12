@@ -1,0 +1,23 @@
+{
+  "pagination": {
+    "count": 1
+  },
+  "request": {
+    "billNumber": "1175",
+    "billType": "hres",
+    "billUrl": "https://api.congress.gov/v3/bill/119/hres/1175?format=json",
+    "congress": "119",
+    "contentType": "application/json",
+    "format": "json"
+  },
+  "summaries": [
+    {
+      "actionDate": "2026-04-15",
+      "actionDesc": "Reported to House",
+      "text": "This resolution provides for the consideration of the bill (H.R. 8035) to amend the FISA Amendments Act of 2008 to extend the authorities of title VII of the Foreign Intelligence Surveillance Act of 1978 through October 20, 2027, and for other purposes.",
+      "updateDate": "2026-04-16T08:19:50Z",
+      "versionCode": "07"
+    }
+  ],
+  "_fixture": "Copy of a Congress.gov v3 response (2026-12-06)."
+}

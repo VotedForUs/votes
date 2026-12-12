@@ -5,7 +5,10 @@
 | File | Role |
 |------|------|
 | `legislators.ts` | `Legislators` class; source URLs (`LEGISLATORS_*_URL`, `SENATE_MEMBERS_URL`) |
-| `legislators.types.ts` | `Legislator` (merged), `LegislatorSmall` (what the site stores) |
+| `legislators.types.ts` | `Legislator` (merged), `LegislatorSmall` (what the site stores); v3 files: `Seat`, `RosterFile`, `LegislatorFile` (`LegislatorMemberFields` = `Pick<MemberInfo, …>`) |
+| `roster.ts` | `buildRoster` (seats per Congress, split at party switches, delegates non-voting) and `RosterIndex` (`seatOn`, `seatedOn`) |
+| `legislator-file.ts` | `buildLegislatorFile`, `partyHistoryOf` (one legislator shape) |
+| `normalize.ts` | `partyCode`, `foldName`, `congressDateRange`, `normalizeTermDate` (shared by the roster, legislator files and `Legislators`) |
 | `legislators-raw-files.types.ts` | YAML record shapes and the `cvc_member_data.xml` shape |
 | `mocks/` | `MockLegislators`, fixture data |
 
@@ -24,6 +27,12 @@ Merge priority (highest first): Congress.gov member → Senate XML → social YA
 ## LIS → bioguide
 
 Senate vote XML names members only by LIS id. `bioguideIdFromLisMemberId` reads a map built from YAML `id.lis` and then the Senate XML. A senator missing from both loses their positions on every Senate roll call it is used for. Newly seated senators appear in the upstream files within days, so the source files are re-downloaded after `LEGISLATOR_SOURCES_MAX_AGE_MS` (12 h) rather than cached forever — the site's CI restores `.cache/` daily. An unmapped LIS id still logs `ERROR: Could not find bioguide ID`; treat that as a data bug.
+
+## Rosters and legislator files (v3, `vfu votes-sync`)
+
+- `getRoster(chamber, congress?)` builds a `RosterFile` from the loaded YAML: one seat per stretch of one party, clipped to the Congress. A term ending on the first day of a Congress belongs to the previous one. `party_affiliations` (mid-term switches, e.g. Kiley R → I on 2026-03-09) split a seat; Congress.gov's `partyHistory` does not show such switches. AS, DC, GU, MP, PR and VI seats are `votingMember: false`. Senate seats carry the LIS id from `lisMemberIdFromBioguideId` (YAML, then senate.gov).
+- `getLegislatorFile(bioguide, { today, legislatorsDir })` takes names, terms and ids from the YAML, and portrait, website and `currentMember` from `/member/{id}` (through `fetchMemberInfo`, cached a week). It downloads the portrait once to `{legislatorsDir}/portraits/{id}.jpg`. A 404 from `/member` still yields a file.
+- `getLegislatorSources()` gives the provenance of the YAML and senate.gov files; rosters and legislator files list them.
 
 ## Incremental member fetches (`getAllLegislators`)
 

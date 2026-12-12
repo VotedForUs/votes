@@ -1,0 +1,15 @@
+{
+  "pagination": {
+    "count": 0
+  },
+  "request": {
+    "billNumber": "197",
+    "billType": "sjres",
+    "billUrl": "https://api.congress.gov/v3/bill/119/sjres/197?format=json",
+    "congress": "119",
+    "contentType": "application/json",
+    "format": "json"
+  },
+  "summaries": [],
+  "_fixture": "Copy of a Congress.gov v3 response (2026-12-06)."
+}

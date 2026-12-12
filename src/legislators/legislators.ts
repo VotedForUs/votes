@@ -1,4 +1,10 @@
 import * as fs from "fs";
+import { downloadFile } from "../utils/fetchUtils.js";
+import type { Chamber, SourceRef } from "../api-congress-gov/abstract-api.types.js";
+import type { LegislatorFile, LegislatorMemberFields, RosterFile } from "./legislators.types.js";
+import { buildRoster } from "./roster.js";
+import { buildLegislatorFile } from "./legislator-file.js";
+import { normalizeTermDate } from "./normalize.js";
 import * as path from "path";
 import { AbstractCongressApi } from "../api-congress-gov/abstract-api.js";
 import { MemberInfo, MemberResponse, MemberListResponse } from "../api-congress-gov/abstract-api.types.js";
@@ -34,16 +40,6 @@ export const SENATE_MEMBERS_URL =
  */
 export const LEGISLATOR_SOURCES_MAX_AGE_MS = 12 * 60 * 60 * 1000;
 
-/**
- * Normalises a parsed XML child that may be absent, a single object, or an array.
- *
- * @param value Parsed element(s)
- * @returns Always an array
- */
-function toArray<T>(value: T | T[] | undefined | null): T[] {
-  if (value === undefined || value === null) return [];
-  return Array.isArray(value) ? value : [value];
-}
 
 /**
  * Legislators class for downloading, processing, and managing legislator data
@@ -54,6 +50,10 @@ export class Legislators extends AbstractCongressApi {
   private socialMediaMap: Map<string, any> = new Map();
   private senateMembersMap: Map<string, RawSenateMember> = new Map();
   private lisMemberIdToBioguideMap: Map<string, string> = new Map();
+  /** Current + historical YAML records, as loaded */
+  private legislatorsData: RawLegislatorsData = [];
+  /** Provenance of the YAML and senate.gov files the data came from */
+  private legislatorSources: SourceRef[] = [];
   private yamlUtils: typeof YamlUtils;
   protected xmlUtils: typeof XmlUtils;
 
@@ -90,10 +90,11 @@ export class Legislators extends AbstractCongressApi {
     console.log(`Downloaded ${legislatorsData.length} legislators (current + historical)`);
     console.log(`Downloaded ${socialMediaData.length} social media records`);
     
-    const senateMembers = toArray(senateMembersData?.senators?.senator);
+    const senateMembers = XmlUtils.toArray(senateMembersData?.senators?.senator);
     console.log(`Downloaded ${senateMembers.length} Senate members from XML`);
 
     // Build maps for efficient lookup
+    this.legislatorsData = legislatorsData;
     this.buildLegislatorMaps(legislatorsData, socialMediaData, senateMembers);
 
     console.log("Legislator data initialization complete.");
@@ -172,6 +173,10 @@ export class Legislators extends AbstractCongressApi {
       console.log("Senate members data loaded from cache");
     }
 
+    this.legislatorSources = [legislatorsHistoricalResult.source, legislatorsCurrentResult.source, senateMembersResult.source].filter(
+      (x): x is SourceRef => !!x,
+    );
+
     const current = legislatorsCurrentResult.data as RawLegislatorsData;
     const historical = legislatorsHistoricalResult.data as RawLegislatorsData;
     // Current last so current overwrites historical for the same bioguide in buildLegislatorMaps
@@ -230,26 +235,9 @@ export class Legislators extends AbstractCongressApi {
     });
   }
 
-  /**
-   * Congress N convenes Jan 3 of year 1789+2*(N-1). Returns ISO date range for that congress.
-   */
-  private getCongressDateRange(congress: number): { start: string; end: string } {
-    const startYear = 1789 + 2 * (congress - 1);
-    const endYear = startYear + 2;
-    return {
-      start: `${startYear}-01-03`,
-      end: `${endYear}-01-03`,
-    };
-  }
 
-  /**
-   * Normalize YAML term date (e.g. "2021" or "2023-01-03") to ISO date for comparison.
-   */
-  private normalizeTermDate(dateStr: string, endOfPeriod: boolean): string {
-    if (!dateStr) return endOfPeriod ? "9999-12-31" : "0001-01-01";
-    if (dateStr.length === 4) return endOfPeriod ? `${dateStr}-12-31` : `${dateStr}-01-01`;
-    return dateStr.length >= 7 ? dateStr.slice(0, 10) : dateStr + (endOfPeriod ? "-12-31" : "-01-01");
-  }
+
+
 
   /**
    * True if the legislator had any term overlapping the given date range.
@@ -261,8 +249,8 @@ export class Legislators extends AbstractCongressApi {
   ): boolean {
     if (!raw.terms?.length) return false;
     return raw.terms.some((term) => {
-      const termStart = this.normalizeTermDate(term.start, false);
-      const termEnd = this.normalizeTermDate(term.end, true);
+      const termStart = normalizeTermDate(term.start, false);
+      const termEnd = normalizeTermDate(term.end, true);
       return termStart <= rangeEnd && termEnd >= rangeStart;
     });
   }
@@ -293,6 +281,73 @@ export class Legislators extends AbstractCongressApi {
    */
   bioguideIdFromLisMemberId(lis_member_id: string): string | undefined {
     return this.lisMemberIdToBioguideMap.get(lis_member_id);
+  }
+
+  /**
+   * Senate LIS member id of a member, from the YAML or senate.gov.
+   *
+   * @param bioguideId Member
+   * @returns LIS id, when the member served in the Senate
+   */
+  lisMemberIdFromBioguideId(bioguideId: string): string | undefined {
+    return this.legislatorsMap.get(bioguideId)?.id?.lis ?? this.senateMembersMap.get(bioguideId)?.["@_lis_member_id"];
+  }
+
+  /**
+   * Provenance of the legislator source files (YAML, senate.gov member data).
+   *
+   * @returns Sources
+   */
+  getLegislatorSources(): SourceRef[] {
+    return [...this.legislatorSources];
+  }
+
+  /**
+   * Who held each seat of a chamber during a Congress.
+   *
+   * @param chamber Chamber
+   * @param congress Congress number (default: this instance's)
+   * @returns The roster
+   */
+  async getRoster(chamber: Chamber, congress: number = this.congressionalTerm): Promise<RosterFile> {
+    await this.ensureInitialized();
+    return buildRoster(congress, chamber, this.legislatorsData, (id) => this.lisMemberIdFromBioguideId(id), this.getLegislatorSources());
+  }
+
+  /**
+   * One member's legislator file: names and terms from the YAML, portrait,
+   * website and status from Congress.gov `/member` (cached for a week). The
+   * portrait is downloaded once.
+   *
+   * @param bioguideId Member
+   * @param options `today` (YYYY-MM-DD) and the legislators directory to put `portraits/` in
+   * @returns The file, or undefined for a member the YAML does not know
+   */
+  async getLegislatorFile(bioguideId: string, options: { today: string; legislatorsDir?: string }): Promise<LegislatorFile | undefined> {
+    await this.ensureInitialized();
+    const leg = this.legislatorsMap.get(bioguideId);
+    if (!leg) return undefined;
+    let member: LegislatorMemberFields | undefined;
+    let memberSources: SourceRef[] = [];
+    try {
+      const { result, sources } = await this.collectSources(() => this.fetchMemberInfo(bioguideId, undefined, { maxAgeMs: 7 * 24 * 3600 * 1000 }));
+      member = result.member;
+      memberSources = sources;
+    } catch (error) {
+      if ((error as { status?: number }).status !== 404) throw error;
+    }
+    let portraitFile: string | null = null;
+    const imageUrl = member?.depiction?.imageUrl;
+    if (imageUrl && options.legislatorsDir) {
+      const rel = `portraits/${bioguideId}.jpg`;
+      if (await downloadFile(imageUrl, path.join(options.legislatorsDir, rel), this.fetchFunction)) portraitFile = rel;
+    }
+    return buildLegislatorFile(leg, member, {
+      today: options.today,
+      lis: this.lisMemberIdFromBioguideId(bioguideId),
+      portraitFile,
+      sources: [...this.getLegislatorSources().filter((s) => !s.url.includes("cvc_member_data")), ...memberSources],
+    });
   }
 
   /**
@@ -369,7 +424,7 @@ export class Legislators extends AbstractCongressApi {
     // Add Senate-specific data (second priority, overrides YAML where applicable)
     if (senateMember) {
       const committees = typeof senateMember.committees === "object"
-        ? toArray(senateMember.committees.committee)
+        ? XmlUtils.toArray(senateMember.committees.committee)
         : [];
       if (committees.length > 0) {
         legislator.committees = committees.map((c) => ({
@@ -482,8 +537,8 @@ export class Legislators extends AbstractCongressApi {
     const d = date.slice(0, 10);
     for (const term of terms) {
       if (term.type !== "sen") continue;
-      const start = this.normalizeTermDate(term.start, false);
-      const end = this.normalizeTermDate(term.end, true);
+      const start = normalizeTermDate(term.start, false);
+      const end = normalizeTermDate(term.end, true);
       if (start <= d && end >= d) return term;
     }
     return null;
@@ -516,8 +571,8 @@ export class Legislators extends AbstractCongressApi {
     const d = date.slice(0, 10);
     for (const term of terms) {
       if (term.type !== "rep") continue;
-      const start = this.normalizeTermDate(term.start, false);
-      const end = this.normalizeTermDate(term.end, true);
+      const start = normalizeTermDate(term.start, false);
+      const end = normalizeTermDate(term.end, true);
       if (start <= d && end >= d) return term;
     }
     return null;

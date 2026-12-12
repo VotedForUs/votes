@@ -13,6 +13,7 @@ import { getLegislators, buildLegislatorsFromCache } from './legislators.js';
 import { getBills, writeVotedBills, buildFromCache, fetchOneBill } from './bills.js';
 import { processTypes } from './types.js';
 import { generateChangeSummary } from './changelog.js';
+import { runVotesSyncCommand } from './votes-sync.js';
 import { BILL_TYPES } from '../api-congress-gov/abstract-api.types.js';
 
 // Load environment variables from .env file
@@ -386,6 +387,26 @@ program
       process.exit(0);
     } catch (error) {
       console.error('Error processing types file:', error);
+      process.exit(1);
+    }
+  });
+
+// Vote-first data (v3)
+program
+  .command('votes-sync')
+  .description('Vote-first update: one file per vote, plus bills, amendments, nominations, treaties, rosters and legislators')
+  .option('-o, --output <path>', 'Data directory (the site\'s src/data)', 'src/data')
+  .option('--cache <path>', 'Cache directory (Congress.gov and senate.gov responses under congress/, plus the sync state)', '.cache')
+  .option('-c, --congress <numbers>', 'Congress(es) to process, comma-separated (default: current, plus the previous for 90 days after a changeover)')
+  .option('-l, --limit <number>', 'Most new roll calls to fetch per chamber per Congress')
+  .option('--summary <path>', 'Write a Markdown summary of the run (for the data PR body)')
+  .option('--no-legislators', 'Skip legislator files')
+  .option('--allow-failures', 'Write even when checks fail')
+  .action(async (options) => {
+    try {
+      process.exit(await runVotesSyncCommand(options));
+    } catch (error) {
+      console.error('Error in votes-sync:', error);
       process.exit(1);
     }
   });

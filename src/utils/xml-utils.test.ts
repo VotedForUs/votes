@@ -5,7 +5,8 @@ import * as path from "path";
 import * as os from "os";
 import { createTempFs } from "../test-utils/temp-fs.js";
 import fetchMock from "fetch-mock";
-import { XmlUtils, XmlDownloadConfig } from "./xml-utils.js";
+import { XmlUtils, XmlDownloadConfig, XmlUnavailableError } from "./xml-utils.js";
+import { sha256 } from "./source-ref.js";
 
 const sandbox = createTempFs();
 const R = sandbox.root;
@@ -227,6 +228,35 @@ describe("XmlUtils", () => {
       fetchMock.hardReset();
       sandbox.restore();
       globalThis.fetch = originalFetch;
+    });
+
+    describe("provenance, accept and retries", () => {
+      const realVote = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), "..", "fixtures", "senate", "vote_119_2_00251.xml"), "utf8");
+      const notAvailable = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), "..", "fixtures", "senate", "vote_not_available.html"), "utf8");
+      const cfg = (extra: Partial<XmlDownloadConfig> = {}): XmlDownloadConfig => ({ url: testUrl, cacheDir: testCacheDir, cacheFilename: "v.xml", ...extra });
+
+      it("returns the source of a download and of the cached copy", async () => {
+        fetchMock.get(testUrl, { status: 200, body: realVote });
+        const first = await XmlUtils.downloadXml(cfg());
+        const second = await XmlUtils.downloadXml(cfg());
+        assert.equal(first.source.sha256, sha256(realVote));
+        assert.equal(second.fromCache, true);
+        assert.deepEqual(second.source, first.source);
+      });
+
+      it("never caches a body that fails accept", async () => {
+        fetchMock.get(testUrl, { status: 200, body: notAvailable });
+        await assert.rejects(XmlUtils.downloadXml(cfg({ accept: (b) => b.includes("<roll_call_vote") })), XmlUnavailableError);
+        assert.equal(fs.existsSync(path.join(testCacheDir, "v.xml")), false);
+      });
+
+      it("retries a 403 from senate.gov's bot protection", async () => {
+        let n = 0;
+        fetchMock.get(testUrl, () => (++n === 1 ? { status: 403, body: "" } : { status: 200, body: realVote }));
+        const result = await XmlUtils.downloadXml(cfg({ retry: { attempts: 3, sleep: async () => {} } }));
+        assert.equal(result.source.sha256, sha256(realVote));
+        assert.equal(n, 2);
+      });
     });
 
     describe("maxAgeMs", () => {

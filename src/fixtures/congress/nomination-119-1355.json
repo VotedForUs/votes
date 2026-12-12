@@ -1,0 +1,44 @@
+{
+  "nomination": {
+    "actions": {
+      "count": 4,
+      "url": "https://api.congress.gov/v3/nomination/119/1355/actions?format=json"
+    },
+    "authorityDate": "2026-12-01",
+    "citation": "PN1355",
+    "committees": {
+      "count": 1,
+      "url": "https://api.congress.gov/v3/nomination/119/1355/committees?format=json"
+    },
+    "congress": 119,
+    "isList": true,
+    "latestAction": {
+      "actionDate": "2026-11-30",
+      "text": "Confirmed by the Senate by Voice Vote."
+    },
+    "nominationType": {
+      "isMilitary": true
+    },
+    "nominees": [
+      {
+        "introText": "The following named officer for appointment in the United States Coast Guard to the grade indicated under title 14, U.S.C., section 2121(e):",
+        "nomineeCount": 1,
+        "ordinal": 1,
+        "organization": "Coast Guard",
+        "positionTitle": "Commander",
+        "url": "https://api.congress.gov/v3/nomination/119/1355/1?format=json"
+      }
+    ],
+    "number": 1355,
+    "partNumber": "00",
+    "receivedDate": "2026-09-15",
+    "updateDate": "2026-12-01T12:00:39Z"
+  },
+  "request": {
+    "congress": "119",
+    "contentType": "application/json",
+    "format": "json",
+    "number": "1355"
+  },
+  "_fixture": "Copy of a Congress.gov v3 response (2026-12-06)."
+}

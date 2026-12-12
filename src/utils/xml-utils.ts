@@ -1,4 +1,6 @@
 import * as fs from "fs";
+import type { SourceRef } from "../api-congress-gov/abstract-api.types.js";
+import { readSourceSidecar, sourceRefFor, withRetry, writeSourceSidecar, type RetryPolicy } from "./source-ref.js";
 import * as path from "path";
 import { XMLParser } from "fast-xml-parser";
 import { CacheConfig, isCacheFileFresh } from "./cache-config.js";
@@ -27,6 +29,24 @@ export interface XmlDownloadConfig {
   headers?: Record<string, string>;
   /** Whether to parse XML to object (defaults to false) */
   parseXml?: boolean;
+  /** Retry 403/429/5xx (default: one attempt) */
+  retry?: RetryPolicy;
+  /**
+   * Checks the body before it is cached. A body that fails (senate.gov serves
+   * an HTML "not available" page for a vote not yet published) throws
+   * {@link XmlUnavailableError} and is not cached.
+   */
+  accept?: (body: string) => boolean;
+  /** Awaited before each network request (rate limiting) */
+  beforeRequest?: () => Promise<void>;
+}
+
+/** A document that answered, but is not (yet) the expected XML. */
+export class XmlUnavailableError extends Error {
+  constructor(public readonly url: string) {
+    super(`Not available: ${url}`);
+    this.name = "XmlUnavailableError";
+  }
 }
 
 /**
@@ -41,6 +61,8 @@ export interface XmlDownloadResult<T = any> {
   cachePath?: string;
   /** Download URL */
   url: string;
+  /** Provenance: URL, retrieval time and SHA-256 of the raw XML */
+  source: SourceRef;
 }
 
 
@@ -97,6 +119,9 @@ export class XmlUtils {
       maxAgeMs,
       headers = {},
       parseXml = false,
+      retry,
+      accept,
+      beforeRequest,
     } = config;
 
     // Merge default headers with custom headers
@@ -112,7 +137,8 @@ export class XmlUtils {
     const hasCachedCopy = useCache && !skipCache && fs.existsSync(cachePath);
 
     // Serve from cache unless skipped or older than maxAgeMs
-    if (hasCachedCopy && isCacheFileFresh(cachePath, maxAgeMs)) {
+    const cachedOk = hasCachedCopy && (!accept || accept(fs.readFileSync(cachePath, "utf8")));
+    if (cachedOk && isCacheFileFresh(cachePath, maxAgeMs)) {
       console.log(`Loading XML data from cache: ${path.basename(cachePath)}`);
       const cachedData = this.loadFromCache<T>(cachePath, parseXml);
       return {
@@ -120,6 +146,7 @@ export class XmlUtils {
         fromCache: true,
         cachePath,
         url,
+        source: this.cachedSource(url, cachePath),
       };
     }
 
@@ -127,25 +154,29 @@ export class XmlUtils {
     let rawXmlData: string;
     try {
       console.log(`📥 Downloading XML data from: ${url}`);
-      const response = await fetch(url, {
-        headers: requestHeaders,
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-      }
-
-      rawXmlData = await response.text();
+      rawXmlData = await withRetry(async () => {
+        if (beforeRequest) await beforeRequest();
+        const response = await fetch(url, {
+          headers: requestHeaders,
+        });
+        if (!response.ok) {
+          throw Object.assign(new Error(`HTTP ${response.status}: ${response.statusText}`), { status: response.status });
+        }
+        return response.text();
+      }, retry);
     } catch (error) {
-      if (!hasCachedCopy) throw error;
+      if (!cachedOk) throw error;
       console.warn(`Could not refresh ${url} (${error instanceof Error ? error.message : error}); using cached copy`);
       return {
         data: this.loadFromCache<T>(cachePath, parseXml),
         fromCache: true,
         cachePath,
         url,
+        source: this.cachedSource(url, cachePath),
       };
     }
+    if (accept && !accept(rawXmlData)) throw new XmlUnavailableError(url);
+    const source = sourceRefFor(url, rawXmlData);
 
     let xmlData: T;
     if (parseXml) {
@@ -159,6 +190,7 @@ export class XmlUtils {
     // Save to cache
     if (useCache) {
       this.saveToCache(cachePath, rawXmlData); // Always save raw XML to cache
+      writeSourceSidecar(cachePath, source);
       console.log(`💾 Cached ${path.basename(cachePath)}`);
     }
 
@@ -167,7 +199,18 @@ export class XmlUtils {
       fromCache: false,
       cachePath: useCache ? cachePath : undefined,
       url,
+      source,
     };
+  }
+
+  /**
+   * Provenance of a cached copy. The XML cache holds the raw body, so a copy
+   * cached before provenance existed is hashed from disk, retrieved = file time.
+   */
+  private static cachedSource(url: string, cachePath: string): SourceRef {
+    const known = readSourceSidecar(cachePath);
+    if (known) return known;
+    return sourceRefFor(url, fs.readFileSync(cachePath, "utf8"), fs.statSync(cachePath).mtime);
   }
 
   /**
@@ -179,6 +222,18 @@ export class XmlUtils {
    */
   static parse<T = any>(xml: string): T {
     return this.xmlParser.parse(xml) as T;
+  }
+
+  /**
+   * Normalises a repeated XML element: the parser gives an object for one
+   * occurrence, an array for several, and nothing for none.
+   *
+   * @param value Parsed element
+   * @returns Always an array
+   */
+  static toArray<T>(value: T | T[] | undefined | null): T[] {
+    if (value === undefined || value === null) return [];
+    return Array.isArray(value) ? value : [value];
   }
 
   /**

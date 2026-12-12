@@ -1,0 +1,38 @@
+{
+  "pagination": {
+    "count": 2
+  },
+  "relatedBills": [
+    {
+      "congress": 119,
+      "latestAction": {
+        "actionDate": "2026-04-17",
+        "actionTime": "02:08:36",
+        "text": "Rule H. Res. 1175 failed passage of House."
+      },
+      "number": 8035,
+      "relationshipDetails": [
+        {
+          "identifiedBy": "House",
+          "type": "Related bill"
+        },
+        {
+          "identifiedBy": "House",
+          "type": "Procedurally related"
+        }
+      ],
+      "title": "To amend the FISA Amendments Act of 2008 to extend the authorities of title VII of the Foreign Intelligence Surveillance Act of 1978 through October 20, 2027, and for other purposes.",
+      "type": "HR",
+      "url": "https://api.congress.gov/v3/bill/119/hr/8035?format=json"
+    }
+  ],
+  "request": {
+    "billNumber": "1175",
+    "billType": "hres",
+    "billUrl": "https://api.congress.gov/v3/bill/119/hres/1175?format=json",
+    "congress": "119",
+    "contentType": "application/json",
+    "format": "json"
+  },
+  "_fixture": "Copy of a Congress.gov v3 response (2026-12-06)."
+}

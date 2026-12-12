@@ -1,5 +1,6 @@
 import * as fs from "fs";
 import * as path from "path";
+import { AsyncLocalStorage } from "node:async_hooks";
 import { makeCachedApiCall, getCacheFilePath, CachedApiCallConfig } from "../utils/fetchUtils.js";
 import {
   HouseRollCallVote,
@@ -19,9 +20,39 @@ import {
   CosponsoredLegislationResponse,
   CommitteeListResponse,
   NominationListResponse,
+  NominationInfo,
+  NominationResponse,
+  AmendmentResponse,
+  ActionsResponse,
+  BillAction,
+  BillSummariesResponse,
+  BillSummary,
+  BillRelatedBillsResponse,
+  BillRelatedBill,
+  CongressApiPagination,
+  CongressResponse,
+  CongressInfo,
+  TreatyInfo,
+  TreatyListResponse,
+  TreatyResponse,
+  TreatyDetail,
+  AmendmentTypes,
+  SourceRef,
 } from "./abstract-api.types.js";
 
 const API_BASE_URL = "https://api.congress.gov/v3";
+
+/** Congress.gov allows 5,000 requests an hour per key: one request every 750 ms stays under it. */
+export const CONGRESS_API_MIN_INTERVAL_MS = 750;
+
+/** Largest page Congress.gov serves. */
+export const CONGRESS_API_PAGE_LIMIT = 250;
+
+/** Time of the last network request to Congress.gov, shared by every instance (they share one key). */
+let lastCongressRequestAt = 0;
+
+/** Sources recorded by the calls inside {@link AbstractCongressApi.collectSources}. */
+const sourceCollector = new AsyncLocalStorage<SourceRef[]>();
 
 /**
  * Get the Congress.gov API key from environment variable
@@ -59,6 +90,7 @@ function createCongressApiConfig(
     cacheDir,
     format: "json",
     skipCache: options.skipCache !== undefined ? options.skipCache : false,
+    retry: { attempts: 4 },
   };
 }
 
@@ -87,6 +119,14 @@ export abstract class AbstractCongressApi {
     // Create Congress API configuration with caching
     const defaultCacheDir = cacheDir || path.join(process.cwd(), '.cache', 'congress');
     this.apiConfig = createCongressApiConfig(getApiKey(), defaultCacheDir, { skipCache });
+    // Space real requests to stay under the hourly limit; an injected fetch (tests) is not throttled
+    if (fetchFunction === globalThis.fetch) {
+      this.apiConfig.beforeRequest = async () => {
+        const wait = lastCongressRequestAt + CONGRESS_API_MIN_INTERVAL_MS - Date.now();
+        if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+        lastCongressRequestAt = Date.now();
+      };
+    }
   }
 
   /**
@@ -138,10 +178,55 @@ export abstract class AbstractCongressApi {
     configOverrides?: Partial<CachedApiCallConfig>,
   ): Promise<T> {
     this.apiCallCount++;
-    const config = configOverrides
-      ? { ...this.apiConfig, ...configOverrides }
-      : this.apiConfig;
+    const collected = sourceCollector.getStore();
+    const config: CachedApiCallConfig = {
+      ...this.apiConfig,
+      ...configOverrides,
+      ...(collected ? { onSource: (source: SourceRef) => collected.push(source) } : {}),
+    };
     return makeCachedApiCall<T>(endpoint, config, params, this.fetchFunction);
+  }
+
+  /**
+   * Runs `fn` and returns the provenance of every Congress.gov response it
+   * used, cached or fetched, in call order. Calls made concurrently outside
+   * `fn` are not mixed in (the collector follows the async context).
+   *
+   * @param fn Work that calls the fetch methods
+   * @returns Its result and the sources of its calls
+   */
+  protected async collectSources<T>(fn: () => Promise<T>): Promise<{ result: T; sources: SourceRef[] }> {
+    const sources: SourceRef[] = [];
+    const result = await sourceCollector.run(sources, fn);
+    return { result, sources };
+  }
+
+  /**
+   * Fetches every page of a Congress.gov list endpoint.
+   *
+   * @param endpoint List endpoint
+   * @param key Response property holding the items (e.g. `bills`)
+   * @param params Extra query parameters (e.g. `fromDateTime`)
+   * @param configOverrides Per-call cache overrides (lists that change: `{ forceRefresh: true }`)
+   * @returns All items, in API order
+   */
+  protected async fetchAllPages<T>(
+    endpoint: string,
+    key: string,
+    params: Record<string, string | number | undefined> = {},
+    configOverrides?: Partial<CachedApiCallConfig>,
+  ): Promise<T[]> {
+    const items: T[] = [];
+    for (let offset = 0; ; offset += CONGRESS_API_PAGE_LIMIT) {
+      const page = await this.makeCongressApiCall<Record<string, unknown> & { pagination?: CongressApiPagination }>(
+        endpoint,
+        { ...params, offset, limit: CONGRESS_API_PAGE_LIMIT },
+        configOverrides,
+      );
+      const pageItems = (page[key] as T[] | undefined) ?? [];
+      items.push(...pageItems);
+      if (!page.pagination?.next || pageItems.length === 0) return items;
+    }
   }
 
   /**
@@ -182,24 +267,25 @@ export abstract class AbstractCongressApi {
   // ===== HOUSE VOTES API METHODS =====
 
   /**
-   * Fetches all House votes for the congressional term
+   * Fetches every House roll call of a session (all pages). The list changes
+   * daily, so pass `{ forceRefresh: true }` for a current copy.
+   *
+   * @param congress Congress number
+   * @param session Session number
+   * @param configOverrides Per-call cache overrides
+   * @returns Roll calls; empty before the session's first vote (Congress.gov answers 404)
    */
   protected async fetchHouseVotes(
     congress: number,
     session: number = 1,
-    params?: { offset?: number; limit?: number },
+    configOverrides?: Partial<CachedApiCallConfig>,
   ): Promise<HouseRollCallVote[]> {
-    const endpoint = `/house-vote/${congress}/${session}`;
-    const response = await this.makeCongressApiCall<HouseVoteListResponse>(endpoint, params);
-
-    if (
-      !response.houseRollCallVotes ||
-      response.houseRollCallVotes.length === 0
-    ) {
-      throw new Error("No votes found in the API response");
+    try {
+      return await this.fetchAllPages<HouseRollCallVote>(`/house-vote/${congress}/${session}`, "houseRollCallVotes", {}, configOverrides);
+    } catch (error) {
+      if ((error as { status?: number }).status === 404) return [];
+      throw error;
     }
-
-    return response.houseRollCallVotes;
   }
 
   /**
@@ -209,9 +295,10 @@ export abstract class AbstractCongressApi {
     congress: number,
     session: number,
     rollCallNumber: number,
+    configOverrides?: Partial<CachedApiCallConfig>,
   ): Promise<HouseRollCallVoteDetails> {
     const endpoint = `/house-vote/${congress}/${session}/${rollCallNumber}`;
-    const response = await this.makeCongressApiCall<HouseVoteResponse>(endpoint);
+    const response = await this.makeCongressApiCall<HouseVoteResponse>(endpoint, undefined, configOverrides);
     return response.houseRollCallVote;
   }
 
@@ -222,9 +309,11 @@ export abstract class AbstractCongressApi {
     congress: number,
     session: number,
     rollCallNumber: number,
+    configOverrides?: Partial<CachedApiCallConfig>,
   ): Promise<HouseVoteMember[]> {
+    // The members endpoint returns every member in one response (no pagination)
     const endpoint = `/house-vote/${congress}/${session}/${rollCallNumber}/members`;
-    const response = await this.makeCongressApiCall<HouseMembersResponse>(endpoint);
+    const response = await this.makeCongressApiCall<HouseMembersResponse>(endpoint, { limit: 500 }, configOverrides);
 
     if (
       !response.houseRollCallVoteMemberVotes?.results ||
@@ -280,6 +369,7 @@ export abstract class AbstractCongressApi {
   protected async fetchBillInfo(
     billType: string,
     billNumber: string,
+    configOverrides?: Partial<CachedApiCallConfig>,
   ): Promise<BillResponse | undefined> {
     try {
       if (!billType || !billNumber) {
@@ -289,7 +379,7 @@ export abstract class AbstractCongressApi {
       const endpoint = `/bill/${this.congressionalTerm}/${billType.toLowerCase()}/${billNumber}`;
 
       // Fetch from API (caching is handled by fetchUtils)
-      const response = await this.makeCongressApiCall<BillResponse>(endpoint);
+      const response = await this.makeCongressApiCall<BillResponse>(endpoint, undefined, configOverrides);
 
       return response;
     } catch (error) {
@@ -387,6 +477,7 @@ export abstract class AbstractCongressApi {
     billType: string,
     billNumber: string,
     params?: { offset?: number; limit?: number },
+    configOverrides?: Partial<CachedApiCallConfig>,
   ): Promise<BillTitlesResponse | undefined> {
     try {
       if (!billType || !billNumber) {
@@ -396,7 +487,7 @@ export abstract class AbstractCongressApi {
       const endpoint = `/bill/${this.congressionalTerm}/${billType.toLowerCase()}/${billNumber}/titles`;
 
       // Fetch from API (caching is handled by fetchUtils)
-      const response = await this.makeCongressApiCall<BillTitlesResponse>(endpoint, params);
+      const response = await this.makeCongressApiCall<BillTitlesResponse>(endpoint, params, configOverrides);
 
       return response;
     } catch (error) {
@@ -413,9 +504,9 @@ export abstract class AbstractCongressApi {
   /**
    * Fetches member information by bioguide ID
    */
-  protected async fetchMemberInfo(bioguideId: string, params?: Record<string, any>): Promise<MemberResponse> {
+  protected async fetchMemberInfo(bioguideId: string, params?: Record<string, any>, configOverrides?: Partial<CachedApiCallConfig>): Promise<MemberResponse> {
     const endpoint = `/member/${bioguideId}`;
-    return this.makeCongressApiCall<MemberResponse>(endpoint, params);
+    return this.makeCongressApiCall<MemberResponse>(endpoint, params, configOverrides);
   }
 
   /**
@@ -482,23 +573,139 @@ export abstract class AbstractCongressApi {
     return this.makeCongressApiCall<CommitteeListResponse>(endpoint, params);
   }
 
+  // ===== BILL DETAIL LISTS =====
+
+  /**
+   * Fetches a bill's CRS summaries (every version).
+   *
+   * @param billType Bill type
+   * @param billNumber Bill number
+   * @param configOverrides Per-call cache overrides
+   * @returns Summaries
+   */
+  protected async fetchBillSummaries(billType: string, billNumber: string, configOverrides?: Partial<CachedApiCallConfig>): Promise<BillSummary[]> {
+    return this.fetchAllPages<BillSummary>(`/bill/${this.congressionalTerm}/${billType.toLowerCase()}/${billNumber}/summaries`, "summaries" satisfies keyof BillSummariesResponse, {}, configOverrides);
+  }
+
+  /**
+   * Fetches a bill's related bills.
+   *
+   * @param billType Bill type
+   * @param billNumber Bill number
+   * @param configOverrides Per-call cache overrides
+   * @returns Related bills
+   */
+  protected async fetchBillRelatedBills(billType: string, billNumber: string, configOverrides?: Partial<CachedApiCallConfig>): Promise<BillRelatedBill[]> {
+    return this.fetchAllPages<BillRelatedBill>(`/bill/${this.congressionalTerm}/${billType.toLowerCase()}/${billNumber}/relatedbills`, "relatedBills" satisfies keyof BillRelatedBillsResponse, {}, configOverrides);
+  }
+
+  // ===== ACTIONS (any subject) =====
+
+  /**
+   * Fetches every action of a subject. Bills, amendments, nominations and
+   * treaties share the action shape ({@link BillAction}).
+   *
+   * @param subjectEndpoint e.g. `/amendment/119/samdt/2307`, `/nomination/119/1272-16`, `/treaty/119/5`
+   * @param configOverrides Per-call cache overrides
+   * @returns Actions, newest first (Congress.gov order)
+   */
+  protected async fetchActions(subjectEndpoint: string, configOverrides?: Partial<CachedApiCallConfig>): Promise<BillAction[]> {
+    return this.fetchAllPages<BillAction>(`${subjectEndpoint}/actions`, "actions" satisfies keyof ActionsResponse, {}, configOverrides);
+  }
+
+  // ===== AMENDMENTS API METHODS =====
+
+  /**
+   * Fetches an amendment.
+   *
+   * @param amendmentType e.g. `samdt`
+   * @param amendmentNumber Number
+   * @param configOverrides Per-call cache overrides
+   * @returns Raw response
+   */
+  protected async fetchAmendment(amendmentType: AmendmentTypes, amendmentNumber: string | number, configOverrides?: Partial<CachedApiCallConfig>): Promise<AmendmentResponse> {
+    return this.makeCongressApiCall<AmendmentResponse>(`/amendment/${this.congressionalTerm}/${amendmentType.toLowerCase()}/${amendmentNumber}`, undefined, configOverrides);
+  }
+
   // ===== NOMINATIONS API METHODS =====
 
   /**
-   * Fetches nomination information
+   * Fetches one page of the nomination list.
    */
   protected async fetchNominations(congress: number, params?: { offset?: number; limit?: number }): Promise<NominationListResponse> {
     const endpoint = `/nomination/${congress}`;
     return this.makeCongressApiCall<NominationListResponse>(endpoint, params);
   }
 
-  // ===== SENATE VOTES API METHODS =====
+  /**
+   * Fetches every nomination of a Congress, or those changed since a time.
+   *
+   * @param congress Congress number
+   * @param fromDateTime ISO time (`YYYY-MM-DDTHH:MM:SSZ`); omit for all
+   * @returns List rows
+   */
+  protected async fetchAllNominations(congress: number, fromDateTime?: string): Promise<NominationInfo[]> {
+    return this.fetchAllPages<NominationInfo>(`/nomination/${congress}`, "nominations", { fromDateTime }, { forceRefresh: true });
+  }
 
   /**
-   * Placeholder for Senate vote fetching — must be implemented by subclasses
-   * Senate votes are sourced from a different endpoint than House votes
+   * Fetches a nomination (or one part of a split nomination).
+   *
+   * @param nominationNumber Number
+   * @param partNumber Part, for split nominations ("16" in PN1272-16)
+   * @param configOverrides Per-call cache overrides
+   * @returns Raw response
    */
-  protected async fetchSenateVotes(_congress: number, _year: number): Promise<never> {
-    throw new Error("Senate vote fetching should be implemented by subclasses");
+  protected async fetchNomination(nominationNumber: string | number, partNumber?: string, configOverrides?: Partial<CachedApiCallConfig>): Promise<NominationResponse> {
+    return this.makeCongressApiCall<NominationResponse>(`/nomination/${this.congressionalTerm}/${nominationNumber}${partNumber ? `-${partNumber}` : ""}`, undefined, configOverrides);
+  }
+
+  // ===== TREATIES API METHODS =====
+
+  /**
+   * Fetches every treaty received in a Congress, or those changed since a time.
+   *
+   * @param congress Congress number
+   * @param fromDateTime ISO time; omit for all
+   * @returns List rows
+   */
+  protected async fetchAllTreaties(congress: number, fromDateTime?: string): Promise<TreatyInfo[]> {
+    return this.fetchAllPages<TreatyInfo>(`/treaty/${congress}`, "treaties" satisfies keyof TreatyListResponse, { fromDateTime }, { forceRefresh: true });
+  }
+
+  /**
+   * Fetches a treaty (or one part of it).
+   *
+   * @param treatyNumber Number
+   * @param suffix Part letter, for treaties in parts
+   * @param configOverrides Per-call cache overrides
+   * @returns The treaty (Congress.gov answers with an array; its first entry)
+   */
+  protected async fetchTreaty(treatyNumber: string | number, suffix?: string, configOverrides?: Partial<CachedApiCallConfig>): Promise<TreatyDetail | undefined> {
+    const response = await this.makeCongressApiCall<TreatyResponse>(`/treaty/${this.congressionalTerm}/${treatyNumber}${suffix ? `/${suffix.toUpperCase()}` : ""}`, undefined, configOverrides);
+    return response.treaty?.[0];
+  }
+
+  /**
+   * Fetches every bill of a Congress, or those changed since a time.
+   *
+   * @param congress Congress number
+   * @param fromDateTime ISO time; omit for all
+   * @returns List rows
+   */
+  protected async fetchAllBills(congress: number, fromDateTime?: string): Promise<BaseBillSummary[]> {
+    return this.fetchAllPages<BaseBillSummary>(`/bill/${congress}`, "bills", { fromDateTime }, { forceRefresh: true });
+  }
+
+  // ===== CONGRESS API METHODS =====
+
+  /**
+   * Fetches the current Congress (refreshed every 12 hours).
+   *
+   * @returns Congress info
+   */
+  protected async fetchCurrentCongress(): Promise<CongressInfo> {
+    const response = await this.makeCongressApiCall<CongressResponse>("/congress/current", undefined, { maxAgeMs: 12 * 3600 * 1000 });
+    return response.congress;
   }
 }

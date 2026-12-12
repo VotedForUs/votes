@@ -1,0 +1,227 @@
+{
+  "actions": [
+    {
+      "actionDate": "2025-06-12",
+      "recordedVotes": [
+        {
+          "chamber": "Senate",
+          "congress": 119,
+          "date": "2025-06-12T18:21:47Z",
+          "rollNumber": 311,
+          "sessionNumber": 1,
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00311.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 0,
+        "name": "Senate"
+      },
+      "text": "Amendment SA 2307 agreed to in Senate by Yea-Nay Vote. 67 - 30. Record Vote Number: 311.",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2025-06-12",
+      "recordedVotes": [
+        {
+          "chamber": "Senate",
+          "congress": 119,
+          "date": "2025-06-12T18:03:17Z",
+          "rollNumber": 310,
+          "sessionNumber": 1,
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00310.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 0,
+        "name": "Senate"
+      },
+      "text": "Motion to waive all applicable budgetary discipline with respect to amendment SA 2307 agreed to in Senate by Yea-Nay Vote. 64 - 33. Record Vote Number: 310.",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2025-06-12",
+      "sourceSystem": {
+        "code": 0,
+        "name": "Senate"
+      },
+      "text": "Point of order that the amendment violates section 4106 of H.Con.Res.71, 115th Congress raised in Senate with respect to amendment SA 2307.",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2025-06-12",
+      "sourceSystem": {
+        "code": 0,
+        "name": "Senate"
+      },
+      "text": "Considered by Senate. (consideration: CR S3366)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2025-06-11",
+      "sourceSystem": {
+        "code": 0,
+        "name": "Senate"
+      },
+      "text": "Considered by Senate. (consideration: CR S3336)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2025-06-11",
+      "recordedVotes": [
+        {
+          "chamber": "Senate",
+          "congress": 119,
+          "date": "2025-06-11T18:42:17Z",
+          "rollNumber": 305,
+          "sessionNumber": 1,
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00305.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 0,
+        "name": "Senate"
+      },
+      "text": "Cloture on amendment SA 2307 invoked in Senate by Yea-Nay Vote. 68 - 30. Record Vote Number: 305.",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2025-06-09",
+      "sourceSystem": {
+        "code": 0,
+        "name": "Senate"
+      },
+      "text": "Cloture motion on amendment SA 2307 presented in Senate. (CR S3335-3336)",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2025-06-09",
+      "sourceSystem": {
+        "code": 0,
+        "name": "Senate"
+      },
+      "text": "Amendment SA 2307 proposed by Senator Thune for Senator Hagerty. (consideration: CR S3276) In the nature of a substitute.",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "Intro-S",
+      "actionDate": "2025-06-05",
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "type": "IntroReferral"
+    },
+    {
+      "actionCode": "97000",
+      "actionDate": "2025-06-12",
+      "recordedVotes": [
+        {
+          "chamber": "Senate",
+          "congress": 119,
+          "date": "2025-06-12T18:03:17Z",
+          "rollNumber": 310,
+          "sessionNumber": 1,
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00310.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Roll call votes on amendments in Senate: Motion to waive all applicable budgetary discipline with respect to amendment SA 2307 agreed to in Senate by Yea-Nay Vote. 64 - 33. Record Vote Number: 310.",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "94000",
+      "actionDate": "2025-06-12",
+      "recordedVotes": [
+        {
+          "chamber": "Senate",
+          "congress": 119,
+          "date": "2025-06-12T18:21:47Z",
+          "rollNumber": 311,
+          "sessionNumber": 1,
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00311.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Senate amendment agreed to: Amendment SA 2307 agreed to in Senate by Yea-Nay Vote. 67 - 30. Record Vote Number: 311.",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "97000",
+      "actionDate": "2025-06-12",
+      "recordedVotes": [
+        {
+          "chamber": "Senate",
+          "congress": 119,
+          "date": "2025-06-12T18:21:47Z",
+          "rollNumber": 311,
+          "sessionNumber": 1,
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00311.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Roll call votes on amendments in Senate: Amendment SA 2307 agreed to in Senate by Yea-Nay Vote. 67 - 30. Record Vote Number: 311.",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "97000",
+      "actionDate": "2025-06-11",
+      "recordedVotes": [
+        {
+          "chamber": "Senate",
+          "congress": 119,
+          "date": "2025-06-11T18:42:17Z",
+          "rollNumber": 305,
+          "sessionNumber": 1,
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00305.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Roll call votes on amendments in Senate: Cloture on amendment SA 2307 invoked in Senate by Yea-Nay Vote. 68 - 30. Record Vote Number: 305.",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "93000",
+      "actionDate": "2025-06-09",
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Senate amendment proposed (on the floor): Amendment SA 2307 proposed by Senator Thune for Senator Hagerty.",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "91000",
+      "actionDate": "2025-06-05",
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Senate amendment submitted",
+      "type": "Floor"
+    }
+  ],
+  "pagination": {
+    "count": 15
+  },
+  "request": {
+    "amendmentNumber": "2307",
+    "amendmentType": "samdt",
+    "amendmentUrl": "https://api.congress.gov/v3/amendment/119/samdt/2307?format=json",
+    "congress": "119",
+    "contentType": "application/json",
+    "format": "json"
+  },
+  "_fixture": "Copy of a Congress.gov v3 response (2026-12-06)."
+}

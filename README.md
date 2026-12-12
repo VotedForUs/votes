@@ -2,6 +2,25 @@
 
 TypeScript library and CLI for fetching and analyzing U.S. Congressional floor votes from both House and Senate. Provides comprehensive access to Congress.gov API data with intelligent caching, vote details, and legislator information.
 
+
+## Vote-first data (v3): `vfu votes-sync`
+
+One file per vote (roll call, voice or unanimous consent), plus bills, amendments, nominations, treaties, rosters and legislators, each listing the official documents it came from. See [src/cli/AGENTS.md](src/cli/AGENTS.md) and [src/congress/AGENTS.md](src/congress/AGENTS.md).
+
+```bash
+CONGRESS_API_KEY=... npx vfu votes-sync --output src/data --summary data-pr.md
+# small real run: at most 5 new roll calls per chamber, no legislator files
+CONGRESS_API_KEY=... npx vfu votes-sync --output /tmp/scratch --limit 5 --no-legislators
+```
+
+The run stops before writing anything if one of the seven checks fails, and exits 1.
+
+```ts
+import type { VoteFile, BillFile, RosterFile, LegislatorFile } from "@votedforus/votes/types";
+import { parseVoteId, RosterIndex } from "@votedforus/votes";
+// Zod schemas for every file: voteFileSchema, subjectFileSchema, … in dist/types.zod.ts
+```
+
 ## Features
 
 - Fetch bills, votes, and legislator data from Congress.gov API

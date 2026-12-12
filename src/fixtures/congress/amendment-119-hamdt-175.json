@@ -1,0 +1,63 @@
+{
+  "amendment": {
+    "actions": {
+      "count": 89,
+      "url": "https://api.congress.gov/v3/amendment/119/hamdt/175/actions?format=json"
+    },
+    "amendedBill": {
+      "congress": 119,
+      "number": "1175",
+      "originChamber": "House",
+      "originChamberCode": "H",
+      "title": "Providing for consideration of the bill (H.R. 8035) to amend the FISA Amendments Act of 2008 to extend the authorities of title VII of the Foreign Intelligence Surveillance Act of 1978 through October 20, 2027, and for other purposes.",
+      "type": "HRES",
+      "updateDateIncludingText": "2026-09-19",
+      "url": "https://api.congress.gov/v3/bill/119/hres/1175?format=json"
+    },
+    "chamber": "House of Representatives",
+    "congress": 119,
+    "description": "An amendment to strike the first section after the resolving clause and insert a new paragraph providing for the consideration of H.R. 8035, title VII of the Foreign Intelligence Surveillance Act of 1978.",
+    "latestAction": {
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "links": [
+        {
+          "name": "Roll no. 123",
+          "url": "https://www.congress.gov/votes/house/119-2/123"
+        }
+      ],
+      "text": "On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123)."
+    },
+    "links": [
+      {
+        "name": "H.R. 8035",
+        "url": "https://www.congress.gov/bill/119th-congress/house-bill/8035"
+      }
+    ],
+    "number": "175",
+    "purpose": "Amendment sought to strike the first section after the resolving clause and insert a new paragraph providing for the consideration of H.R. 8035, title VII of the Foreign Intelligence Surveillance Act of 1978.",
+    "sponsors": [
+      {
+        "bioguideId": "S001189",
+        "district": 8,
+        "firstName": "Austin",
+        "fullName": "Rep. Scott, Austin [R-GA-8]",
+        "lastName": "Scott",
+        "party": "R",
+        "state": "GA",
+        "url": "https://api.congress.gov/v3/member/S001189?format=json"
+      }
+    ],
+    "submittedDate": "2026-04-17T04:00:00Z",
+    "type": "HAMDT",
+    "updateDate": "2026-07-04T04:09:20Z"
+  },
+  "request": {
+    "amendmentNumber": "175",
+    "amendmentType": "hamdt",
+    "congress": "119",
+    "contentType": "application/json",
+    "format": "json"
+  },
+  "_fixture": "Copy of a Congress.gov v3 response (2026-12-06)."
+}

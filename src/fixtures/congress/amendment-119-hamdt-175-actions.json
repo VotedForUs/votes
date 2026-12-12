@@ -1,0 +1,1864 @@
+{
+  "actions": [
+    {
+      "actionCode": "73000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123).",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "75000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "type": "Floor"
+    },
+    {
+      "actionCode": "74000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:14:13",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:14:13Z",
+          "rollNumber": 122,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll122.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "On ordering the previous question on the amendment and the resolution Agreed to by the Yeas and Nays: 211 - 210 (Roll no. 122).",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "75000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:14:13",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:14:13Z",
+          "rollNumber": 122,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll122.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "On ordering the previous question on the amendment and the Agreed to by the Yeas and Nays: 211 - 210 (Roll no. 122).",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "00:05:03",
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Amendment (A001) offered by Mr. Scott, Austin. (consideration: CR H2953; text: CR H2953)",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "75000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Roll call votes on amendments in House",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "75000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:14:13",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:14:13Z",
+          "rollNumber": 122,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll122.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Roll call votes on amendments in House",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "73000",
+      "actionDate": "2026-04-17",
+      "actionTime": "01:23:24",
+      "recordedVotes": [
+        {
+          "chamber": "House",
+          "congress": 119,
+          "date": "2026-04-17T05:23:24Z",
+          "rollNumber": 123,
+          "sessionNumber": 2,
+          "url": "https://clerk.house.gov/evs/2026/roll123.xml"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House amendment not agreed to: On agreeing to the Scott, Austin amendment (A001) Failed by the Yeas and Nays: 200 - 220 (Roll no. 123). ",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "71000",
+      "actionDate": "2026-04-17",
+      "actionTime": "00:05:03",
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "House Amendment Offered",
+      "type": "Floor"
+    }
+  ],
+  "pagination": {
+    "count": 89
+  },
+  "request": {
+    "amendmentNumber": "175",
+    "amendmentType": "hamdt",
+    "amendmentUrl": "https://api.congress.gov/v3/amendment/119/hamdt/175?format=json",
+    "congress": "119",
+    "contentType": "application/json",
+    "format": "json"
+  },
+  "_fixture": "Copy of a Congress.gov v3 response (2026-12-06)."
+}

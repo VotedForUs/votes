@@ -1,0 +1,81 @@
+{
+  "bill": {
+    "actions": {
+      "count": 9,
+      "url": "https://api.congress.gov/v3/bill/119/hres/1175/actions?format=json"
+    },
+    "amendments": {
+      "count": 1,
+      "url": "https://api.congress.gov/v3/bill/119/hres/1175/amendments?format=json"
+    },
+    "committeeReports": [
+      {
+        "citation": "H. Rept. 119-610",
+        "url": "https://api.congress.gov/v3/committee-report/119/HRPT/610?format=json"
+      }
+    ],
+    "committees": {
+      "count": 1,
+      "url": "https://api.congress.gov/v3/bill/119/hres/1175/committees?format=json"
+    },
+    "congress": 119,
+    "introducedDate": "2026-04-15",
+    "latestAction": {
+      "actionDate": "2026-04-17",
+      "actionTime": "02:08:38",
+      "text": "Motion to reconsider laid on the table Agreed to without objection."
+    },
+    "legislationUrl": "https://www.congress.gov/bill/119th-congress/house-resolution/1175",
+    "number": "1175",
+    "originChamber": "House",
+    "originChamberCode": "H",
+    "policyArea": {
+      "name": "Congress"
+    },
+    "relatedBills": {
+      "count": 2,
+      "url": "https://api.congress.gov/v3/bill/119/hres/1175/relatedbills?format=json"
+    },
+    "sponsors": [
+      {
+        "bioguideId": "S001189",
+        "district": 8,
+        "firstName": "Austin",
+        "fullName": "Rep. Scott, Austin [R-GA-8]",
+        "isByRequest": "N",
+        "lastName": "Scott",
+        "party": "R",
+        "state": "GA",
+        "url": "https://api.congress.gov/v3/member/S001189?format=json"
+      }
+    ],
+    "subjects": {
+      "count": 3,
+      "url": "https://api.congress.gov/v3/bill/119/hres/1175/subjects?format=json"
+    },
+    "summaries": {
+      "count": 1,
+      "url": "https://api.congress.gov/v3/bill/119/hres/1175/summaries?format=json"
+    },
+    "textVersions": {
+      "count": 1,
+      "url": "https://api.congress.gov/v3/bill/119/hres/1175/text?format=json"
+    },
+    "title": "Providing for consideration of the bill (H.R. 8035) to amend the FISA Amendments Act of 2008 to extend the authorities of title VII of the Foreign Intelligence Surveillance Act of 1978 through October 20, 2027, and for other purposes.",
+    "titles": {
+      "count": 2,
+      "url": "https://api.congress.gov/v3/bill/119/hres/1175/titles?format=json"
+    },
+    "type": "HRES",
+    "updateDate": "2026-09-19T23:25:36Z",
+    "updateDateIncludingText": "2026-09-19T23:25:36Z"
+  },
+  "request": {
+    "billNumber": "1175",
+    "billType": "hres",
+    "congress": "119",
+    "contentType": "application/json",
+    "format": "json"
+  },
+  "_fixture": "Copy of a Congress.gov v3 response (2026-12-06)."
+}

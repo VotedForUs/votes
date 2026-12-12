@@ -66,8 +66,9 @@ export function processTypesFile(
     if (insideDeclareModule) {
       // Track if we're in a comment block at the start of the module
       if (!inModuleHeaderComment && moduleHeaderCommentBuffer.length === 0 && trimmedLine.startsWith('/**')) {
-        inModuleHeaderComment = true;
         moduleHeaderCommentBuffer.push(line);
+        // A one-line comment (`/** … */`) is already closed; only a multi-line one swallows the lines that follow
+        inModuleHeaderComment = !trimmedLine.endsWith('*/');
         continue;
       }
       

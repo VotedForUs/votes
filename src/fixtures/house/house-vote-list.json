@@ -1,0 +1,80 @@
+{
+  "houseRollCallVotes": [
+    {
+      "congress": 119,
+      "identifier": 1192202674,
+      "legislationNumber": "1075",
+      "legislationType": "HRES",
+      "legislationUrl": "https://www.congress.gov/bill/119/house-resolution/1075",
+      "result": "Passed",
+      "rollCallNumber": 74,
+      "sessionNumber": 2,
+      "sourceDataURL": "https://clerk.house.gov/evs/2026/roll074.xml",
+      "startDate": "2026-02-24T14:18:00-05:00",
+      "updateDate": "2026-02-25T14:09:11-05:00",
+      "url": "https://api.congress.gov/v3/house-vote/119/2/74",
+      "voteType": "Recorded Vote"
+    },
+    {
+      "congress": 119,
+      "identifier": 1192202672,
+      "legislationNumber": "2503",
+      "legislationType": "S",
+      "legislationUrl": "https://www.congress.gov/bill/119/senate-bill/2503",
+      "result": "Failed",
+      "rollCallNumber": 72,
+      "sessionNumber": 2,
+      "sourceDataURL": "https://clerk.house.gov/evs/2026/roll072.xml",
+      "startDate": "2026-02-24T14:04:00-05:00",
+      "updateDate": "2026-02-25T13:54:14-05:00",
+      "url": "https://api.congress.gov/v3/house-vote/119/2/72",
+      "voteType": "2/3 Yea-And-Nay"
+    },
+    {
+      "congress": 119,
+      "identifier": 1192202671,
+      "legislationNumber": "6329",
+      "legislationType": "HR",
+      "legislationUrl": "https://www.congress.gov/bill/119/house-bill/6329",
+      "result": "Passed",
+      "rollCallNumber": 71,
+      "sessionNumber": 2,
+      "sourceDataURL": "https://clerk.house.gov/evs/2026/roll071.xml",
+      "startDate": "2026-02-24T13:57:00-05:00",
+      "updateDate": "2026-02-25T13:53:21-05:00",
+      "url": "https://api.congress.gov/v3/house-vote/119/2/71",
+      "voteType": "2/3 Yea-And-Nay"
+    },
+    {
+      "congress": 119,
+      "identifier": 119220261,
+      "result": "Passed",
+      "rollCallNumber": 1,
+      "sessionNumber": 2,
+      "sourceDataURL": "https://clerk.house.gov/evs/2026/roll001.xml",
+      "startDate": "2026-01-06T18:58:00-05:00",
+      "updateDate": "2026-01-07T18:53:12-05:00",
+      "url": "https://api.congress.gov/v3/house-vote/119/2/1",
+      "voteType": "Quorum"
+    },
+    {
+      "congress": 119,
+      "identifier": 11922026106,
+      "result": "Passed",
+      "rollCallNumber": 106,
+      "sessionNumber": 2,
+      "sourceDataURL": "https://clerk.house.gov/evs/2026/roll106.xml",
+      "startDate": "2026-03-27T20:26:00-04:00",
+      "updateDate": "2026-03-28T20:23:19-04:00",
+      "url": "https://api.congress.gov/v3/house-vote/119/2/106",
+      "voteType": "Yea-and-Nay"
+    }
+  ],
+  "request": {
+    "congress": "119",
+    "contentType": "application/json",
+    "format": "json",
+    "session": "2"
+  },
+  "_fixture": "Trimmed copy of Congress.gov /house-vote/119/2 (2026-12-06): three newest rows plus the out-of-scope rows (a quorum call and a vote with no measure); pagination removed."
+}
