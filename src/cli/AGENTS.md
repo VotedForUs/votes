@@ -34,7 +34,8 @@ Anything you change here runs unattended against production data the next mornin
 
 One `CongressApi` per Congress in play (the current one from `/congress/current`, plus the previous one for 90 days after a changeover). Steps: rosters → roll calls from the chamber indexes (new ones, plus corrections) → subjects named by changed roll calls or changed on Congress.gov since the last run (all on the first run) → legislator files → the 7 checks (`src/congress/checks.ts`). **A failed check writes nothing** and exits 1.
 
-- State: `{cache}/votes-sync-state.json` (last successful run per Congress). Lose it and the next run lists every subject again (about 15,000 bill action requests, 3–4 hours at the rate limit).
+- `--limit N` is for small real runs: at most N new roll calls per chamber, only the subjects they name, and the state file is left alone.
+- State: `{cache}/votes-sync-state.json` (last successful full run per Congress). Lose it and the next run lists every subject again (about 15,000 bill action requests, 3–4 hours at the rate limit).
 - Files are written only when their content changes (`writeIfChanged`); a vote re-fetched with an unchanged body keeps its retrieval times (`keepRetrievalTimes`).
 - `src/cli/votes-sync.test.ts` runs the whole pipeline offline on real responses from `src/fixtures/`. `src/cli/types-zod.test.ts` checks that `dist/types.zod.ts` has a schema for every file and accepts real ones.
 - The `processTypesFile` bundle step once dropped every declaration after a one-line `/** … */` comment inside a module (it never closed the comment). Fixed; covered by a test.

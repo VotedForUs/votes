@@ -45,7 +45,12 @@ export interface VotesSyncOptions {
   congresses?: number[];
   /** YYYY-MM-DD; default today (UTC) */
   today?: string;
-  /** Most new roll calls to fetch per chamber per Congress (small real runs) */
+  /**
+   * Small real runs: at most this many new roll calls per chamber per Congress,
+   * and only the subjects those roll calls name (no "changed on Congress.gov"
+   * listing). A limited run does not count as the last run, so the next full
+   * run still lists every subject changed since the last full one.
+   */
   limit?: number;
   /** Re-fetch Senate votes this many days old or newer (default 14) */
   senateRecheckDays?: number;
@@ -201,10 +206,14 @@ export async function votesSync(options: VotesSyncOptions): Promise<VotesSyncRep
 
     // 3. Subjects
     const since = state.lastRun[String(congress)];
-    for (const kind of ["bill", "nomination", "treaty"] as const) {
-      const listed = await api.listChangedSubjects(kind, since);
-      for (const ref of listed) changedSubjects.add(ref.id);
-      log(`${congress} ${kind}s ${since ? `changed since ${since}` : "listed"}: ${listed.length}`);
+    if (options.limit === undefined) {
+      for (const kind of ["bill", "nomination", "treaty"] as const) {
+        const listed = await api.listChangedSubjects(kind, since);
+        for (const ref of listed) changedSubjects.add(ref.id);
+        log(`${congress} ${kind}s ${since ? `changed since ${since}` : "listed"}: ${listed.length}`);
+      }
+    } else {
+      log(`${congress} limited run: only subjects named by the roll calls fetched`);
     }
     const rollCallsBySubject = new Map<string, Set<string>>();
     for (const v of votes.values()) {
@@ -275,9 +284,11 @@ export async function votesSync(options: VotesSyncOptions): Promise<VotesSyncRep
   for (const w of pendingWrites) {
     if (writeIfChanged(w.file, w.value) && w.file.includes(`${path.sep}legislators${path.sep}`)) report.legislatorsWritten++;
   }
-  for (const c of congresses) state.lastRun[String(c)] = runStarted;
-  fs.mkdirSync(path.dirname(statePath), { recursive: true });
-  fs.writeFileSync(statePath, JSON.stringify(state, null, 2));
+  if (options.limit === undefined) {
+    for (const c of congresses) state.lastRun[String(c)] = runStarted;
+    fs.mkdirSync(path.dirname(statePath), { recursive: true });
+    fs.writeFileSync(statePath, JSON.stringify(state, null, 2));
+  }
   report.written = true;
   return report;
 }
