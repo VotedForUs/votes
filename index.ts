@@ -1,70 +1,43 @@
-// Main exports for @votedforus/votes package
+// @votedforus/votes: vote-first congressional data.
+// Every type is also available from `@votedforus/votes/types`, and every file
+// type has a Zod schema in `dist/types.zod.ts`.
 
-// Core classes
-export { Legislators } from './src/legislators/legislators.js';
-export { CongressApi, getBillState, isBillRejectedOrDead, isVotePassed } from './src/congress/congress-api.js';
-
-// Utility classes
+// Classes
+export { Legislators, LEGISLATORS_CURRENT_URL, LEGISLATORS_HISTORICAL_URL, LEGISLATORS_SOCIAL_URL, SENATE_MEMBERS_URL } from './src/legislators/legislators.js';
+export { CongressApi } from './src/congress/congress-api.js';
 export { XmlUtils } from './src/utils/xml-utils.js';
 export { YamlUtils } from './src/utils/yaml-utils.js';
 
-// Vote-first (v3) records: ids, builders' helpers, checks and the sync
+// The sync, and the helpers a consumer of its files needs
+export { votesSync } from './src/cli/votes-sync.js';
 export { rollCallVoteId, unrecordedVoteId, parseVoteId, billId, amendmentId, nominationId, treatyId, subjectTypeOfId } from './src/congress/ids.js';
 export { castCategory, outcomeOf } from './src/congress/vote-normalize.js';
+export { getBillState } from './src/congress/bill-state.js';
 export { runChecks, formatChecks } from './src/congress/checks.js';
 export { RosterIndex } from './src/legislators/roster.js';
-export { votesSync } from './src/cli/votes-sync.js';
+export { BILL_TYPES, AMENDMENT_TYPES } from './src/api-congress-gov/abstract-api.types.js';
 
-export {
-  LEGISLATORS_CURRENT_URL,
-  LEGISLATORS_SOCIAL_URL
-} from './src/legislators/legislators.js';
-
-// Type exports
+// Files written to disk
 export type {
-  // Legislator types
-  Legislator,
-  LegislatorBio,
-  LegislatorId,
-} from './src/legislators/legislators.types.js';
-
-export type {
-  // Base API types
-  MemberInfo,
-  MemberTerm,
-  BaseBillSummary,
-  ExtendedBillSummary,
-  BillAction,
-  BillLatestAction,
-  CommitteeInfo,
-  NominationInfo,
-  HouseRollCallVote,
-  HouseVoteMember,
-  HouseVoteMemberVotes,
-  BillSubject,
-  BillPolicyArea,
-  BillSponsor,
-  BillCosponsor,
-  BillCommittee,
-  BillRelatedBill,
-  BillAmendment,
-  RecordedVote,
-} from './src/api-congress-gov/abstract-api.types.js';
-
-export type {
-  // Congress domain types
-  BillWithActions,
-  BillState,
-  ChamberVote,
-  BillChamberVotes,
-  VoteCast,
+  VoteFile,
+  RollCallVoteFile,
+  UnrecordedVoteFile,
   VoteRecordType,
+  VoteResult,
+  CastCategory,
+  CategoryCounts,
+  SubjectFile,
+  SubjectRef,
+  SubjectType,
+  BillFile,
+  BillState,
+  AmendmentFile,
+  NominationFile,
+  NominationStatus,
+  TreatyFile,
+  TimelineEntry,
+  FinalVotes,
+  LatestAction,
 } from './src/congress/congress-api.types.js';
-// Changelog utilities
-export { generateChangeSummary, buildMarkdown } from './src/cli/changelog.js';
-export type {
-  ChangelogEntry,
-  RawChange,
-  GenerateChangeSummaryOptions,
-  BuildMarkdownOptions,
-} from './src/cli/changelog.types.js';
+export type { RosterFile, Seat, LegislatorFile, PartyStretch, LegislatorPortrait } from './src/legislators/legislators.types.js';
+export type { SourceRef, Chamber, BillType, AmendmentType } from './src/api-congress-gov/abstract-api.types.js';

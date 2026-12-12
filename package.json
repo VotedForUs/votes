@@ -1,7 +1,7 @@
 {
   "name": "@votedforus/votes",
   "version": "1.1.10",
-  "description": "TypeScript library and CLI for fetching and analyzing U.S. Congressional floor votes from House and Senate via Congress.gov API",
+  "description": "Vote-first U.S. Congress floor vote data (roll call, voice, unanimous consent) from Congress.gov, senate.gov and congress-legislators, with provenance for every file",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -28,8 +28,6 @@
     "build:typesfile": "tsc --ignoreConfig --ignoreDeprecations 6.0 src/types.ts -d --emitDeclarationOnly --module amd --outFile ./dist/types.bundle.d.ts --skipLibCheck --moduleResolution node10 && tsx src/cli/index.ts types --input ./dist/types.bundle.d.ts --output ./dist/types.bundle.d.ts",
     "build:typesfile:process": "tsx src/cli/index.ts types --input ./dist/types.bundle.d.ts --output ./dist/types.bundle.d.ts",
     "build:schema": "ts-to-zod --skipValidation",
-    "bills:generate": "tsx src/cli/index.ts bills",
-    "bill": "tsx src/cli/index.ts bill",
     "test": "node --import tsx test.config.js --coverage",
     "test:types": "tsc --project tsconfig.json --noEmit",
     "test:types:test": "tsc --project tsconfig.test.json --noEmit",

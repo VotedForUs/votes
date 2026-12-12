@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import * as yaml from "js-yaml";
 import { XmlUtils } from "../utils/xml-utils.js";
 import type { RawLegislator, RawSenateMemberData } from "../legislators/legislators-raw-files.types.js";
-import { Legislators, LEGISLATORS_CURRENT_URL, LEGISLATORS_HISTORICAL_URL, SENATE_MEMBERS_URL } from "../legislators/legislators.js";
+import { Legislators, LEGISLATORS_CURRENT_URL, LEGISLATORS_HISTORICAL_URL, LEGISLATORS_SOCIAL_URL, SENATE_MEMBERS_URL } from "../legislators/legislators.js";
 import { MockYamlUtils } from "../utils/mocks/mock-yaml-utils.js";
 import { MockXmlUtils } from "../utils/mocks/mock-xml-utils.js";
 
@@ -63,6 +63,7 @@ export function fixtureSenateMembers(): RawSenateMemberData {
 export function mockLegislatorSources(): void {
   MockYamlUtils.setMockData(LEGISLATORS_CURRENT_URL, fixtureText("legislators/legislators-current.yaml"));
   MockYamlUtils.setMockData(LEGISLATORS_HISTORICAL_URL, fixtureText("legislators/legislators-historical.yaml"));
+  MockYamlUtils.setMockData(LEGISLATORS_SOCIAL_URL, fixtureText("legislators/legislators-social-media.yaml"));
   MockXmlUtils.setMockData(SENATE_MEMBERS_URL, fixtureText("senate/cvc_member_data.xml"));
 }
 

@@ -2,10 +2,6 @@ import { YamlDownloadConfig, YamlDownloadResult } from "../yaml-utils.js";
 import * as yaml from "js-yaml";
 import { sourceRefFor } from "../source-ref.js";
 // import { RawLegislatorsData, RawLegislatorsSocialMediaData } from '../../legislators/congress-legislators.types.js'; // Unused import
-import {
-  mockLegislatorsData,
-  mockSocialMediaData,
-} from "../../legislators/mocks/mock-data.js";
 
 /**
  * Mock implementation of YamlUtils for testing
@@ -70,11 +66,7 @@ export class MockYamlUtils {
     if (this.fromCacheData.has(url)) return respond(this.fromCacheData.get(url), true);
     if (this.mockData.has(url)) return respond(this.mockData.get(url), false);
 
-    // Default mock data based on URL
-    if (url.includes("legislators-current.yaml")) return respond(mockLegislatorsData, false);
-    if (url.includes("legislators-social-media.yaml")) return respond(mockSocialMediaData, false);
-
-    // If no specific mock data, return empty array
+    // No mock data for this URL: an empty file
     return respond([], false);
   }
 
@@ -106,15 +98,6 @@ export class MockYamlUtils {
       return this.mockData.get(url);
     }
 
-    // Default mock data based on URL
-    if (url.includes("legislators-current.yaml")) {
-      return mockLegislatorsData as T;
-    }
-
-    if (url.includes("legislators-social-media.yaml")) {
-      return mockSocialMediaData as T;
-    }
-
     return [] as T;
   }
 
@@ -126,14 +109,6 @@ export class MockYamlUtils {
       throw new Error(this.errorMessage);
     }
 
-    // Return mock data based on cache path
-    if (cachePath.includes("legislators-current")) {
-      return mockLegislatorsData as T;
-    }
-
-    if (cachePath.includes("legislators-social-media")) {
-      return mockSocialMediaData as T;
-    }
 
     return [] as T;
   }

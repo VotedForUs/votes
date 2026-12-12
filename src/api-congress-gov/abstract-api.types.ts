@@ -481,6 +481,9 @@ export type AmendedItem = {
   url: string;
 }
 
+/** An amendment's sponsor: a bill sponsor's fields, without district or middle name */
+export type AmendmentSponsor = Pick<BillSponsor, 'bioguideId' | 'firstName' | 'fullName' | 'lastName' | 'party' | 'state' | 'url'>;
+
 /** /amendment/{congress}/{type}/{number} */
 export type AmendmentDetail = {
   actions?: { count: number; url: string };
@@ -493,10 +496,10 @@ export type AmendmentDetail = {
   description?: string;
   latestAction?: BillLatestAction & { links?: Array<{ name: string; url: string }> };
   number: string;
-  onBehalfOfSponsor?: Array<Pick<BillSponsor, 'bioguideId' | 'firstName' | 'fullName' | 'lastName' | 'party' | 'state' | 'url'> & { type: string }>;
+  onBehalfOfSponsor?: Array<AmendmentSponsor & { type: string }>;
   proposedDate?: string;
   purpose?: string;
-  sponsors?: Array<Pick<BillSponsor, 'bioguideId' | 'firstName' | 'fullName' | 'lastName' | 'party' | 'state' | 'url'>>;
+  sponsors?: AmendmentSponsor[];
   submittedDate?: string;
   textVersions?: { count: number; url: string };
   /** e.g. "SAMDT" (one of AMENDMENT_TYPES, uppercase) */
