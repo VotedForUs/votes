@@ -119,12 +119,21 @@ describe("votesSync (offline, real responses)", () => {
     assert.equal(fs.existsSync(path.join(R, "data/119")), false);
   });
 
-  it("honours --limit (0: no new roll calls, nothing indexed as missing)", async () => {
+  it("honours --limit: few roll calls, only their subjects, not recorded as the last run", async () => {
     serve();
+    const listed: string[] = [];
     const report = await votesSync(options({ limit: 0 }));
     assert.deepEqual(report.added, []);
     assert.deepEqual(report.checks.errors, []);
+    for (const call of fetchMock.callHistory.calls()) listed.push(new URL(call.url).pathname);
+    assert.ok(!listed.some((p) => /^\/v3\/(bill|nomination|treaty)\/119$/.test(p)), "no subject listing");
+    assert.equal(fs.existsSync(path.join(R, "cache/votes-sync-state.json")), false);
+
+    const full = await votesSync(options());
+    assert.ok(full.added.includes("119-h-2-123"));
+    assert.ok(fs.existsSync(path.join(R, "cache/votes-sync-state.json")));
   });
+
 
 });
 
