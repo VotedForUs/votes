@@ -1,75 +1,10 @@
-// Domain types for legislator data output
-
-import { MemberInfo, Depiction, Chamber, SourceRef } from "../api-congress-gov/abstract-api.types.js";
-import { 
-  RawLegislatorBio, 
-  RawLegislatorTerm, 
-  RawLegislatorSocial,
-  RawLegislatorId,
-  RawLegislatorName,
-} from "./legislators-raw-files.types.js";
-
-export type LegislatorBio = RawLegislatorBio & {
-  lis_member_id?: string;
-  address?: string;
-  office?: string;
-  phone?: string;
-}
-
 /**
- * Legislator ID type that combines:
- * - RawLegislatorId (from legislators-current.yaml)
- * - RawLegislatorSocial (social media properties)
- * - Fallback id properties from RawLegislatorSocialMedia['id']
+ * Roster and legislator files written to disk by `vfu votes-sync`, derived
+ * from the YAML record types and Congress.gov's `MemberInfo`.
  */
-export type LegislatorId = RawLegislatorId & RawLegislatorSocial & {
-  bioguide: string; // required, from RawLegislatorId
-  // thomas, govtrack from RawLegislatorId, can be overridden by social media fallback
-}
+import type { MemberInfo, Depiction, Chamber, SourceRef } from "../api-congress-gov/abstract-api.types.js";
+import type { RawLegislatorTerm, RawLegislatorSocial, RawLegislatorId, RawLegislatorName } from "./legislators-raw-files.types.js";
 
-/**
- * Legislator type representing merged data from all sources
- * This combines data from:
- * - api.congress.gov /member endpoint (MemberInfo) - highest priority
- * - cvc_member_data.xml (for senators only) - second priority
- * - legislators-social-media.yaml - third priority
- * - legislators-current.yaml - lowest priority
- * 
- * Extends MemberInfo with additional legacy fields from YAML/XML sources
- */
-export type Legislator = MemberInfo & {
-  // Legacy fields from YAML/XML that may not be in MemberInfo
-  id?: LegislatorId;
-  name?: RawLegislatorName;
-  bio?: LegislatorBio;
-  latest_term?: RawLegislatorTerm;
-  
-  // Senate LIS member ID (blank for House members)
-  lis_member_id?: string;
-  
-  // Committees (merged from both API and Senate XML)
-  committees?: Array<{
-    name?: string;
-    code?: string;
-  }>;
-}
-
-export type LegislatorSmall = {
-  id: string;
-  bioguide: string;
-  name?: string;
-  lastName?: string;
-  state?: string;
-  party?: string;
-  district?: number;
-  nameTitle: string;
-  attribution?: string;
-  imageUrl?: string;
-  stateRank?: string;
-  type?: string;
-  lis_member_id?: string;
-}
-// ===== v3: rosters and legislator files (written to disk) =====
 
 /**
  * One continuous stretch of one member in one seat with one party, within a
@@ -130,8 +65,16 @@ export type LegislatorFile = {
   officialWebsiteUrl?: MemberInfo["officialWebsiteUrl"];
   /** Other ids from the YAML (govtrack, opensecrets, …); arrays joined with commas */
   ids?: Record<string, string | number>;
+  /** Official (not campaign) social accounts, from legislators-social-media.yaml */
+  social?: LegislatorSocial;
   sources: SourceRef[];
 };
+
+/**
+ * Official social account names. A named type: ts-to-zod makes an inline
+ * `prop?: Pick<…>` required.
+ */
+export type LegislatorSocial = Pick<RawLegislatorSocial, "twitter" | "facebook" | "youtube" | "instagram">;
 
 /** A stretch of one party; `end` is absent while it lasts. */
 export type PartyStretch = {

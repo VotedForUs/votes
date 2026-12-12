@@ -2,7 +2,7 @@
 
 | File | Role |
 |------|------|
-| `fetchUtils.ts` | `makeCachedApiCall` (Congress.gov), `makeHttpRequest` (status → typed `FetchError`), `getCacheFilePath`, `readCacheFile`, `clearApiCache` |
+| `fetchUtils.ts` | `makeCachedApiCall` (Congress.gov), `makeHttpRequest` / `makeHttpTextRequest` (status → typed `FetchError`), `getCacheFilePath`, `downloadFile` (portraits) |
 | `cache-config.ts` | `CacheConfig`: root `.cache/` dir and named subdirectories |
 | `xml-utils.ts` | `XmlUtils.downloadXml`: download + cache raw XML, parse with fast-xml-parser |
 | `yaml-utils.ts` | `YamlUtils.downloadYaml[Multiple]`: download, parse with js-yaml, cache the parsed result |

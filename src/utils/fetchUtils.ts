@@ -174,57 +174,12 @@ export async function makeHttpTextRequest(
 
 
 /**
- * Makes a generic API call with custom headers and options
- * @param url - The full URL to fetch
- * @param options - Fetch options including headers, method, body, etc.
- * @param fetchFunction - Optional custom fetch function (for testing)
- * @returns Promise resolving to the parsed JSON response
- */
-export async function makeApiCall<T>(
-  url: string,
-  options: RequestInit = {},
-  fetchFunction: typeof fetch = fetch,
-): Promise<T> {
-  const defaultHeaders = {
-    'Content-Type': 'application/json',
-    'Accept': 'application/json',
-  };
-
-  const mergedOptions: RequestInit = {
-    ...options,
-    headers: {
-      ...defaultHeaders,
-      ...options.headers,
-    },
-  };
-
-  return makeHttpRequest<T>(url, mergedOptions, fetchFunction);
-}
-
-/**
  * Utility function to check if an error is a FetchError
  * @param error - The error to check
  * @returns True if the error is a FetchError with status information
  */
 export function isFetchError(error: unknown): error is FetchError {
   return error instanceof Error && 'status' in error;
-}
-
-/**
- * Utility function to get error message from various error types
- * @param error - The error to extract message from
- * @returns A user-friendly error message
- */
-export function getErrorMessage(error: unknown): string {
-  if (isFetchError(error)) {
-    return error.message;
-  }
-  
-  if (error instanceof Error) {
-    return error.message;
-  }
-  
-  return String(error);
 }
 
 /**
@@ -243,28 +198,6 @@ function cacheExists(
   } catch (error) {
     console.warn(`Error checking cache existence for ${cacheFilePath}:`, error);
     return false;
-  }
-}
-
-/**
- * Reads and parses a cache file if it exists
- * @param cacheFilePath - Full path to the cache file
- * @param fsModule - Optional custom fs module (for testing)
- * @returns Parsed cache data or null if file doesn't exist or is invalid
- */
-export function readCacheFile<T>(
-  cacheFilePath: string,
-  fsModule: typeof fs = fs,
-): T | null {
-  try {
-    if (!fsModule.existsSync(cacheFilePath)) {
-      return null;
-    }
-    const cachedData = fsModule.readFileSync(cacheFilePath, "utf8");
-    return JSON.parse(cachedData) as T;
-  } catch (error) {
-    console.warn(`Error reading cache file ${cacheFilePath}:`, error);
-    return null;
   }
 }
 
@@ -407,42 +340,6 @@ export async function makeCachedApiCall<T>(
     const errorMessage = error instanceof Error ? error.message : String(error);
     console.error(`Error fetching ${endpoint}:`, errorMessage);
     throw createFetchError(`Error fetching ${endpoint}: ${errorMessage}`);
-  }
-}
-
-/**
- * Clears API cache files, optionally filtered by endpoint pattern
- * @param cacheDir - Directory containing cached API files
- * @param endpointPattern - Optional pattern to match endpoint subdirectories (e.g., "member" for /member/* endpoints)
- * @param fsModule - Optional custom fs module (for testing)
- */
-export function clearApiCache(
-  cacheDir: string,
-  endpointPattern?: string,
-  fsModule: typeof fs = fs,
-): void {
-  try {
-    if (!fsModule.existsSync(cacheDir)) {
-      console.log(`Cache directory does not exist: ${cacheDir}`);
-      return;
-    }
-
-    if (endpointPattern) {
-      // Clear specific subdirectory matching the pattern
-      const targetDir = path.join(cacheDir, endpointPattern);
-      if (fsModule.existsSync(targetDir)) {
-        fsModule.rmSync(targetDir, { recursive: true, force: true });
-        console.log(`Cleared cached directory: ${targetDir}`);
-      } else {
-        console.log(`No cache directory found for pattern "${endpointPattern}"`);
-      }
-    } else {
-      // Clear all cache
-      fsModule.rmSync(cacheDir, { recursive: true, force: true });
-      console.log(`Cleared all API cache in: ${cacheDir}`);
-    }
-  } catch (error) {
-    console.warn(`Failed to clear API cache: ${error}`);
   }
 }
 

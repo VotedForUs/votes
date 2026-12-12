@@ -74,22 +74,7 @@ export class CacheConfig {
     return this.getCacheDir("legislators");
   }
 
-  /**
-   * Gets the bills cache directory
-   */
-  static getBillsCacheDir(congress?: number, billType?: string): string {
-    const dirs = ["bills"];
-    if (congress) dirs.push(congress.toString());
-    if (billType) dirs.push(billType);
-    return this.getCacheDir(...dirs);
-  }
 
-  /**
-   * Gets the votes cache directory
-   */
-  static getVotesCacheDir(): string {
-    return this.getCacheDir("votes");
-  }
 
   /**
    * Override the root cache directory (useful for testing)

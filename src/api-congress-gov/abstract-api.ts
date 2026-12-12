@@ -1,25 +1,16 @@
-import * as fs from "fs";
 import * as path from "path";
 import { AsyncLocalStorage } from "node:async_hooks";
-import { makeCachedApiCall, getCacheFilePath, CachedApiCallConfig } from "../utils/fetchUtils.js";
+import { makeCachedApiCall, CachedApiCallConfig } from "../utils/fetchUtils.js";
 import {
   HouseRollCallVote,
   HouseRollCallVoteDetails,
   HouseVoteMember,
-  HouseVoteListResponse,
   HouseVoteResponse,
   HouseMembersResponse,
   BillResponse,
-  BillActionsResponse,
   BillTitlesResponse,
-  BillListResponse,
   BaseBillSummary,
   MemberResponse,
-  MemberListResponse,
-  SponsoredLegislationResponse,
-  CosponsoredLegislationResponse,
-  CommitteeListResponse,
-  NominationListResponse,
   NominationInfo,
   NominationResponse,
   AmendmentResponse,
@@ -147,7 +138,6 @@ export abstract class AbstractCongressApi {
    * Abstract method for chamber-specific initialization
    */
   protected abstract initializeSpecific(): Promise<void>;
-
 
   /**
    * Ensures the class is initialized before performing operations
@@ -328,41 +318,6 @@ export abstract class AbstractCongressApi {
   // ===== BILLS API METHODS =====
 
   /**
-   * Fetches all bills for a given congress
-   */
-  protected async fetchBills(
-    congress: number,
-    params?: { offset?: number; limit?: number; fromDateTime?: string; toDateTime?: string },
-  ): Promise<BaseBillSummary[]> {
-    const endpoint = `/bill/${congress}`;
-    const response = await this.makeCongressApiCall<BillListResponse>(endpoint, params);
-
-    if (!response.bills || !Array.isArray(response.bills)) {
-      throw new Error("Invalid API response: bills array is missing");
-    }
-
-    return response.bills;
-  }
-
-  /**
-   * Fetches bills for a given congress and bill type
-   */
-  protected async fetchBillsByType(
-    congress: number,
-    billType: string,
-    params?: { offset?: number; limit?: number; fromDateTime?: string; toDateTime?: string },
-  ): Promise<BaseBillSummary[]> {
-    const endpoint = `/bill/${congress}/${billType.toLowerCase()}`;
-    const response = await this.makeCongressApiCall<BillListResponse>(endpoint, params);
-
-    if (!response.bills || !Array.isArray(response.bills)) {
-      throw new Error("Invalid API response: bills array is missing");
-    }
-
-    return response.bills;
-  }
-
-  /**
    * Fetches bill information from Congress.gov API with caching
    * Returns the raw API response
    */
@@ -385,84 +340,6 @@ export abstract class AbstractCongressApi {
     } catch (error) {
       console.warn(
         `Error fetching bill information for ${billType} ${billNumber}:`,
-        error,
-      );
-      return undefined;
-    }
-  }
-
-  /**
-   * Fetches bill actions from Congress.gov API with caching
-   * Returns the raw API response containing all actions for the bill
-   * Automatically paginates to fetch all actions if there are more than 250
-   */
-  protected async fetchBillActions(
-    billType: string,
-    billNumber: string,
-    params?: { offset?: number; limit?: number },
-  ): Promise<BillActionsResponse | undefined> {
-    try {
-      if (!billType || !billNumber) {
-        return undefined;
-      }
-
-      const endpoint = `/bill/${this.congressionalTerm}/${billType.toLowerCase()}/${billNumber}/actions`;
-      const pageLimit = params?.limit || 250; // Use 250 as default to get most actions in one call
-      
-      // Fetch first page
-      const firstResponse = await this.makeCongressApiCall<BillActionsResponse>(endpoint, {
-        ...params,
-        offset: params?.offset || 0,
-        limit: pageLimit,
-      });
-
-      if (!firstResponse?.actions) {
-        return firstResponse;
-      }
-
-      // Check if we need to paginate (more actions than we got)
-      const totalCount = firstResponse.pagination?.count || firstResponse.actions.length;
-      let allActions = [...firstResponse.actions];
-
-      // If there are more actions, fetch remaining pages
-      if (totalCount > allActions.length && !params?.limit) {
-        let currentOffset = pageLimit;
-        while (allActions.length < totalCount) {
-          const nextResponse = await this.makeCongressApiCall<BillActionsResponse>(endpoint, {
-            offset: currentOffset,
-            limit: pageLimit,
-          });
-
-          if (!nextResponse?.actions || nextResponse.actions.length === 0) {
-            break;
-          }
-
-          allActions = allActions.concat(nextResponse.actions);
-          currentOffset += pageLimit;
-        }
-      }
-
-      const result = {
-        ...firstResponse,
-        actions: allActions,
-      };
-
-      // Write full response to canonical cache path (actions.json) so build-from-cache can use it
-      if (!this.apiConfig.skipCache) {
-        try {
-          const canonicalPath = getCacheFilePath(this.apiConfig.cacheDir, endpoint);
-          const dir = path.dirname(canonicalPath);
-          fs.mkdirSync(dir, { recursive: true });
-          fs.writeFileSync(canonicalPath, JSON.stringify(result, null, 2));
-        } catch {
-          // ignore
-        }
-      }
-
-      return result;
-    } catch (error) {
-      console.warn(
-        `Error fetching bill actions for ${billType} ${billNumber}:`,
         error,
       );
       return undefined;
@@ -507,70 +384,6 @@ export abstract class AbstractCongressApi {
   protected async fetchMemberInfo(bioguideId: string, params?: Record<string, any>, configOverrides?: Partial<CachedApiCallConfig>): Promise<MemberResponse> {
     const endpoint = `/member/${bioguideId}`;
     return this.makeCongressApiCall<MemberResponse>(endpoint, params, configOverrides);
-  }
-
-  /**
-   * Fetches list of all members
-   */
-  protected async fetchMembers(params?: { currentMember?: boolean; offset?: number; limit?: number; fromDateTime?: string; toDateTime?: string }): Promise<MemberListResponse> {
-    const endpoint = `/member`;
-    return this.makeCongressApiCall<MemberListResponse>(endpoint, params);
-  }
-
-  /**
-   * Fetches members of a specific congress term.
-   * Uses /member/congress/{congress} which scopes the list to that term only,
-   * eliminating the need for date-range filtering on the YAML data.
-   *
-   * @param congress - Congressional term number
-   * @param params - Pagination parameters
-   * @param configOverrides - Per-call cache config overrides (e.g. `{ forceRefresh: true }`)
-   */
-  protected async fetchMembersByCongress(
-    congress: number,
-    params?: { offset?: number; limit?: number },
-    configOverrides?: Partial<CachedApiCallConfig>,
-  ): Promise<MemberListResponse> {
-    const endpoint = `/member/congress/${congress}`;
-    return this.makeCongressApiCall<MemberListResponse>(endpoint, params, configOverrides);
-  }
-
-  /**
-   * Fetches sponsored legislation for a member by bioguide ID
-   */
-  protected async fetchMemberSponsoredLegislation(
-    bioguideId: string,
-    params?: { offset?: number; limit?: number },
-  ): Promise<SponsoredLegislationResponse> {
-    const endpoint = `/member/${bioguideId}/sponsored-legislation`;
-    return this.makeCongressApiCall<SponsoredLegislationResponse>(endpoint, params);
-  }
-
-  /**
-   * Fetches cosponsored legislation for a member by bioguide ID
-   */
-  protected async fetchMemberCosponsoredLegislation(
-    bioguideId: string,
-    params?: { offset?: number; limit?: number },
-  ): Promise<CosponsoredLegislationResponse> {
-    const endpoint = `/member/${bioguideId}/cosponsored-legislation`;
-    return this.makeCongressApiCall<CosponsoredLegislationResponse>(endpoint, params);
-  }
-
-  // ===== COMMITTEES API METHODS =====
-
-  /**
-   * Fetches committee information
-   */
-  protected async fetchCommittees(
-    congress: number,
-    chamber?: 'house' | 'senate',
-    params?: { offset?: number; limit?: number },
-  ): Promise<CommitteeListResponse> {
-    const endpoint = chamber 
-      ? `/committee/${congress}/${chamber}`
-      : `/committee/${congress}`;
-    return this.makeCongressApiCall<CommitteeListResponse>(endpoint, params);
   }
 
   // ===== BILL DETAIL LISTS =====
@@ -628,14 +441,6 @@ export abstract class AbstractCongressApi {
   }
 
   // ===== NOMINATIONS API METHODS =====
-
-  /**
-   * Fetches one page of the nomination list.
-   */
-  protected async fetchNominations(congress: number, params?: { offset?: number; limit?: number }): Promise<NominationListResponse> {
-    const endpoint = `/nomination/${congress}`;
-    return this.makeCongressApiCall<NominationListResponse>(endpoint, params);
-  }
 
   /**
    * Fetches every nomination of a Congress, or those changed since a time.

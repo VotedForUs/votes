@@ -6,10 +6,8 @@ import fetchMock from "fetch-mock";
 import { wrapFsWithThrow } from "./mocks/wrap-fs-with-throw.js";
 import {
   makeHttpRequest,
-  makeApiCall,
   makeCachedApiCall,
   isFetchError,
-  getErrorMessage,
   FetchError,
   CachedApiCallConfig,
   getCacheFilePath,
@@ -208,55 +206,6 @@ describe("fetchUtils", () => {
   });
 
 
-  describe("makeApiCall", () => {
-    test("should make successful API call with default headers", async () => {
-      const testData = { api: "success" };
-      fetchMock.get("https://api.example.com/data", testData);
-
-      const result = await makeApiCall<typeof testData>(
-        "https://api.example.com/data",
-        {},
-        fetchMock.fetchHandler as typeof fetch,
-      );
-
-      assert.deepStrictEqual(result, testData);
-    });
-
-    test("should merge custom headers with defaults", async () => {
-      const testData = { custom: "headers" };
-      fetchMock.get("https://api.example.com/data", testData);
-
-      const result = await makeApiCall<typeof testData>(
-        "https://api.example.com/data",
-        {
-          headers: {
-            "Authorization": "Bearer token",
-            "X-Custom": "value",
-          },
-        },
-        fetchMock.fetchHandler as typeof fetch,
-      );
-
-      assert.deepStrictEqual(result, testData);
-    });
-
-    test("should handle POST requests with body", async () => {
-      const testData = { created: true };
-      fetchMock.post("https://api.example.com/create", testData);
-
-      const result = await makeApiCall<typeof testData>(
-        "https://api.example.com/create",
-        {
-          method: "POST",
-          body: JSON.stringify({ name: "test" }),
-        },
-        fetchMock.fetchHandler as typeof fetch,
-      );
-
-      assert.deepStrictEqual(result, testData);
-    });
-  });
-
   describe("isFetchError", () => {
     test("should identify FetchError instances", () => {
       const fetchError = new Error("Test error") as FetchError;
@@ -282,44 +231,6 @@ describe("fetchUtils", () => {
     });
   });
 
-  describe("getErrorMessage", () => {
-    test("should extract message from FetchError", () => {
-      const fetchError = new Error("Fetch error message") as FetchError;
-      fetchError.status = 500;
-      
-      const message = getErrorMessage(fetchError);
-      assert.strictEqual(message, "Fetch error message");
-    });
-
-    test("should extract message from regular Error", () => {
-      const error = new Error("Regular error message");
-      
-      const message = getErrorMessage(error);
-      assert.strictEqual(message, "Regular error message");
-    });
-
-    test("should convert string to message", () => {
-      const message = getErrorMessage("String error");
-      assert.strictEqual(message, "String error");
-    });
-
-    test("should convert number to message", () => {
-      const message = getErrorMessage(404);
-      assert.strictEqual(message, "404");
-    });
-
-    test("should handle null and undefined", () => {
-      assert.strictEqual(getErrorMessage(null), "null");
-      assert.strictEqual(getErrorMessage(undefined), "undefined");
-    });
-
-    test("should handle objects", () => {
-      const obj = { error: "Object error" };
-      const message = getErrorMessage(obj);
-      assert.strictEqual(message, "[object Object]");
-    });
-  });
-
   describe("error propagation", () => {
     test("should preserve FetchError properties through makeHttpRequest", async () => {
       fetchMock.get("https://example.com/api", { status: 429 });
@@ -340,22 +251,6 @@ describe("fetchUtils", () => {
     });
 
 
-    test("should preserve FetchError properties through makeApiCall", async () => {
-      fetchMock.get("https://example.com/api", { status: 403 });
-
-      try {
-        await makeApiCall(
-          "https://example.com/api",
-          {},
-          fetchMock.fetchHandler as typeof fetch,
-        );
-        assert.fail("Should have thrown an error");
-      } catch (error) {
-        assert.ok(isFetchError(error));
-        assert.strictEqual(error.status, 403);
-        assert.strictEqual(error.statusText, "Forbidden");
-      }
-    });
   });
 
   describe("edge cases", () => {
@@ -391,20 +286,6 @@ describe("fetchUtils", () => {
       );
     });
 
-    test("should handle very long URLs", async () => {
-      const longUrl = "https://api.example.com/very/long/endpoint/with/many/segments/and/parameters?param1=value1&param2=value2";
-      const testData = { success: true };
-      
-      fetchMock.get(longUrl, testData);
-
-      const result = await makeApiCall<typeof testData>(
-        longUrl,
-        {},
-        fetchMock.fetchHandler as typeof fetch,
-      );
-
-      assert.deepStrictEqual(result, testData);
-    });
   });
 
   describe("makeCachedApiCall", () => {

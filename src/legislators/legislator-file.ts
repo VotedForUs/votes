@@ -4,7 +4,7 @@
  * (portrait, website, whether serving today).
  */
 import type { Chamber, SourceRef } from "../api-congress-gov/abstract-api.types.js";
-import type { RawLegislator, RawLegislatorTerm } from "./legislators-raw-files.types.js";
+import type { RawLegislator, RawLegislatorSocial, RawLegislatorTerm } from "./legislators-raw-files.types.js";
 import type { LegislatorFile, LegislatorMemberFields } from "./legislators.types.js";
 import { foldName, normalizeTermDate, partyCode } from "./normalize.js";
 
@@ -44,13 +44,13 @@ function addDays(day: string, n: number): string {
  *
  * @param leg YAML record
  * @param member Congress.gov member record, when fetched
- * @param options Today, the member's LIS id (YAML or senate.gov), the portrait path when downloaded, provenance
+ * @param options Today, the member's LIS id (YAML or senate.gov), official social accounts (YAML), the portrait path when downloaded, provenance
  * @returns The file
  */
 export function buildLegislatorFile(
   leg: RawLegislator,
   member: LegislatorMemberFields | undefined,
-  options: { today: string; lis?: string; portraitFile?: string | null; sources: SourceRef[] },
+  options: { today: string; lis?: string; social?: RawLegislatorSocial; portraitFile?: string | null; sources: SourceRef[] },
 ): LegislatorFile {
   const terms = [...(leg.terms ?? [])].sort((a, b) => a.start.localeCompare(b.start));
   const latest = terms[terms.length - 1];
@@ -89,5 +89,12 @@ export function buildLegislatorFile(
   const website = member?.officialWebsiteUrl ?? latest.url;
   if (website) file.officialWebsiteUrl = website;
   if (Object.keys(ids).length) file.ids = ids;
+  // Account names only: the numeric ids in the YAML exceed what a JSON number holds exactly
+  const social: LegislatorFile["social"] = {};
+  for (const k of ["twitter", "facebook", "youtube", "instagram"] as const) {
+    const v = options.social?.[k];
+    if (v !== undefined && v !== null && v !== "") social[k] = String(v);
+  }
+  if (Object.keys(social).length) file.social = social;
   return file;
 }
