@@ -101,7 +101,6 @@ npm ci
 npm run verify     # build, types bundle, Zod schema, both typechecks, all tests — run before every commit
 npm test           # all *.test.ts under src/, with coverage
 npm run test:cli   # one suite (also test:api-congress, test:congress, test:legislators, test:utils)
-npm run deps:check # list available dependency updates, change nothing
 ```
 
 Tests use Node's built-in runner (via `@scottnath/devx/test-runner`), `fetch-mock` for HTTP, trimmed copies of real responses in `src/fixtures/`, and `src/test-utils/temp-fs.ts` for filesystem fixtures in a real temporary directory. No test touches the network.
@@ -115,7 +114,7 @@ npm run build:schema      # dist/types.zod.ts: a Zod schema for every file votes
 
 ### Dependencies and releases
 
-Dependencies are upgraded daily by `.github/workflows/deps-update.yml` (shared from `@scottnath/devx`), which opens one `deps/update` pull request after `npm run verify` passes. Releases are cut by semantic-release from Gitmoji commit subjects on `main`; merge without squashing.
+Dependencies are updated by hand in a pull request, following [`@scottnath/devx`'s guide](https://github.com/scottnath/devx/blob/main/docs/dependency-updates.md) (see AGENTS.md, "Dependencies"). Releases are cut by semantic-release from Gitmoji commit subjects on `main`; merge without squashing.
 
 
 ## License
