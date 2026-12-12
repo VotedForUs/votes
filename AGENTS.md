@@ -27,7 +27,7 @@ VotedFor.Us is a **neutral observer**: it publishes how members voted and the of
 | `src/utils/` | Cached fetch, YAML/XML download + parse, cache paths | [AGENTS.md](src/utils/AGENTS.md) |
 | `src/fixtures/` | Trimmed copies of real Congress.gov, senate.gov and congress-legislators responses | — |
 | `src/test-utils/` | `createTempFs()` — real temp-dir filesystem fixtures for tests; `fixtures.ts` loaders | [temp-fs.ts](src/test-utils/temp-fs.ts) |
-| `.github/workflows/` | `ci.yml` (verify on 26 + Node 22/24 compat + actionlint), `release.yml`, `deps-update.yml` | below |
+| `.github/workflows/` | `ci.yml` (verify on 26 + Node 22/24 compat + actionlint), `release.yml` | below |
 
 Class chain: `AbstractCongressApi` → `Legislators` → `CongressApi`. Every `CongressApi` therefore loads legislator data on `initialize()`.
 
@@ -54,7 +54,7 @@ Node 26 for development (`.nvmrc`); the package supports **Node 22.12–26** (`e
 | `npm test` | Every `*.test.ts` under `src/` and `scripts/`, via `@scottnath/devx/test-runner`, with coverage |
 | `npm run test:cli` (`:api-congress`, `:congress`, `:legislators`, `:utils`) | One suite |
 | `npm run build:typesfile` / `build:schema` | `dist/types.bundle.d.ts` → `dist/types.zod.ts` (the site copies the latter) |
-| `npm run deps:check` | List available dependency updates |
+| `npm outdated` | List available dependency updates |
 | `npx tsx src/cli/index.ts <cmd> --help` | Run the CLI from source |
 
 The CLI needs `CONGRESS_API_KEY` (loaded from `.env` in cwd or up to three parents). There is **no dry-run**: `vfu votes-sync -l 3 -o /tmp/scratch` is a small real run (3 new roll calls per chamber, only their subjects, sync state untouched).
@@ -82,10 +82,11 @@ The CLI needs `CONGRESS_API_KEY` (loaded from `.env` in cwd or up to three paren
 
 ## Dependencies
 
-- Upgraded daily by `.github/workflows/deps-update.yml`, which calls the reusable workflow in `scottnath/devx`: `ncu --doctor` tries every upgrade against `npm run verify`, then one `deps/update` PR is opened with a changelog-ready ⬆️ commit. Do not hand-edit dependency versions; run `npm run deps:check` to see what is pending.
-- `.ncurc.json` holds packages back. **Held:** `typescript` at 6.x — TypeScript 7 removed `--outFile` and AMD output, which `build:typesfile` uses to produce the single declaration file `ts-to-zod` reads. Unblocking it means replacing that bundling step.
-- Runtime `dependencies` use `^` ranges (consumers dedupe); `@scottnath/devx` is a devDependency and brings semantic-release, the test runner and the dependency-update script.
-- The repo needs "Allow GitHub Actions to create and approve pull requests" for the dependency PR, and `GITHUB_TOKEN` must be able to read the `@scottnath/devx` package.
+- **Updated by hand**, in a pull request, following [`@scottnath/devx`'s guide](https://github.com/scottnath/devx/blob/main/docs/dependency-updates.md): `npm outdated`, read the release notes, check peer ranges, `npm install`, fix what breaks in the same PR, `npm run verify`. Never `--force` or `--legacy-peer-deps`.
+- Commit as `⬆️ Update dependencies` with one `- name: from → to` line per changed direct dependency in the body; the devx release preset turns those lines into the changelog. Use 💥 instead when consumers must change something (for example a raised Node floor).
+- Runtime `dependencies` use `^` ranges so consumers dedupe. `@scottnath/devx` is a devDependency and brings semantic-release and the test runner.
+- **Held:** `typescript` at 6.x — TypeScript 7 removed `--outFile` and AMD output, which `build:typesfile` uses to produce the single declaration file `ts-to-zod` reads. Unblocking it means replacing that bundling step.
+- `GITHUB_TOKEN` must be able to read the `@scottnath/devx` package.
 
 ## Known sharp edges
 

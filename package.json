@@ -39,8 +39,7 @@
     "test:utils": "node --test --experimental-test-coverage --import tsx src/utils/*.test.ts",
     "test:compiled": "tsc --project tsconfig.test.json && node --test dist/**/*.test.js",
     "test:compiled:coverage": "tsc --project tsconfig.test.json && node --experimental-test-coverage --test dist/**/*.test.js",
-    "verify": "npm run build && npm run build:typesfile && npm run build:schema && npm run test:types && npm run test:types:test && npm test",
-    "deps:check": "npx --yes -p npm-check-updates@23 ncu"
+    "verify": "npm run build && npm run build:typesfile && npm run build:schema && npm run test:types && npm run test:types:test && npm test"
   },
   "dependencies": {
     "commander": "^15.1.0",
