@@ -12,6 +12,8 @@
  *    nominations and treaties Congress.gov reports changed since the last run
  *    (all of them on the first run). Their actions give voice and unanimous-
  *    consent votes and the merged timeline; subjects with at least one vote get a file.
+ *    A roll call an amendment's actions cite is linked to that amendment when its
+ *    record leaves the amendment out (`linkAmendment`).
  * 4. Legislators: one file per member seated in any roster.
  * 5. The checks. A failed check stops the run before anything is written.
  *
@@ -31,7 +33,7 @@ import { includeHouseRow, includeSenateEntry } from "../congress/roll-calls.js";
 import { formatChecks, runChecks, type CheckResult } from "../congress/checks.js";
 import { XmlUnavailableError, XmlUtils } from "../utils/xml-utils.js";
 import { YamlUtils } from "../utils/yaml-utils.js";
-import { loadCongress, mergeVote, subjectPath, votePath, writeIfChanged } from "./votes-store.js";
+import { keepLinkedAmendments, linkAmendment, loadCongress, mergeVote, subjectPath, votePath, writeIfChanged } from "./votes-store.js";
 
 const ONE_DAY = 24 * 3600 * 1000;
 
@@ -142,7 +144,7 @@ export async function votesSync(options: VotesSyncOptions): Promise<VotesSyncRep
     const changedSubjects = new Set<string>();
     const accept = (built: RollCallVoteFile, parties: Record<string, string>) => {
       const previous = votes.get(built.id) as RollCallVoteFile | undefined;
-      const { vote, corrected } = mergeVote(built, previous);
+      const { vote, corrected } = mergeVote(keepLinkedAmendments(built, previous), previous);
       votes.set(vote.id, vote);
       recordParties.set(vote.id, parties);
       if (!previous) report.added.push(vote.id);
@@ -231,6 +233,13 @@ export async function votesSync(options: VotesSyncOptions): Promise<VotesSyncRep
       const acts = await api.getSubjectActions(ref, cache);
       const detection = detectUnrecordedVotes(acts.actions, congress, ref, acts.sources[0]);
       const actionRollCalls = acts.actions.flatMap((a) => rollCallIdsOf(a, congress)).filter((id) => votes.has(id));
+      // An amendment's actions cite a roll call its Senate record does not name: name it there too (check 5)
+      if (ref.type === "amendment") {
+        for (const id of actionRollCalls) {
+          const v = votes.get(id);
+          if (v?.kind === "roll-call") votes.set(id, linkAmendment(v, ref));
+        }
+      }
       for (const u of detection.unattributed) report.checks.warnings.push({ check: 6, id: subjectId, message: `vote-like action with no chamber: "${u.text}"` });
 
       // Voice / UC votes on file that this subject's actions no longer show (check 6); kept, never deleted

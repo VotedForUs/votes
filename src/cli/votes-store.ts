@@ -19,7 +19,7 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import type { SourceRef } from "../api-congress-gov/abstract-api.types.js";
-import type { SubjectFile, SubjectType, VoteFile } from "../congress/congress-api.types.js";
+import type { RollCallVoteFile, SubjectFile, SubjectRef, SubjectType, VoteFile } from "../congress/congress-api.types.js";
 
 /** Directory of each subject type. */
 export const SUBJECT_DIRS: Record<SubjectType, string> = {
@@ -85,6 +85,38 @@ export function keepRetrievalTimes(next: SourceRef[], previous: SourceRef[] | un
     const retrieved = old.get(`${s.url}|${s.sha256}`);
     return retrieved ? { ...s, retrieved } : s;
   });
+}
+
+/**
+ * Names an amendment on a roll call that the amendment's own actions cite.
+ *
+ * The Senate's vote XML sometimes leaves `<amendment_number>` blank on a vote
+ * about an amendment (cloture on one, a point of order against one), so the
+ * vote names only the measure. Congress.gov's actions for the amendment still
+ * cite the roll call. The amendment goes first, as on votes whose record names it.
+ *
+ * @param vote Roll call
+ * @param amendment Amendment whose actions cite it
+ * @returns The vote naming the amendment; the same object when it already does
+ */
+export function linkAmendment(vote: RollCallVoteFile, amendment: SubjectRef): RollCallVoteFile {
+  if (vote.subjects.some((s) => s.id === amendment.id)) return vote;
+  return { ...vote, subjects: [amendment, ...vote.subjects] };
+}
+
+/**
+ * Keeps the amendments a roll call on file was linked to ({@link linkAmendment})
+ * when a re-fetch of its record still names no amendment, so re-checking a
+ * recent Senate vote does not read the link as a correction.
+ *
+ * @param next Freshly built roll call
+ * @param previous Roll call on file
+ * @returns `next`, with the previous amendments first when it names none
+ */
+export function keepLinkedAmendments(next: RollCallVoteFile, previous: VoteFile | undefined): RollCallVoteFile {
+  if (!previous || next.subjects.some((s) => s.type === "amendment")) return next;
+  const linked = previous.subjects.filter((s) => s.type === "amendment");
+  return linked.length ? { ...next, subjects: [...linked, ...next.subjects] } : next;
 }
 
 /**

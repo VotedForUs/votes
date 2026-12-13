@@ -11,7 +11,7 @@ import { MockXmlUtils } from "../utils/mocks/mock-xml-utils.js";
 import { senateMenuUrl, senateVoteUrl } from "../congress/roll-calls.js";
 import type { BillFile, RollCallVoteFile } from "../congress/congress-api.types.js";
 import { congressesInPlay, runVotesSyncCommand, summaryMarkdown, votesSync, type VotesSyncOptions } from "./votes-sync.js";
-import { keepRetrievalTimes, mergeVote } from "./votes-store.js";
+import { keepLinkedAmendments, keepRetrievalTimes, linkAmendment, mergeVote } from "./votes-store.js";
 
 const sandbox = createTempFs();
 const R = sandbox.root;
@@ -159,6 +159,33 @@ describe("mergeVote", () => {
   });
   it("keeps retrieval times of unchanged sources", () => {
     assert.deepEqual(keepRetrievalTimes([{ url: "u", retrieved: "new", sha256: "a" }], [{ url: "u", retrieved: "old", sha256: "a" }]), [{ url: "u", retrieved: "old", sha256: "a" }]);
+  });
+});
+
+describe("linkAmendment / keepLinkedAmendments", () => {
+  // Senate roll 119-s-1-305: "Motion to Invoke Cloture: Amdt. No. 2307 to S. 1582", with <amendment_number> left blank
+  const bill = { type: "bill", id: "119-s-1582" } as const;
+  const amendment = { type: "amendment", id: "119-samdt-2307" } as const;
+  const vote = { id: "119-s-1-305", kind: "roll-call", subjects: [bill], revision: 1 } as unknown as RollCallVoteFile;
+
+  it("names the amendment first, once", () => {
+    const linked = linkAmendment(vote, amendment);
+    assert.deepEqual(linked.subjects, [amendment, bill]);
+    assert.equal(linkAmendment(linked, amendment), linked);
+    assert.deepEqual(vote.subjects, [bill]);
+  });
+
+  it("keeps a linked amendment when a re-fetched record still names none", () => {
+    const onFile = linkAmendment(vote, amendment);
+    assert.deepEqual(keepLinkedAmendments(vote, onFile).subjects, [amendment, bill]);
+    assert.equal(mergeVote(keepLinkedAmendments(vote, onFile), onFile).corrected, false);
+  });
+
+  it("lets the record decide once it names an amendment, and passes a first fetch through", () => {
+    const other = { type: "amendment", id: "119-samdt-2400" } as const;
+    const named = { ...vote, subjects: [other, bill] };
+    assert.equal(keepLinkedAmendments(named, linkAmendment(vote, amendment)), named);
+    assert.equal(keepLinkedAmendments(vote, undefined), vote);
   });
 });
 
