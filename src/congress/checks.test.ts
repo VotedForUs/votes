@@ -70,6 +70,26 @@ describe("runChecks", () => {
     assert.ok(run([v], [bill([v.id])]).errors.some((e) => e.check === 3 && e.message.startsWith("K000401")));
   });
 
+  it("3: a member whose seat ended the day before is a warning; two days before is an error", () => {
+    const who = vote251.positions.Yea[0];
+    const day = vote251.date.slice(0, 10);
+    const shifted = (days: number) => {
+      const d = new Date(`${day}T00:00:00Z`);
+      d.setUTCDate(d.getUTCDate() - days);
+      return d.toISOString().slice(0, 10);
+    };
+    const endingOn = (end: string) => {
+      const roster = rosters.get("119-senate")!.roster;
+      const seats = roster.seats.map((s) => (s.bioguide === who && s.start <= day && day <= s.end ? { ...s, end } : s));
+      return new Map([["119-senate", new RosterIndex({ ...roster, seats })]]);
+    };
+    const dayBefore = run([vote251], [bill([vote251.id])], { rosters: endingOn(shifted(1)) });
+    assert.deepEqual(dayBefore.errors, []);
+    assert.deepEqual(dayBefore.warnings.map((w) => [w.check, w.message]), [[3, `${who} is on the roll call, but the roster's seat ended ${shifted(1)}`]]);
+    const twoDaysBefore = run([vote251], [bill([vote251.id])], { rosters: endingOn(shifted(2)) });
+    assert.deepEqual(twoDaysBefore.errors.map((e) => [e.check, e.message]), [[3, `${who} is not seated in the senate on ${day}`]]);
+  });
+
   it("4: a party label that disagrees with the roster is a warning", () => {
     const who = vote251.positions.Yea[0];
     const r = run([vote251], [bill([vote251.id])], { recordParties: new Map([[vote251.id, { [who]: "L" }]]) });

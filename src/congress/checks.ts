@@ -6,7 +6,7 @@
  * |---|-------|-------|
  * | 1 | A roll call's positions have exactly the official counts, per category | yes |
  * | 2 | No member appears in two cast arrays | yes |
- * | 3 | Every member in a roll call is seated in that chamber's roster on its date | yes |
+ * | 3 | Every member in a roll call is seated in that chamber's roster on its date | yes, except a seat that ended the day before (reported) |
  * | 4 | The record's party label for each member matches the roster's party that day | no (reported) |
  * | 5 | Every subject id and vote id resolves to a file, and references agree both ways | yes |
  * | 6 | Every voice or UC vote's action still appears in its subject's actions | yes |
@@ -62,6 +62,18 @@ export function countPositions(vote: RollCallVoteFile): CategoryCounts {
 }
 
 /**
+ * The day before a date.
+ *
+ * @param date YYYY-MM-DD, or an ISO timestamp
+ * @returns YYYY-MM-DD
+ */
+function dayBefore(date: string): string {
+  const d = new Date(`${date.slice(0, 10)}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
+/**
  * Runs every check.
  *
  * @param input Files and run facts
@@ -99,10 +111,16 @@ export function runChecks(input: CheckInput): CheckResult {
     }
     const parties = input.recordParties?.get(vote.id) ?? {};
     for (const id of seen.keys()) {
-      const seat = roster.seatOn(id, vote.date);
+      let seat = roster.seatOn(id, vote.date);
       if (!seat) {
-        errors.push({ check: 3, id: vote.id, message: `${id} is not seated in the ${vote.chamber} on ${vote.date.slice(0, 10)}` });
-        continue;
+        // The chamber's roll call is the record. A member who left office that day (a death, a
+        // resignation) is still on it, while congress-legislators may end the term the day before.
+        seat = roster.seatOn(id, dayBefore(vote.date));
+        if (!seat) {
+          errors.push({ check: 3, id: vote.id, message: `${id} is not seated in the ${vote.chamber} on ${vote.date.slice(0, 10)}` });
+          continue;
+        }
+        warnings.push({ check: 3, id: vote.id, message: `${id} is on the roll call, but the roster's seat ended ${seat.end}` });
       }
       const label = parties[id];
       if (label && label !== seat.party) {
