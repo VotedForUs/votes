@@ -17,6 +17,7 @@ import {
   includeHouseRow,
   includeSenateEntry,
   isSenateVoteXml,
+  nominationsOnly,
   parseSenateMenu,
   senateMenuUrl,
   senateVoteUrl,
@@ -149,5 +150,15 @@ describe("House roll calls (real Congress.gov responses)", () => {
 
   it("refuses an unknown cast", () => {
     assert.throws(() => buildHouseRollCall(item, [{ ...members[0], voteCast: "Abstain" }], []), /unknown cast/);
+  });
+});
+
+describe("nominationsOnly (real menu rows)", () => {
+  it("is true for votes on nominations only, en bloc included, and false for a bill", () => {
+    const entries = parseSenateMenu(XmlUtils.parse(fixtureText("senate/vote_menu_119_1_trimmed.xml")));
+    assert.deepEqual(entries.map((e) => [e.voteNumber, nominationsOnly(e)]), [[659, true], [658, true], [655, true], [618, false]]);
+    assert.equal(nominationsOnly({ ...entries[3], issues: ["Treaty Doc. 119-1"] }), true);
+    assert.equal(nominationsOnly({ ...entries[3], issues: ["PN12", "H.R. 1"] }), false);
+    assert.equal(nominationsOnly({ ...entries[3], issues: [] }), false);
   });
 });

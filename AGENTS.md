@@ -6,7 +6,7 @@ Orientation for AI agents (and humans in a hurry). Read this first, then the `AG
 
 A TypeScript **library + CLI (`vfu`)** that turns Congress.gov, senate.gov and `unitedstates/congress-legislators` data into **vote-first JSON** for [votedfor.us](https://votedfor.us): one file per vote (roll call, voice, unanimous consent), plus files for the bills, amendments, nominations and treaties voted on, per-Congress rosters and one file per legislator. Every file lists the official documents it came from (URL, retrieval time, SHA-256). It is published to GitHub Packages as `@votedforus/votes` and has one consumer, [`VotedForUs/site`](https://github.com/VotedForUs/site), which:
 
-- runs `vfu votes-sync` in its data workflow, restoring `.cache/` between runs;
+- runs `vfu votes-sync` in its data workflow (the sync state is committed with the data; restoring `.cache/` between runs is optional);
 - imports the file types from `@votedforus/votes/types` and helpers (`parseVoteId`, `RosterIndex`, `getBillState`, …) from `@votedforus/votes`;
 - validates the files with the schemas in this repo's `dist/types.zod.ts`.
 
@@ -77,9 +77,10 @@ The CLI needs `CONGRESS_API_KEY` (loaded from `.env` in cwd or up to three paren
 
 ## Caching (read before touching fetch code)
 
-- `.cache/` under the **current working directory** (the site's repo root in CI), restored between the site's runs. `.cache/congress/` mirrors Congress.gov paths and holds senate.gov XML under `senate/`; `.cache/legislators/` holds the YAML/XML legislator sources; `.cache/votes-sync-state.json` records the last full run per Congress.
+- `.cache/` under the **current working directory** (the site's repo root in CI), restored between the site's runs. `.cache/congress/` mirrors Congress.gov paths and holds senate.gov XML under `senate/`; `.cache/legislators/` holds the YAML/XML legislator sources. The last full run per Congress is recorded in the data directory (`votes-sync-state.json`), not here, so losing `.cache/` costs time, not state.
 - Each cached document has a `.source` sidecar with its provenance. A cached copy without one is re-fetched when provenance is needed.
 - Entries never expire unless the caller gives a `maxAgeMs` (legislator sources 12 h, `/member` 7 days, `/congress/current` 12 h, Senate vote menus 1 h). Changing lists are fetched with `forceRefresh`. Anything cached forever is frozen in production, so give any source that can change a `maxAgeMs`.
+- Bill data on a first or large run comes from GovInfo's Bill Status zips (never cached; downloaded fresh, ~45 s), reconciled against Congress.gov's bill list. Subjects fetched from the API are fetched fresh.
 - Recorded roll calls are fixed once published; corrections are caught by re-fetching (House `updateDate`, Senate votes from the last 14 days).
 
 ## Dependencies

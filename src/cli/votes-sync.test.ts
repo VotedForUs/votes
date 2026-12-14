@@ -11,6 +11,8 @@ import { MockXmlUtils } from "../utils/mocks/mock-xml-utils.js";
 import { senateMenuUrl, senateVoteUrl } from "../congress/roll-calls.js";
 import type { BillFile, RollCallVoteFile } from "../congress/congress-api.types.js";
 import { congressesInPlay, runVotesSyncCommand, summaryMarkdown, votesSync, type VotesSyncOptions } from "./votes-sync.js";
+import { billStatusFileUrl, parseBillStatus, type BillStatusRecord } from "../govinfo/bill-status.js";
+import { sourceRefFor } from "../utils/source-ref.js";
 import { keepLinkedAmendments, keepRetrievalTimes, linkAmendment, mergeVote } from "./votes-store.js";
 
 const sandbox = createTempFs();
@@ -63,6 +65,44 @@ function options(extra: Partial<VotesSyncOptions> = {}): VotesSyncOptions {
     xmlUtils: MockXmlUtils as never,
     ...extra,
   };
+}
+
+/**
+ * Congress.gov's bill list for the two bills above, in the list's real row
+ * format (copied from a /bill/119 response, 2026-12-14) with each bill's own
+ * values and the given update dates.
+ */
+function billList(dates: { sjres197: string; hres1175: string }): string {
+  const row = (type: string, number: string, title: string, chamber: string, updateDate: string) => ({
+    congress: 119,
+    latestAction: { actionDate: updateDate, text: "" },
+    number,
+    originChamber: chamber,
+    originChamberCode: chamber[0],
+    title,
+    type,
+    updateDate,
+    updateDateIncludingText: updateDate,
+    url: `https://api.congress.gov/v3/bill/119/${type.toLowerCase()}/${number}?format=json`,
+  });
+  return JSON.stringify({
+    bills: [row("SJRES", "197", "S.J.Res. 197", "Senate", dates.sjres197), row("HRES", "1175", "H.Res. 1175", "House", dates.hres1175)],
+    pagination: { count: 2 },
+  });
+}
+
+/**
+ * The real Bill Status files for the two bills (src/fixtures/govinfo/), as the
+ * baseline's downloader returns them.
+ */
+async function billStatus(congress: number, type: string): Promise<Map<string, BillStatusRecord>> {
+  const out = new Map<string, BillStatusRecord>();
+  for (const [t, n] of [["sjres", "197"], ["hres", "1175"]]) {
+    if (t !== type) continue;
+    const xml = fixtureText(`govinfo/BILLSTATUS-119${t}${n}.xml`);
+    out.set(`${t}${n}`, parseBillStatus(xml, sourceRefFor(billStatusFileUrl(congress, t, n), xml))!);
+  }
+  return out;
 }
 
 const read = <T>(rel: string): T => JSON.parse(fs.readFileSync(path.join(R, "data", rel), "utf8")) as T;
@@ -127,14 +167,64 @@ describe("votesSync (offline, real responses)", () => {
     assert.deepEqual(report.checks.errors, []);
     for (const call of fetchMock.callHistory.calls()) listed.push(new URL(call.url).pathname);
     assert.ok(!listed.some((p) => /^\/v3\/(bill|nomination|treaty)\/119$/.test(p)), "no subject listing");
-    assert.equal(fs.existsSync(path.join(R, "cache/votes-sync-state.json")), false);
+    assert.equal(fs.existsSync(path.join(R, "data/votes-sync-state.json")), false);
 
     const full = await votesSync(options());
     assert.ok(full.added.includes("119-h-2-123"));
-    assert.ok(fs.existsSync(path.join(R, "cache/votes-sync-state.json")));
+    assert.ok(fs.existsSync(path.join(R, "data/votes-sync-state.json")));
   });
 
 
+  it("first run: bills come from their Bill Status files, and from Congress.gov only where it shows something newer", async () => {
+    // S.J.Res. 197's bulk record is from 2026-10-02 and the list shows that day; H.Res. 1175's list date is later than its bulk record
+    serve({ "/v3/bill/119": billList({ sjres197: "2026-10-02", hres1175: "2026-12-05" }) });
+    const report = await votesSync(options({ billStatus }));
+    assert.deepEqual(report.checks.errors, []);
+    assert.deepEqual(report.bulk, { bills: 1, amendments: 0, fromApi: 1 });
+    const paths = fetchMock.callHistory.calls().map((c) => new URL(c.url).pathname);
+    assert.ok(!paths.some((p) => p.startsWith("/v3/bill/119/sjres/197")), "S.J.Res. 197 is read from its Bill Status file");
+    assert.ok(paths.includes("/v3/bill/119/hres/1175/actions"), "H.Res. 1175 is newer on Congress.gov");
+    const sjres = read<BillFile>("119/bills/119-sjres-197.json");
+    assert.deepEqual(sjres.sources.map((s) => s.url), [billStatusFileUrl(119, "sjres", 197)]);
+    assert.ok(sjres.voteIds.includes("119-s-2-251"));
+    assert.ok(read<BillFile>("119/bills/119-hres-1175.json").sources[0].url.startsWith("https://api.congress.gov/"));
+    assert.ok(read<{ lastRun: Record<string, string> }>("votes-sync-state.json").lastRun["119"]);
+  });
+
+  it("an incremental run with few changed bills uses Congress.gov alone", async () => {
+    serve({ "/v3/bill/119": billList({ sjres197: "2026-10-02", hres1175: "2026-12-05" }) });
+    fs.mkdirSync(path.join(R, "data"), { recursive: true });
+    fs.writeFileSync(path.join(R, "data/votes-sync-state.json"), JSON.stringify({ lastRun: { "119": "2026-12-01T00:00:00.000Z" } }));
+    let downloads = 0;
+    const report = await votesSync(options({ billStatus: async (c, t) => (downloads++, billStatus(c, t)) }));
+    assert.equal(downloads, 0);
+    assert.equal(report.bulk, undefined);
+    assert.ok(read<BillFile>("119/bills/119-sjres-197.json").sources[0].url.startsWith("https://api.congress.gov/"));
+  });
+
+  it("reads the sync state from the old cache location once, and writes it to the data directory", async () => {
+    serve();
+    fs.mkdirSync(path.join(R, "cache"), { recursive: true });
+    fs.writeFileSync(path.join(R, "cache/votes-sync-state.json"), JSON.stringify({ lastRun: { "119": "2026-12-01T00:00:00.000Z" } }));
+    await votesSync(options());
+    const calls = fetchMock.callHistory.calls().map((c) => new URL(c.url));
+    assert.ok(calls.some((u) => u.pathname === "/v3/bill/119" && u.searchParams.get("fromDateTime") === "2026-12-01T00:00:00Z"), "lists only bills changed since the carried-over run");
+    assert.ok(fs.existsSync(path.join(R, "data/votes-sync-state.json")));
+  });
+
+  it("leaves out Senate votes on nominations without downloading them, unless asked", async () => {
+    // The trimmed real session-1 menu lists three nomination votes (one en bloc) and H.R. 5371; with only the nominations, nothing is fetched
+    const menu = fixtureText("senate/vote_menu_119_1_trimmed.xml").replace(/\s*<vote>(?:(?!<\/vote>)[\s\S])*H\.R\. 5371[\s\S]*?<\/vote>/, "");
+    serve();
+    MockXmlUtils.setMockData(senateMenuUrl(119, 1), menu);
+    const report = await votesSync(options());
+    assert.deepEqual(report.checks.errors, []);
+    assert.ok(!report.added.some((id) => id.startsWith("119-s-1-")));
+    const listed = fetchMock.callHistory.calls().map((c) => new URL(c.url).pathname);
+    assert.ok(!listed.includes("/v3/nomination/119") && !listed.includes("/v3/treaty/119"), "nominations and treaties are not listed");
+    // With nominations, the sync asks senate.gov for those votes (absent here: a 404)
+    await assert.rejects(votesSync(options({ includeNominations: true })), (e: Error & { status?: number }) => e.status === 404);
+  });
 });
 
 describe("congressesInPlay", () => {
