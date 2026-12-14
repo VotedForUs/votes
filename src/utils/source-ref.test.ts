@@ -27,4 +27,9 @@ describe("source-ref", () => {
     assert.deepEqual(waits, [1000, 4000]);
     await assert.rejects(withRetry(async () => { throw Object.assign(new Error("gone"), { status: 404 }); }, { attempts: 4, sleep: async () => {} }), /gone/);
   });
+
+  it("sha256 hashes raw bytes the same as the text they decode to", () => {
+    const text = "Café — “quoted”";
+    assert.equal(sha256(new TextEncoder().encode(text)), sha256(text));
+  });
 });

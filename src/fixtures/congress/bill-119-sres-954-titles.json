@@ -1,0 +1,22 @@
+{
+  "_fixture": "Copy of Congress.gov /bill/119/sres/954/titles (2026-12-14), the same day as src/fixtures/govinfo/BILLSTATUS-119sres954.xml.",
+  "pagination": {
+    "count": 2
+  },
+  "titles": [
+    {
+      "billTextVersionCode": "IS",
+      "billTextVersionName": "Introduced in Senate",
+      "title": "A resolution recognizing the service and sacrifice of women veterans.",
+      "titleType": "Official Title as Introduced",
+      "titleTypeCode": 6,
+      "updateDate": "2026-11-13T07:19:32Z"
+    },
+    {
+      "title": "A resolution recognizing the service and sacrifice of women veterans.",
+      "titleType": "Display Title",
+      "titleTypeCode": 45,
+      "updateDate": "2026-11-11T11:56:40Z"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "_fixture": "Copy of Congress.gov /bill/119/hr/5235/relatedbills (2026-12-14), the same day as src/fixtures/govinfo/BILLSTATUS-119hr5235.xml.",
+  "pagination": {
+    "count": 2
+  },
+  "relatedBills": [
+    {
+      "congress": 119,
+      "latestAction": {
+        "actionDate": "2025-01-13",
+        "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+      },
+      "number": 79,
+      "relationshipDetails": [
+        {
+          "identifiedBy": "CRS",
+          "type": "Related bill"
+        }
+      ],
+      "title": "ACCESS Act",
+      "type": "S",
+      "url": "https://api.congress.gov/v3/bill/119/s/79?format=json"
+    },
+    {
+      "congress": 118,
+      "latestAction": {
+        "actionDate": "2024-12-09",
+        "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 680."
+      },
+      "number": 4631,
+      "relationshipDetails": [
+        {
+          "identifiedBy": "CRS",
+          "type": "Cross-Congress related bill"
+        }
+      ],
+      "title": "ACCESS Act",
+      "type": "S",
+      "url": "https://api.congress.gov/v3/bill/118/s/4631?format=json"
+    }
+  ]
+}

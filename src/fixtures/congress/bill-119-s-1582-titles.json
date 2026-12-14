@@ -1,0 +1,80 @@
+{
+  "_fixture": "Copy of Congress.gov /bill/119/s/1582/titles (2026-12-14), the same day as src/fixtures/govinfo/BILLSTATUS-119s1582.xml.",
+  "pagination": {
+    "count": 8
+  },
+  "titles": [
+    {
+      "billTextVersionCode": "ENR",
+      "billTextVersionName": "Enrolled Bill",
+      "chamberCode": "J",
+      "chamberName": "Joint",
+      "title": "GENIUS Act",
+      "titleType": "Short Titles from ENR (Enrolled) bill text",
+      "titleTypeCode": 147,
+      "updateDate": "2025-07-18T03:23:19Z"
+    },
+    {
+      "billTextVersionCode": "ENR",
+      "billTextVersionName": "Enrolled Bill",
+      "chamberCode": "J",
+      "chamberName": "Joint",
+      "title": "Guiding and Establishing National Innovation for U.S. Stablecoins Act",
+      "titleType": "Short Titles from ENR (Enrolled) bill text",
+      "titleTypeCode": 147,
+      "updateDate": "2025-07-18T03:23:19Z"
+    },
+    {
+      "title": "GENIUS Act",
+      "titleType": "Display Title",
+      "titleTypeCode": 45,
+      "updateDate": "2025-07-17T11:33:40Z"
+    },
+    {
+      "billTextVersionCode": "ES",
+      "billTextVersionName": "Engrossed in Senate",
+      "chamberCode": "S",
+      "chamberName": "Senate",
+      "title": "Guiding and Establishing National Innovation for U.S. Stablecoins Act",
+      "titleType": "Short Title(s) as Passed Senate",
+      "titleTypeCode": 105,
+      "updateDate": "2025-06-18T05:23:17Z"
+    },
+    {
+      "billTextVersionCode": "ES",
+      "billTextVersionName": "Engrossed in Senate",
+      "chamberCode": "S",
+      "chamberName": "Senate",
+      "title": "GENIUS Act",
+      "titleType": "Short Title(s) as Passed Senate",
+      "titleTypeCode": 105,
+      "updateDate": "2025-06-18T05:23:17Z"
+    },
+    {
+      "billTextVersionCode": "PCS",
+      "billTextVersionName": "Placed on Calendar Senate",
+      "chamberCode": "S",
+      "chamberName": "Senate",
+      "title": "GENIUS Act",
+      "titleType": "Short Title(s) from PCS (Placed on Senate Calendar) bill text",
+      "titleTypeCode": 152,
+      "updateDate": "2025-05-07T04:23:16Z"
+    },
+    {
+      "billTextVersionCode": "PCS",
+      "billTextVersionName": "Placed on Calendar Senate",
+      "chamberCode": "S",
+      "chamberName": "Senate",
+      "title": "Guiding and Establishing National Innovation for U.S. Stablecoins Act",
+      "titleType": "Short Title(s) from PCS (Placed on Senate Calendar) bill text",
+      "titleTypeCode": 152,
+      "updateDate": "2025-05-07T04:23:16Z"
+    },
+    {
+      "title": "A bill to provide for the regulation of payment stablecoins, and for other purposes.",
+      "titleType": "Official Title as Introduced",
+      "titleTypeCode": 6,
+      "updateDate": "2025-05-02T10:56:19Z"
+    }
+  ]
+}

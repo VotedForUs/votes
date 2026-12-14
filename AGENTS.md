@@ -24,7 +24,8 @@ VotedFor.Us is a **neutral observer**: it publishes how members voted and the of
 | `src/legislators/` | `Legislators`: YAML + senate.gov member data → rosters, legislator files, LIS→bioguide mapping | [AGENTS.md](src/legislators/AGENTS.md) |
 | `src/congress/` | `CongressApi`: roll calls, voice/UC votes, subjects, timelines, ids, the 7 checks | [AGENTS.md](src/congress/AGENTS.md) |
 | `src/cli/` | `vfu votes-sync` (orchestrator, file layout, data-PR summary) and the `types` build step | [AGENTS.md](src/cli/AGENTS.md) |
-| `src/utils/` | Cached fetch, YAML/XML download + parse, cache paths | [AGENTS.md](src/utils/AGENTS.md) |
+| `src/govinfo/` | GovInfo Bill Status bulk data → the API's own bill and amendment types | [AGENTS.md](src/govinfo/AGENTS.md) |
+| `src/utils/` | Cached fetch, YAML/XML/zip download + parse, cache paths | [AGENTS.md](src/utils/AGENTS.md) |
 | `src/fixtures/` | Trimmed copies of real Congress.gov, senate.gov and congress-legislators responses | — |
 | `src/test-utils/` | `createTempFs()` — real temp-dir filesystem fixtures for tests; `fixtures.ts` loaders | [temp-fs.ts](src/test-utils/temp-fs.ts) |
 | `.github/workflows/` | `ci.yml` (verify on 26 + Node 22/24 compat + actionlint), `release.yml` | below |
@@ -38,6 +39,7 @@ Class chain: `AbstractCongressApi` → `Legislators` → `CongressApi`. Every `C
 | House roll calls | Congress.gov `/house-vote/{congress}/{session}[/{n}[/members]]` | `CongressApi` via `AbstractCongressApi` |
 | Senate roll calls | senate.gov `vote_menu_{congress}_{session}.xml` and each vote's XML | `CongressApi` via `XmlUtils` |
 | Bills, amendments, nominations, treaties (detail, actions, titles, CRS summaries, related bills) | Congress.gov | `CongressApi` via `AbstractCongressApi` |
+| The same bill and amendment data in bulk, one zip per bill type (trails the API by hours; the API stays the source of truth) | GovInfo Bill Status `BILLSTATUS-{congress}-{type}.zip` | `downloadBillStatus` via `ZipUtils` |
 | Members: portrait, website, serving today | Congress.gov `/member/{bioguideId}` | `Legislators` via `AbstractCongressApi` |
 | Terms, party history (incl. mid-term switches), LIS and other ids, social accounts | `legislators-current.yaml`, `legislators-historical.yaml`, `legislators-social-media.yaml` (unitedstates/congress-legislators) | `Legislators` via `YamlUtils` |
 | Current senators' LIS ids | senate.gov `cvc_member_data.xml` | `Legislators` via `XmlUtils` |

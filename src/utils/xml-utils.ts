@@ -217,11 +217,27 @@ export class XmlUtils {
    * Parses an XML string with the same options used for downloaded files
    * (attributes as `@_name`, text beside attributes as `#text`).
    *
+   * With `options.text`, every value stays a string (no number or boolean
+   * guessing, so `00` stays `00`) and the named elements always come back as
+   * arrays, even when they occur once. The caller then types each field.
+   *
    * @param xml Raw XML text
+   * @param options `text`: keep values as strings; `arrays`: element names that are always arrays
    * @returns The parsed object
    */
-  static parse<T = any>(xml: string): T {
-    return this.xmlParser.parse(xml) as T;
+  static parse<T = any>(xml: string, options?: { text: true; arrays?: readonly string[] }): T {
+    if (!options) return this.xmlParser.parse(xml) as T;
+    const arrays = new Set(options.arrays ?? []);
+    const parser = new XMLParser({
+      ignoreAttributes: false,
+      attributeNamePrefix: "@_",
+      textNodeName: "#text",
+      trimValues: true,
+      parseTagValue: false,
+      parseAttributeValue: false,
+      isArray: (name) => arrays.has(name),
+    });
+    return parser.parse(xml) as T;
   }
 
   /**

@@ -1,0 +1,98 @@
+{
+  "_fixture": "Copy of Congress.gov /bill/119/sres/954/actions (2026-12-14), the same day as src/fixtures/govinfo/BILLSTATUS-119sres954.xml.",
+  "actions": [
+    {
+      "actionDate": "2026-12-11",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Resolution agreed to in Senate without amendment and an amended preamble by Unanimous Consent.",
+      "type": "Floor"
+    },
+    {
+      "actionCode": "17000",
+      "actionDate": "2026-12-11",
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Passed/agreed to in Senate: Resolution agreed to in Senate without amendment and an amended preamble by Unanimous Consent.",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-12-11",
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Measure laid before Senate by unanimous consent.",
+      "type": "Floor"
+    },
+    {
+      "actionDate": "2026-12-11",
+      "committees": [
+        {
+          "name": "Veterans' Affairs Committee",
+          "systemCode": "ssva00",
+          "url": "https://api.congress.gov/v3/committee/senate/ssva00?format=json"
+        }
+      ],
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Senate Committee on Veterans' Affairs discharged by Unanimous Consent.",
+      "type": "Discharge"
+    },
+    {
+      "actionCode": "14500",
+      "actionDate": "2026-12-11",
+      "committees": [
+        {
+          "name": "Veterans' Affairs Committee",
+          "systemCode": "ssva00",
+          "url": "https://api.congress.gov/v3/committee/senate/ssva00?format=json"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Senate Committee on Veterans' Affairs discharged by Unanimous Consent.",
+      "type": "Committee"
+    },
+    {
+      "actionDate": "2026-11-10",
+      "committees": [
+        {
+          "name": "Veterans' Affairs Committee",
+          "systemCode": "ssva00",
+          "url": "https://api.congress.gov/v3/committee/senate/ssva00?format=json"
+        }
+      ],
+      "sourceSystem": {
+        "name": "Senate"
+      },
+      "text": "Referred to the Committee on Veterans' Affairs. (text: CR S5416)",
+      "type": "IntroReferral"
+    },
+    {
+      "actionCode": "10025",
+      "actionDate": "2026-11-10",
+      "committees": [
+        {
+          "name": "Veterans' Affairs Committee",
+          "systemCode": "ssva00",
+          "url": "https://api.congress.gov/v3/committee/senate/ssva00?format=json"
+        }
+      ],
+      "sourceSystem": {
+        "code": 9,
+        "name": "Library of Congress"
+      },
+      "text": "Submitted in Senate",
+      "type": "IntroReferral"
+    }
+  ],
+  "pagination": {
+    "count": 7
+  }
+}
