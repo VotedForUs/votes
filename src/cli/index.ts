@@ -62,12 +62,13 @@ program
   .command('votes-sync')
   .description('Vote-first update: one file per vote, plus bills, amendments, nominations, treaties, rosters and legislators')
   .option('-o, --output <path>', 'Data directory (the site\'s src/data)', 'src/data')
-  .option('--cache <path>', 'Cache directory (Congress.gov and senate.gov responses under congress/, plus the sync state)', '.cache')
+  .option('--cache <path>', 'Cache directory for Congress.gov and senate.gov responses (optional between runs; the sync state is kept in the data directory)', '.cache')
   .option('-c, --congress <numbers>', 'Congress(es) to process, comma-separated (default: current, plus the previous for 90 days after a changeover)')
   .option('-l, --limit <number>', 'Small real run: at most this many new roll calls per chamber per Congress, and only the subjects they name; not recorded as the last run')
   .option('--summary <path>', 'Write a Markdown summary of the run (for the data PR body)')
   .option('--no-legislators', 'Skip legislator files')
   .option('--allow-failures', 'Write even when checks fail')
+  .option('--nominations', 'Also sync nominations and treaties (their roll calls and voice/UC votes); off by default')
   .action(async (options) => {
     try {
       process.exit(await runVotesSyncCommand(options));

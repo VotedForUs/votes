@@ -221,17 +221,18 @@ export class CongressApi extends Legislators {
    *
    * @param kind Subject type
    * @param since ISO time of the last run
-   * @returns Subject references
+   * @returns Subject references, each with Congress.gov's `updateDate` for it (the bill list gives a date, `YYYY-MM-DD`)
    */
-  async listChangedSubjects(kind: "bill" | "nomination" | "treaty", since?: string): Promise<SubjectRef[]> {
+  async listChangedSubjects(kind: "bill" | "nomination" | "treaty", since?: string): Promise<Array<SubjectRef & { updateDate?: string }>> {
     const from = since ? since.replace(/\.\d+Z$/, "Z") : undefined;
     const c = this.congressionalTerm;
+    const withDate = <T extends SubjectRef>(ref: T, updateDate: string | undefined) => (updateDate ? { ...ref, updateDate } : ref);
     if (kind === "bill") {
-      return (await this.fetchAllBills(c, from)).filter((r) => r.type && r.number).map((r) => ({ type: "bill", id: billId(c, r.type, r.number) }));
+      return (await this.fetchAllBills(c, from)).filter((r) => r.type && r.number).map((r) => withDate({ type: "bill" as const, id: billId(c, r.type, r.number) }, r.updateDate));
     }
     if (kind === "nomination") {
-      return (await this.fetchAllNominations(c, from)).filter((r) => r.number).map((r) => ({ type: "nomination", id: nominationId(c, r.number, r.partNumber) }));
+      return (await this.fetchAllNominations(c, from)).filter((r) => r.number).map((r) => withDate({ type: "nomination" as const, id: nominationId(c, r.number, r.partNumber) }, r.updateDate));
     }
-    return (await this.fetchAllTreaties(c, from)).filter((r) => r.number).map((r) => ({ type: "treaty", id: treatyId(r.congressReceived ?? c, r.number, r.suffix) }));
+    return (await this.fetchAllTreaties(c, from)).filter((r) => r.number).map((r) => withDate({ type: "treaty" as const, id: treatyId(r.congressReceived ?? c, r.number, r.suffix) }, r.updateDate));
   }
 }

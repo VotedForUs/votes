@@ -100,6 +100,18 @@ export function includeSenateEntry(entry: SenateMenuEntry): boolean {
 }
 
 /**
+ * Whether every measure a menu entry names is a nomination (`PN…`) or a
+ * treaty (`Treaty Doc. …`). `votes-sync` leaves these out unless nominations
+ * are included.
+ *
+ * @param entry Menu entry
+ * @returns True for votes on nominations or treaties only
+ */
+export function nominationsOnly(entry: SenateMenuEntry): boolean {
+  return entry.issues.length > 0 && entry.issues.every((issue) => /^(PN\s*\d|Treaty\b)/i.test(issue));
+}
+
+/**
  * Whether a body is a roll-call vote document. senate.gov redirects votes it
  * has not published yet to an HTML page.
  *

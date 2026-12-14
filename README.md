@@ -48,11 +48,12 @@ npx vfu votes-sync --output src/data --summary data-pr.md
 npx vfu votes-sync --output /tmp/scratch --limit 3 --no-legislators
 ```
 
-The first run for a Congress lists every bill, nomination and treaty (several hours at the Congress.gov rate limit); later runs fetch only what changed. Before writing anything, seven checks run (positions match the official counts, every member was seated that day, every reference resolves, every roll call in the chamber indexes has a file, …). If one fails, nothing is written and the command exits 1.
+The first run for a Congress lists every bill and reads them from GovInfo's Bill Status bulk files (about a minute), fetching from Congress.gov only the bills it shows as newer; later runs fetch only what changed. The last full run is recorded in `{out}/votes-sync-state.json`, committed with the data, so `.cache/` is optional between runs. Nominations and treaties, with their Senate roll calls, are left out unless you pass `--nominations`. Before writing anything, seven checks run (positions match the official counts, every member was seated that day, every reference resolves, every roll call in the chamber indexes has a file, …). If one fails, nothing is written and the command exits 1.
 
 ### Output
 
 ```
+{out}/votes-sync-state.json                    last full run per Congress
 {out}/{congress}/votes/{voteId}.json          one per vote
 {out}/{congress}/bills/{billId}.json          bills voted on: titles, CRS summaries, related bills, merged timeline, voteIds
 {out}/{congress}/amendments/{id}.json

@@ -24,7 +24,7 @@ The fetch methods of `CongressApi` go through `AbstractCongressApi` (Congress.go
 | `getSenateVoteMenu(session)` / `getSenateRollCall(session, n, { refresh })` | senate.gov XML (cached under `.cache/congress/senate/`; menus hourly); LIS → bioguide via `bioguideIdFromLisMemberId` |
 | `getHouseVoteList(session)` / `getHouseRollCall(session, n, { refresh })` | Congress.gov `house-vote` (two requests per roll call: item for `votePartyTotal`, members for positions) |
 | `getSubjectActions(ref)` / `getSubject(ref, opts, actions?)` | a subject's actions (one request decides whether it has votes), then detail and, for bills, titles, CRS summaries, related bills |
-| `listChangedSubjects(kind, since)` | bills / nominations / treaties changed since the last run (`fromDateTime`) |
+| `listChangedSubjects(kind, since)` | bills / nominations / treaties changed since the last run (`fromDateTime`), each with its list `updateDate` (a date for bills) |
 
 ### Ids (permanent URLs)
 
@@ -36,7 +36,7 @@ Changing `classifyUnrecorded`, `chamberOf` or the ordinal rule changes which voi
 
 ### Rules the code depends on
 
-- **Scope.** House rows with no legislation/amendment, or `voteType` "Quorum", are out. A Senate vote whose XML names no document or amendment is out (none in the 119th). Blank Senate menu rows are en-bloc votes: their measures are under `<en_bloc><matter>`, and the vote XML repeats `<document>` (48 nominations in one vote).
+- **Scope.** House rows with no legislation/amendment, or `voteType` "Quorum", are out. A Senate vote whose XML names no document or amendment is out (none in the 119th). Without `--nominations`, `votes-sync` also leaves out Senate menu rows whose measures are all nominations or treaties (`nominationsOnly`) and any roll call naming no bill or amendment. Blank Senate menu rows are en-bloc votes: their measures are under `<en_bloc><matter>`, and the vote XML repeats `<document>` (48 nominations in one vote).
 - **Amendment votes** list the amendment first, then the measure it amends.
 - **Blank Senate amendments.** Some Senate vote XML leaves `<amendment_number>` empty on a vote about an amendment (119-s-1-305, cloture on S.Amdt. 2307; 119-s-1-331, a point of order on S.Amdt. 2360). When the amendment's Congress.gov actions cite the roll call, `votes-sync` names the amendment on the vote (`linkAmendment`), and keeps that link when a re-fetched record still names none (`keepLinkedAmendments`).
 - **Check 3 and departures.** The roll call is the record. A member on it whose roster seat ended the day before (congress-legislators ended David Scott's term 2026-04-21; the Clerk lists him Not Voting on 2026-04-22, the day he died) is a check 3 warning, not an error, and that seat's party is used for check 4.

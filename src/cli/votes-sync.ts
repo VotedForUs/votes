@@ -8,10 +8,13 @@
  *    menus). A roll call without a file is fetched; a House row whose
  *    `updateDate` moved, or a Senate vote from the last few days, is re-fetched
  *    as a possible correction.
- * 3. Subjects: those named by new or corrected roll calls, plus bills,
- *    nominations and treaties Congress.gov reports changed since the last run
- *    (all of them on the first run). Their actions give voice and unanimous-
- *    consent votes and the merged timeline; subjects with at least one vote get a file.
+ * 3. Subjects: those named by new or corrected roll calls, plus bills (and,
+ *    with `includeNominations`, nominations and treaties) Congress.gov reports
+ *    changed since the last run (all of them on the first run). Their actions
+ *    give voice and unanimous-consent votes and the merged timeline; subjects
+ *    with at least one vote get a file. When many bills changed (always on a
+ *    first run), GovInfo's Bill Status files are the baseline and only bills
+ *    Congress.gov shows as newer are fetched from it (`bill-baseline.ts`).
  *    A roll call an amendment's actions cite is linked to that amendment when its
  *    record leaves the amendment out (`linkAmendment`).
  * 4. Legislators: one file per member seated in any roster.
@@ -29,13 +32,17 @@ import type { RollCallVoteFile, SubjectFile, UnrecordedVoteFile } from "../congr
 import { subjectTypeOfId } from "../congress/ids.js";
 import { buildTimeline, detectUnrecordedVotes, rollCallIdsOf } from "../congress/actions.js";
 import { buildSubjectFile, sortVoteIds, voteMetaOf, type VoteMeta } from "../congress/subjects.js";
-import { includeHouseRow, includeSenateEntry } from "../congress/roll-calls.js";
+import { includeHouseRow, includeSenateEntry, nominationsOnly } from "../congress/roll-calls.js";
 import { formatChecks, runChecks, type CheckResult } from "../congress/checks.js";
 import { XmlUnavailableError, XmlUtils } from "../utils/xml-utils.js";
 import { YamlUtils } from "../utils/yaml-utils.js";
 import { keepLinkedAmendments, linkAmendment, loadCongress, mergeVote, subjectPath, votePath, writeIfChanged } from "./votes-store.js";
+import { loadBillBaseline, type BillBaseline, type BillBaselineOptions } from "./bill-baseline.js";
+import type { RawSubject } from "../congress/subjects.js";
+import type { SubjectRef } from "../congress/congress-api.types.js";
 
-const ONE_DAY = 24 * 3600 * 1000;
+/** Bills changed since the last run at or above which the Bill Status baseline is used */
+const BULK_THRESHOLD = 500;
 
 /** Options for {@link votesSync}. */
 export interface VotesSyncOptions {
@@ -60,6 +67,16 @@ export interface VotesSyncOptions {
   skipLegislators?: boolean;
   /** Write even when checks fail */
   allowFailures?: boolean;
+  /**
+   * Also sync nominations and treaties: their roll calls, and their voice and
+   * unanimous-consent votes. Off by default: roll calls whose only subjects
+   * are nominations or treaties are left out, and nothing is listed for them.
+   */
+  includeNominations?: boolean;
+  /** Use the Bill Status baseline when at least this many bills changed (default 500; always on a first run) */
+  bulkThreshold?: number;
+  /** Tests: downloads one bill type's Bill Status files */
+  billStatus?: BillBaselineOptions["download"];
   /** Progress messages */
   log?: (message: string) => void;
   /** Tests: Congress.gov fetch and the YAML/XML downloaders */
@@ -79,9 +96,11 @@ export interface VotesSyncReport {
   /** False when checks failed and nothing was written */
   written: boolean;
   requests: number;
+  /** Set when the Bill Status baseline was used: bills and amendments taken from it, bills fetched from Congress.gov instead */
+  bulk?: { bills: number; amendments: number; fromApi: number };
 }
 
-/** Sync state kept in the cache directory: per Congress, the start time of the last successful run. */
+/** Sync state, `{outDir}/votes-sync-state.json`: per Congress, the start time of the last successful full run. */
 interface SyncState {
   lastRun: Record<string, string>;
 }
@@ -112,8 +131,13 @@ export async function votesSync(options: VotesSyncOptions): Promise<VotesSyncRep
   const congressCache = path.join(options.cacheDir, "congress");
   const apiFor = (congress: number) =>
     new CongressApi(congress, options.fetchFunction ?? fetch, congressCache, options.yamlUtils ?? YamlUtils, fs, options.xmlUtils ?? XmlUtils);
-  const statePath = path.join(options.cacheDir, "votes-sync-state.json");
-  const state: SyncState = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, "utf8")) : { lastRun: {} };
+  // The state lives beside the data it describes, so it is committed with it. A run
+  // that finds only the old one in the cache directory carries it over.
+  const statePath = path.join(options.outDir, "votes-sync-state.json");
+  const legacyStatePath = path.join(options.cacheDir, "votes-sync-state.json");
+  const stateFrom = [statePath, legacyStatePath].find((p) => fs.existsSync(p));
+  const state: SyncState = stateFrom ? JSON.parse(fs.readFileSync(stateFrom, "utf8")) : { lastRun: {} };
+  const inScope = (subjects: SubjectRef[]) => options.includeNominations || subjects.some((s) => s.type === "bill" || s.type === "amendment");
 
   const congresses = options.congresses ?? congressesInPlay(await apiFor(congressDateRangeToCongress(today)).getCurrentCongressNumber(), today);
   log(`Congresses: ${congresses.join(", ")}`);
@@ -160,7 +184,7 @@ export async function votesSync(options: VotesSyncOptions): Promise<VotesSyncRep
     for (const session of [1, 2]) {
       const { entries } = await api.getSenateVoteMenu(session);
       for (const entry of [...entries].reverse()) {
-        if (!includeSenateEntry(entry)) continue;
+        if (!includeSenateEntry(entry) || (!options.includeNominations && nominationsOnly(entry))) continue;
         const id = `${congress}-s-${session}-${entry.voteNumber}`;
         const previous = votes.get(id);
         const recheck = previous?.kind === "roll-call" && previous.date.slice(0, 10) >= recheckDay;
@@ -172,7 +196,7 @@ export async function votesSync(options: VotesSyncOptions): Promise<VotesSyncRep
         try {
           const built = await api.getSenateRollCall(session, entry.voteNumber, { refresh: recheck });
           fetched++;
-          if (built.vote.subjects.length === 0) continue; // names no measure: out of scope
+          if (!inScope(built.vote.subjects)) continue; // names no bill or amendment (a nomination, a treaty, or nothing): out of scope
           indexed.add(id);
           if (built.unresolvedLis.length) unresolvedLis.set(id, built.unresolvedLis);
           accept(built.vote, built.recordParties);
@@ -200,6 +224,7 @@ export async function votesSync(options: VotesSyncOptions): Promise<VotesSyncRep
         if (!previous && options.limit !== undefined && fetched >= options.limit) continue;
         const built = await api.getHouseRollCall(session, row.rollCallNumber, { refresh: corrected });
         fetched++;
+        if (!inScope(built.vote.subjects)) continue;
         indexed.add(id);
         accept(built.vote, built.recordParties);
       }
@@ -208,11 +233,16 @@ export async function votesSync(options: VotesSyncOptions): Promise<VotesSyncRep
 
     // 3. Subjects
     const since = state.lastRun[String(congress)];
+    let baseline: BillBaseline | undefined;
     if (options.limit === undefined) {
-      for (const kind of ["bill", "nomination", "treaty"] as const) {
+      for (const kind of options.includeNominations ? (["bill", "nomination", "treaty"] as const) : (["bill"] as const)) {
         const listed = await api.listChangedSubjects(kind, since);
         for (const ref of listed) changedSubjects.add(ref.id);
         log(`${congress} ${kind}s ${since ? `changed since ${since}` : "listed"}: ${listed.length}`);
+        if (kind === "bill" && listed.length && (!since || listed.length >= (options.bulkThreshold ?? BULK_THRESHOLD))) {
+          baseline = await loadBillBaseline(congress, listed, { today, quietSince: recheckDay, download: options.billStatus, log });
+          report.bulk = { bills: baseline.choice.fromBulk.size, amendments: baseline.amendments.size, fromApi: baseline.choice.fromApi.size };
+        }
       }
     } else {
       log(`${congress} limited run: only subjects named by the roll calls fetched`);
@@ -229,8 +259,10 @@ export async function votesSync(options: VotesSyncOptions): Promise<VotesSyncRep
     let subjectCount = 0;
     for (const subjectId of [...changedSubjects].sort()) {
       const ref = { type: subjectTypeOfId(subjectId), id: subjectId };
-      const cache = since ? { refresh: true } : { maxAgeMs: ONE_DAY };
-      const acts = await api.getSubjectActions(ref, cache);
+      // Changed (or never fetched) subjects are read fresh; the baseline stands in for the API where it is current
+      const cache = { refresh: true };
+      const fromBulk = baselineSubject(baseline, ref, congress);
+      const acts = fromBulk ? { actions: fromBulk.actions, sources: fromBulk.sources } : await api.getSubjectActions(ref, cache);
       const detection = detectUnrecordedVotes(acts.actions, congress, ref, acts.sources[0]);
       const actionRollCalls = acts.actions.flatMap((a) => rollCallIdsOf(a, congress)).filter((id) => votes.has(id));
       // An amendment's actions cite a roll call its Senate record does not name: name it there too (check 5)
@@ -257,7 +289,7 @@ export async function votesSync(options: VotesSyncOptions): Promise<VotesSyncRep
       const ids = new Set<string>([...(rollCallsBySubject.get(subjectId) ?? []), ...found, ...actionRollCalls, ...gone]);
       if (ids.size === 0 && !subjects.has(subjectId)) continue;
 
-      const raw = await api.getSubject(ref, cache, acts);
+      const raw = fromBulk ?? (await api.getSubject(ref, cache, acts));
       const meta = new Map<string, VoteMeta>();
       for (const id of ids) {
         const v = votes.get(id);
@@ -296,10 +328,33 @@ export async function votesSync(options: VotesSyncOptions): Promise<VotesSyncRep
   if (options.limit === undefined) {
     for (const c of congresses) state.lastRun[String(c)] = runStarted;
     fs.mkdirSync(path.dirname(statePath), { recursive: true });
-    fs.writeFileSync(statePath, JSON.stringify(state, null, 2));
+    fs.writeFileSync(statePath, `${JSON.stringify(state, null, 2)}\n`);
   }
   report.written = true;
   return report;
+}
+
+/**
+ * A subject as the API would return it, from the Bill Status baseline, when
+ * the baseline holds a current copy.
+ *
+ * @param baseline The baseline, if this run uses one
+ * @param ref Subject
+ * @param congress Congress number
+ * @returns Raw subject citing its Bill Status file, or `undefined` to use the API
+ */
+function baselineSubject(baseline: BillBaseline | undefined, ref: SubjectRef, congress: number): RawSubject | undefined {
+  if (ref.type === "bill") {
+    const r = baseline?.bills.get(ref.id);
+    if (!r) return undefined;
+    return { ref: { type: "bill", id: ref.id }, congress, actions: r.actions, detail: r.detail, titles: r.titles, summaries: r.summaries, related: r.related, sources: [r.source] };
+  }
+  if (ref.type === "amendment") {
+    const a = baseline?.amendments.get(ref.id);
+    if (!a) return undefined;
+    return { ref: { type: "amendment", id: ref.id }, congress, actions: a.actions, detail: a.detail, sources: [a.source] };
+  }
+  return undefined;
 }
 
 /**
@@ -325,6 +380,7 @@ export interface VotesSyncCliOptions {
   summary?: string;
   legislators?: boolean;
   allowFailures?: boolean;
+  nominations?: boolean;
 }
 
 /**
@@ -348,6 +404,7 @@ export function summaryMarkdown(report: VotesSyncReport, sourceOf: (id: string) 
     `- Subjects rebuilt: ${report.subjectsWritten.length}`,
     `- Legislator files changed: ${report.legislatorsWritten}`,
     `- Requests: ${report.requests}`,
+    ...(report.bulk ? [`- From GovInfo Bill Status files: ${report.bulk.bills} bills, ${report.bulk.amendments} amendments (${report.bulk.fromApi} bills newer on Congress.gov fetched from it)`] : []),
     "",
     ...(report.corrected.length ? ["### Corrected", ...list(report.corrected), ""] : []),
     ...(report.added.length ? ["### Added", ...list(report.added), ""] : []),
@@ -388,6 +445,7 @@ export async function runVotesSyncCommand(options: VotesSyncCliOptions): Promise
     limit,
     skipLegislators: options.legislators === false,
     allowFailures: options.allowFailures,
+    includeNominations: options.nominations,
     log: (m) => console.log(m),
   });
   if (options.summary) {
