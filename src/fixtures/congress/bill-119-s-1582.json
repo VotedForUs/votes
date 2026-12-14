@@ -1,0 +1,81 @@
+{
+  "_fixture": "Copy of Congress.gov /bill/119/s/1582 (2026-12-14), the same day as src/fixtures/govinfo/BILLSTATUS-119s1582.xml.",
+  "bill": {
+    "actions": {
+      "count": 49,
+      "url": "https://api.congress.gov/v3/bill/119/s/1582/actions?format=json"
+    },
+    "amendments": {
+      "count": 130,
+      "url": "https://api.congress.gov/v3/bill/119/s/1582/amendments?format=json"
+    },
+    "cboCostEstimates": [
+      {
+        "description": "As passed by the Senate on June 17, 2025",
+        "pubDate": "2025-07-11T18:49:00Z",
+        "title": "S. 1582, GENIUS Act",
+        "url": "https://www.cbo.gov/publication/61551"
+      }
+    ],
+    "congress": 119,
+    "cosponsors": {
+      "count": 5,
+      "countIncludingWithdrawnCosponsors": 5,
+      "url": "https://api.congress.gov/v3/bill/119/s/1582/cosponsors?format=json"
+    },
+    "introducedDate": "2025-05-01",
+    "latestAction": {
+      "actionDate": "2025-07-18",
+      "text": "Became Public Law No: 119-27."
+    },
+    "laws": [
+      {
+        "number": "119-27",
+        "type": "Public Law"
+      }
+    ],
+    "legislationUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1582",
+    "number": "1582",
+    "originChamber": "Senate",
+    "originChamberCode": "S",
+    "policyArea": {
+      "name": "Finance and Financial Sector"
+    },
+    "relatedBills": {
+      "count": 1,
+      "url": "https://api.congress.gov/v3/bill/119/s/1582/relatedbills?format=json"
+    },
+    "sponsors": [
+      {
+        "bioguideId": "H000601",
+        "firstName": "Bill",
+        "fullName": "Sen. Hagerty, Bill [R-TN]",
+        "isByRequest": "N",
+        "lastName": "Hagerty",
+        "party": "R",
+        "state": "TN",
+        "url": "https://api.congress.gov/v3/member/H000601?format=json"
+      }
+    ],
+    "subjects": {
+      "count": 23,
+      "url": "https://api.congress.gov/v3/bill/119/s/1582/subjects?format=json"
+    },
+    "summaries": {
+      "count": 2,
+      "url": "https://api.congress.gov/v3/bill/119/s/1582/summaries?format=json"
+    },
+    "textVersions": {
+      "count": 4,
+      "url": "https://api.congress.gov/v3/bill/119/s/1582/text?format=json"
+    },
+    "title": "GENIUS Act",
+    "titles": {
+      "count": 8,
+      "url": "https://api.congress.gov/v3/bill/119/s/1582/titles?format=json"
+    },
+    "type": "S",
+    "updateDate": "2026-07-29T21:37:07Z",
+    "updateDateIncludingText": "2026-07-29T21:37:07Z"
+  }
+}

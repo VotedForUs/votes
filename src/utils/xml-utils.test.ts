@@ -542,3 +542,14 @@ describe("XmlUtils", () => {
     });
   });
 });
+
+describe("XmlUtils.parse with { text: true }", () => {
+  it("keeps every value a string and always returns the named elements as arrays", () => {
+    const xml = "<bill><number>0119</number><summaries><summary><versionCode>00</versionCode></summary></summaries><titles><item><titleTypeCode>147</titleTypeCode></item></titles></bill>";
+    assert.deepEqual(XmlUtils.parse(xml, { text: true, arrays: ["item", "summary"] }), {
+      bill: { number: "0119", summaries: { summary: [{ versionCode: "00" }] }, titles: { item: [{ titleTypeCode: "147" }] } },
+    });
+    assert.deepEqual(XmlUtils.parse(xml).bill.summaries.summary, { versionCode: 0 }, "the default parser still guesses numbers");
+  });
+});
+

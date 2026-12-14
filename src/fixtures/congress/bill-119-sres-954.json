@@ -1,0 +1,56 @@
+{
+  "_fixture": "Copy of Congress.gov /bill/119/sres/954 (2026-12-14), the same day as src/fixtures/govinfo/BILLSTATUS-119sres954.xml.",
+  "bill": {
+    "actions": {
+      "count": 7,
+      "url": "https://api.congress.gov/v3/bill/119/sres/954/actions?format=json"
+    },
+    "amendments": {
+      "count": 1,
+      "url": "https://api.congress.gov/v3/bill/119/sres/954/amendments?format=json"
+    },
+    "committees": {
+      "count": 1,
+      "url": "https://api.congress.gov/v3/bill/119/sres/954/committees?format=json"
+    },
+    "congress": 119,
+    "cosponsors": {
+      "count": 5,
+      "countIncludingWithdrawnCosponsors": 5,
+      "url": "https://api.congress.gov/v3/bill/119/sres/954/cosponsors?format=json"
+    },
+    "introducedDate": "2026-11-10",
+    "latestAction": {
+      "actionDate": "2026-12-11",
+      "text": "Resolution agreed to in Senate without amendment and an amended preamble by Unanimous Consent."
+    },
+    "legislationUrl": "https://www.congress.gov/bill/119th-congress/senate-resolution/954",
+    "number": "954",
+    "originChamber": "Senate",
+    "originChamberCode": "S",
+    "sponsors": [
+      {
+        "bioguideId": "B001243",
+        "firstName": "Marsha",
+        "fullName": "Sen. Blackburn, Marsha [R-TN]",
+        "isByRequest": "N",
+        "lastName": "Blackburn",
+        "party": "R",
+        "state": "TN",
+        "url": "https://api.congress.gov/v3/member/B001243?format=json"
+      }
+    ],
+    "textVersions": {
+      "count": 1,
+      "url": "https://api.congress.gov/v3/bill/119/sres/954/text?format=json"
+    },
+    "title": "A resolution recognizing the service and sacrifice of women veterans.",
+    "titles": {
+      "count": 2,
+      "url": "https://api.congress.gov/v3/bill/119/sres/954/titles?format=json"
+    },
+    "type": "SRES",
+    "updateDate": "2026-12-13T12:08:26Z",
+    "updateDateIncludingText": "2026-12-13T12:08:26Z"
+  }
+}

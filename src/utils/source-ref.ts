@@ -14,10 +14,10 @@ import type { SourceRef } from "../api-congress-gov/abstract-api.types.js";
 /**
  * SHA-256 of a response body.
  *
- * @param body Body text as received
+ * @param body Body as received: text, or raw bytes for a binary download
  * @returns Hex digest
  */
-export function sha256(body: string): string {
+export function sha256(body: string | Uint8Array): string {
   return createHash("sha256").update(body).digest("hex");
 }
 
@@ -38,11 +38,11 @@ export function publicUrl(url: string): string {
  * Builds a source reference for a body just received.
  *
  * @param url Request URL (credentials are stripped)
- * @param body Body text as received
+ * @param body Body as received: text, or raw bytes for a binary download
  * @param now Retrieval time
  * @returns Source reference
  */
-export function sourceRefFor(url: string, body: string, now: Date = new Date()): SourceRef {
+export function sourceRefFor(url: string, body: string | Uint8Array, now: Date = new Date()): SourceRef {
   return { url: publicUrl(url), retrieved: now.toISOString(), sha256: sha256(body) };
 }
 

@@ -1,0 +1,89 @@
+{
+  "_fixture": "Copy of Congress.gov /bill/119/hr/5235 (2026-12-14), the same day as src/fixtures/govinfo/BILLSTATUS-119hr5235.xml.",
+  "bill": {
+    "actions": {
+      "count": 25,
+      "url": "https://api.congress.gov/v3/bill/119/hr/5235/actions?format=json"
+    },
+    "cboCostEstimates": [
+      {
+        "description": "As ordered reported by the House Committee on Oversight and Government Reform on December 2, 2025",
+        "pubDate": "2026-02-13T16:48:00Z",
+        "title": "H.R. 5235, Skills-Based Federal Contracting Act of 2025",
+        "url": "https://www.cbo.gov/publication/62118"
+      },
+      {
+        "description": "As reported by the Senate Committee on Homeland Security and Governmental Affairs on September 14, 2026",
+        "pubDate": "2026-09-28T20:08:00Z",
+        "title": "H.R. 5235, Skills-Based Federal Contracting Act of 2025",
+        "url": "https://www.cbo.gov/publication/62810"
+      }
+    ],
+    "committees": {
+      "count": 2,
+      "url": "https://api.congress.gov/v3/bill/119/hr/5235/committees?format=json"
+    },
+    "congress": 119,
+    "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 171, Number 147 (Tuesday, September 9, 2025)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Ms. MACE:\nH.R. 5235.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle I, Section 8 of the Constitution.\n[Page H4165]\n</pre>",
+    "cosponsors": {
+      "count": 2,
+      "countIncludingWithdrawnCosponsors": 2,
+      "url": "https://api.congress.gov/v3/bill/119/hr/5235/cosponsors?format=json"
+    },
+    "introducedDate": "2025-09-09",
+    "latestAction": {
+      "actionDate": "2026-12-09",
+      "text": "Became Public Law No: 119-160."
+    },
+    "laws": [
+      {
+        "number": "119-160",
+        "type": "Public Law"
+      }
+    ],
+    "legislationUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5235",
+    "number": "5235",
+    "originChamber": "House",
+    "originChamberCode": "H",
+    "policyArea": {
+      "name": "Government Operations and Politics"
+    },
+    "relatedBills": {
+      "count": 2,
+      "url": "https://api.congress.gov/v3/bill/119/hr/5235/relatedbills?format=json"
+    },
+    "sponsors": [
+      {
+        "bioguideId": "M000194",
+        "district": 1,
+        "firstName": "Nancy",
+        "fullName": "Rep. Mace, Nancy [R-SC-1]",
+        "isByRequest": "N",
+        "lastName": "Mace",
+        "party": "R",
+        "state": "SC",
+        "url": "https://api.congress.gov/v3/member/M000194?format=json"
+      }
+    ],
+    "subjects": {
+      "count": 4,
+      "url": "https://api.congress.gov/v3/bill/119/hr/5235/subjects?format=json"
+    },
+    "summaries": {
+      "count": 1,
+      "url": "https://api.congress.gov/v3/bill/119/hr/5235/summaries?format=json"
+    },
+    "textVersions": {
+      "count": 6,
+      "url": "https://api.congress.gov/v3/bill/119/hr/5235/text?format=json"
+    },
+    "title": "Skills-Based Federal Contracting Act of 2025",
+    "titles": {
+      "count": 8,
+      "url": "https://api.congress.gov/v3/bill/119/hr/5235/titles?format=json"
+    },
+    "type": "HR",
+    "updateDate": "2026-12-13T17:27:42Z",
+    "updateDateIncludingText": "2026-12-13T17:27:42Z"
+  }
+}
